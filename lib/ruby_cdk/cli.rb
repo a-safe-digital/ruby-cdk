@@ -128,6 +128,9 @@ module RubyCdk
     method_option :tags, type: :string, desc: "Tags for the stacks, as KEY=VALUE pairs separated by commas"
     method_option :outputs_file, type: :string, aliases: "-O",
       desc: "File the outputs of each stack are written to, as JSON"
+    method_option :previous_parameters, type: :boolean, default: true,
+      desc: "A parameter that is not named again keeps the value the stack was last deployed with. " \
+        "--no-previous-parameters: every parameter without a template default must be named on every deploy"
     method_option :hotswap, type: :boolean,
       desc: "Attempts to perform a 'hotswap' deployment, but does not fall back to a full deployment if that is not " \
         "possible. Instead, changes to any non-hotswappable properties are ignored. Do not use this in production environments"

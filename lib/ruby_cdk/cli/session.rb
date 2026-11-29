@@ -19,7 +19,7 @@ module RubyCdk
       # command does not take, or that was not given, is nil; a boolean that
       # was given is true.
       Options = Data.define(:app, :out, :profile, :region, :account, :yes, :force, :quiet, :verbose, :json, :color,
-        :long, :all, :exclusively, :execute, :on_failure, :parameters, :tags, :outputs_file,
+        :long, :all, :exclusively, :execute, :on_failure, :parameters, :tags, :outputs_file, :previous_parameters,
         :no_validate, :strict_types, :deployer, :fail, :security_only, :hotswap, :hotswap_fallback)
 
       # Thor's options as Options.
@@ -198,7 +198,10 @@ module RubyCdk
           force: !!options.force,
           profile: options.profile,
           hotswap: !!options.hotswap,
-          hotswap_fallback: !!options.hotswap_fallback
+          hotswap_fallback: !!options.hotswap_fallback,
+          # --previous-parameters is on unless it is turned off (cli.ts:497 in
+          # aws-cdk-cli hands the flag over as it was parsed).
+          use_previous_parameters: options.previous_parameters != false
         )
       end
 

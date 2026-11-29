@@ -4,9 +4,13 @@ require "test_helper"
 require "ruby_cdk/deploy"
 
 # The parameter values a deploy sends, and whether they changed. The rule is
-# the CDK's (ParameterValues in its CLI, cfn-api.ts): a value that is given
-# wins, then the template's default, then the value the stack has; a parameter
-# with none of the three is an error.
+# the CDK's (ParameterValues in its CLI, cfn-api.ts at
+# f7c9dca95f440a076c2abd61b66b984624b8548e): a value that is given wins, then
+# the value the stack has, then the template's default; a parameter with none
+# of the three is an error. The stack's values are offered with deployed:, as
+# the engine offers them under --previous-parameters (updateExisting against
+# supplyAll); without them a defaulted parameter falls to its default and one
+# without a default is an error.
 class DeployParametersTest < Minitest::Test
   Parameters = RubyCdk::Deploy::Parameters
 
@@ -121,12 +125,28 @@ class DeployParametersTest < Minitest::Test
     assert values.changes?({ "Env" => "****" })
   end
 
-  def test_the_default_beats_the_deployed_value
+  # The CDK reads the stack's value before the template's default
+  # (cfn-api.ts:628-637): a parameter deployed with another value than its
+  # default keeps that value, and is sent as use_previous_value rather than
+  # left to the default. The skip rule compares what the stack has, so a
+  # deploy with nothing new is recognised as such.
+  def test_the_deployed_value_beats_the_default_when_the_stack_s_values_are_offered
     values = parameters({ "Size" => { "Type" => "Number", "Default" => 5 } }, {}, deployed: { "Size" => "9" })
+
+    assert_equal({ "Size" => "9" }, values.values)
+    assert_equal [ { parameter_key: "Size", use_previous_value: true } ], values.api, "the stack keeps the value it has"
+    assert_equal false, values.changes?({ "Size" => "9" }), "and the deploy is skipped when nothing else changed"
+  end
+
+  # supplyAll, the CDK's route without --previous-parameters: the stack's
+  # values are not offered, so a defaulted parameter falls to its default and
+  # is not sent, and the stack is told that the default differs from what it has.
+  def test_without_the_stack_s_values_the_default_is_used_and_nothing_is_sent
+    values = parameters({ "Size" => { "Type" => "Number", "Default" => 5 } }, {})
 
     assert_equal({ "Size" => "5" }, values.values)
     assert_equal [], values.api, "a default is not sent"
-    assert values.changes?({ "Size" => "9" }), "and the stack is told that the default differs from what it has"
+    assert values.changes?({ "Size" => "9" }), "and the deploy is not skipped while the stack has another value"
   end
 
   def test_a_parameter_missing_without_a_deployed_value_is_still_an_error

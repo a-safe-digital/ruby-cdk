@@ -64,6 +64,79 @@ class CliDeployOptionsTest < CliHelpers::TestCase
     assert_equal "DO_NOTHING", first_change_set(do_nothing).kwargs[:on_stack_failure]
   end
 
+  # --- --previous-parameters: the CDK's flag, on by default
+
+  WITH_PARAMETER = <<~RUBY
+    require "ruby-cdk"
+    RubyCdk::App.new do |app|
+      RubyCdk::Stack.new(app, "hello") do
+        parameter("Env", type: "String")
+        resource("Queue", "AWS::SQS::Queue")
+      end
+    end
+  RUBY
+  PARAMETER_OPTIONS = %w[--previous-parameters --no-previous-parameters].freeze
+
+  # A stack deployed with the parameter and another template, so that a deploy
+  # reaches its change set whatever the parameters say.
+  def stack_deployed_with(aws, parameters)
+    aws.cfn.stack("hello", status: "CREATE_COMPLETE", parameters: parameters,
+      template: JSON.generate({ "Resources" => { "Old" => { "Type" => "AWS::SNS::Topic" } } }))
+  end
+
+  def test_a_parameter_that_is_not_named_again_keeps_the_stack_s_value_by_default
+    write_app(WITH_PARAMETER)
+    aws = CliHelpers::FakeAws.new
+    stack_deployed_with(aws, { "Env" => "prod" })
+
+    assert_equal 0, deployed(aws).code
+
+    assert_equal [ { parameter_key: "Env", use_previous_value: true } ], first_change_set(aws).kwargs[:parameters],
+      "the CDK's updateExisting: the value the stack has, sent as UsePreviousValue"
+  end
+
+  def test_previous_parameters_given_is_the_default
+    write_app(WITH_PARAMETER)
+    aws = CliHelpers::FakeAws.new
+    stack_deployed_with(aws, { "Env" => "prod" })
+
+    assert_equal 0, deployed(aws, "--previous-parameters").code
+
+    assert_equal [ { parameter_key: "Env", use_previous_value: true } ], first_change_set(aws).kwargs[:parameters]
+  end
+
+  def test_no_previous_parameters_sends_a_given_value_and_no_previous_one
+    write_app(WITH_PARAMETER)
+    aws = CliHelpers::FakeAws.new
+    stack_deployed_with(aws, { "Env" => "prod" })
+
+    assert_equal 0, deployed(aws, "--no-previous-parameters", "--parameters", "Env=staging").code
+
+    assert_equal [ { parameter_key: "Env", parameter_value: "staging" } ], first_change_set(aws).kwargs[:parameters],
+      "the CDK's supplyAll: what is given, and no UsePreviousValue"
+  end
+
+  def test_no_previous_parameters_refuses_a_parameter_with_no_value_and_no_default_before_any_request
+    write_app(WITH_PARAMETER)
+    aws = CliHelpers::FakeAws.new
+    stack_deployed_with(aws, { "Env" => "prod" })
+
+    result = deployed(aws, "--no-previous-parameters")
+
+    assert_equal 1, result.code
+    assert_match(/missing a value: Env/, result.err.string)
+    assert_empty aws.cfn.calls_to(:create_change_set), "nothing is asked of CloudFormation"
+  end
+
+  def test_previous_parameters_is_an_option_of_deploy_and_of_nothing_else
+    deploy = cli("help", "deploy")
+    PARAMETER_OPTIONS.each { |option| assert_match(/#{option}/, deploy.out.string) }
+
+    %w[synth destroy diff bootstrap].each do |command|
+      PARAMETER_OPTIONS.each { |option| refute_match(/#{option}/, cli("help", command).out.string, "ruby-cdk #{command}") }
+    end
+  end
+
   # --- refused before any client is built
 
   def test_an_option_that_cannot_be_used_is_a_usage_error_before_any_client_is_built

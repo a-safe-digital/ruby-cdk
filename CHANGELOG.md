@@ -22,6 +22,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `test/fixtures/templates/api/`, the first fixture to carry the two
   `AWS::Lambda::Permission` resources a service principal needs, for
   `apigateway.amazonaws.com` and `events.amazonaws.com`.
+- **`deploy --previous-parameters` / `--no-previous-parameters`.** The CDK's
+  flag of that name (`usePreviousParameters` is what it hands to its
+  toolkit), on by default: a parameter that is not named again keeps the
+  value the stack was last deployed with, sent as `UsePreviousValue`. With
+  `--no-previous-parameters` every parameter is resolved from `--parameters`
+  and the template's default alone, and one with neither must be named on
+  every deploy. The change-set path and the hotswap fast path send the same
+  list. The CDK's five parameter cases of deploy-stack.test.ts are ported as
+  the origin has them (`test/cdk/cli/deploy_stack_test.rb`: 120 cases at
+  f7c9dca, 42 ported).
 - **`deploy --hotswap` and `--hotswap-fallback`.** The CDK's
   development-loop fast path: the deploy is diffed against the deployed
   template, and when every change is a Lambda function's code (an asset's S3
@@ -65,6 +75,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   typed `RubyCdk::ChangeSetNotFound` for AWS's answer and the engine takes
   the class. Found on 2026-11-29, on the first update ever run against a
   real stack; 0.1.0 carries the defect.
+
+### Changed
+
+- **A parameter's deployed value comes before its template's default.** With
+  `--previous-parameters` (the default) the engine follows the CDK's
+  ParameterValues (cfn-api.ts:613-641 at the commit above): a value that is
+  given, then the one the stack has, sent as `UsePreviousValue`, then the
+  template's default, which is not sent. It read the default first, so a
+  stack deployed with another value than a parameter's default was never
+  recognised as unchanged, and each of its redeploys asked CloudFormation for
+  a change set that had nothing in it.
 
 ## [0.1.0] - 2026-11-27
 

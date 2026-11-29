@@ -14,7 +14,7 @@ module RubyCdk
     # What a deploy or a destroy may do.
     class DeployOptions
       attr_reader :parameters, :tags, :yes, :no_execute, :on_failure, :no_rollback, :outputs_file, :account, :force, :profile,
-        :hotswap, :hotswap_fallback
+        :hotswap, :hotswap_fallback, :use_previous_parameters
 
       # force deploys even when the template and the parameters are unchanged.
       # profile is the name of the credential profile; it is shown on the target
@@ -22,8 +22,18 @@ module RubyCdk
       # hotswap and hotswap_fallback are the CDK's --hotswap (a fast path that
       # ignores what it cannot apply) and --hotswap-fallback (the fast path
       # that hands the deploy to the change set when it cannot apply it).
+      #
+      # use_previous_parameters is the CDK's --previous-parameters: a parameter
+      # that is not given again keeps the value the stack has, sent as
+      # use_previous_value. Without it every parameter is resolved from what
+      # is given and from the template's default, and one with neither is an
+      # error. It is on by default, as the CDK's flag is (cli.ts:497 and
+      # parse-command-line-arguments.ts:583-587 in aws-cdk-cli at
+      # f7c9dca95f440a076c2abd61b66b984624b8548e); only the CDK's deployStack
+      # call itself documents false (deploy-stack.ts:170-177), and every
+      # caller passes the flag through.
       def initialize(parameters: {}, tags: {}, yes: false, no_execute: false, on_failure: :delete, no_rollback: false, outputs_file: nil, account: nil,
-        force: false, profile: nil, hotswap: false, hotswap_fallback: false)
+        force: false, profile: nil, hotswap: false, hotswap_fallback: false, use_previous_parameters: true)
         @parameters = parameters
         @tags = tags
         @yes = yes
@@ -36,6 +46,7 @@ module RubyCdk
         @profile = profile
         @hotswap = hotswap
         @hotswap_fallback = hotswap_fallback
+        @use_previous_parameters = use_previous_parameters
       end
     end
 
@@ -159,13 +170,17 @@ module RubyCdk
 
         state, info = prepare_stack(name, client.stack_state(name))
         # The parameters are built once the stack has been looked up, as the
-        # CDK builds them after its lookup: a parameter that is not given again
-        # keeps the value the stack has (UsePreviousValue), so a NoEcho value
-        # comes back masked and is sent back masked, and a deploy with nothing
-        # new is recognised as such. With no stack, a parameter without a value
-        # or a default is an error.
+        # CDK builds them after its lookup (deploy-stack.ts:296-301 at
+        # f7c9dca95f440a076c2abd61b66b984624b8548e, in aws/aws-cdk-cli): with
+        # --previous-parameters, a parameter that is not given again keeps the
+        # value the stack has (UsePreviousValue), so a NoEcho value comes back
+        # masked and is sent back masked, and a deploy with nothing new is
+        # recognised as such; without it, the stack's values are not offered
+        # and a parameter without a value or a default is an error, as for a
+        # stack that does not exist yet.
         deployed_parameters = info ? client.stack_parameters(info.id || name) : nil
-        parameters = Parameters.new(body, options.parameters, deployed: deployed_parameters)
+        parameters = Parameters.new(body, options.parameters,
+          deployed: options.use_previous_parameters ? deployed_parameters : nil)
 
         if state == :stable && unchanged?(name, info, body, parameters, tags, options, deployed_parameters)
           if options.hotswap || options.hotswap_fallback

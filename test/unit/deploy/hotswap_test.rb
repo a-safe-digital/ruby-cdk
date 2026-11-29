@@ -283,6 +283,55 @@ class DeployHotswapTest < Minitest::Test
     assert_empty client.calls_to(:create_change_set)
   end
 
+  # --- the parameters the one update carries (--previous-parameters)
+
+  # The function's template with a declared parameter: Env, without a default.
+  def parameterized_lambda(code_key:, **properties)
+    template(resources: { "Func" => { "Type" => FUNCTION, "Properties" => {
+      "Code" => { "S3Bucket" => "assets", "S3Key" => code_key }, "FunctionName" => "my-function", **properties
+    } } }, "Parameters" => { "Env" => { "Type" => "String" } })
+  end
+
+  # The fast path sends what the change set sends: a parameter that is not
+  # given again goes as use_previous_value, by default.
+  def test_the_update_carries_the_previous_value_entries_by_default
+    client = D::Fakes::CfnClient.new
+    environment = { "Environment" => { "Variables" => { "ENV" => { "Ref" => "Env" } } } }
+    client.stack("blog", status: "UPDATE_COMPLETE", template: parameterized_lambda(code_key: "old-key", **environment),
+      parameters: { "Env" => "prod" })
+
+    result = deploy_hotswap(client, parameterized_lambda(code_key: "new-key", **environment))
+
+    assert_equal :deployed, result.outcome
+    assert_equal [ { parameter_key: "Env", use_previous_value: true } ], client.kwargs_of(:update_stack).first[:parameters]
+  end
+
+  # --no-previous-parameters asks for every parameter on every deploy, here as
+  # on the change-set path: nothing is applied when one is missing.
+  def test_without_previous_parameters_a_missing_parameter_stops_the_fast_path_before_anything_is_applied
+    client = D::Fakes::CfnClient.new
+    client.stack("blog", status: "UPDATE_COMPLETE", template: parameterized_lambda(code_key: "old-key"), parameters: { "Env" => "prod" })
+
+    error = assert_raises(D::ParametersMissing) do
+      deploy_hotswap(client, parameterized_lambda(code_key: "new-key"), options: hotswap_options(use_previous_parameters: false))
+    end
+
+    assert_match(/missing a value: Env/, error.message)
+    assert_empty client.calls_to(:update_stack)
+    assert_empty client.calls_to(:create_change_set)
+  end
+
+  def test_without_previous_parameters_a_given_value_is_sent_as_given
+    client = D::Fakes::CfnClient.new
+    client.stack("blog", status: "UPDATE_COMPLETE", template: parameterized_lambda(code_key: "old-key"), parameters: { "Env" => "prod" })
+
+    result = deploy_hotswap(client, parameterized_lambda(code_key: "new-key"),
+      options: hotswap_options(parameters: { "Env" => "staging" }, use_previous_parameters: false))
+
+    assert_equal :deployed, result.outcome
+    assert_equal [ { parameter_key: "Env", parameter_value: "staging" } ], client.kwargs_of(:update_stack).first[:parameters]
+  end
+
   # --- the skip rule, the approval, and the race
 
   def test_an_unchanged_deploy_under_hotswap_is_skipped_with_the_cdk_s_line

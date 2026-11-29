@@ -216,6 +216,63 @@ class DeploySkipRuleTest < Minitest::Test
       client.kwargs_of(:create_change_set).first[:parameters]
   end
 
+  # --- --previous-parameters: the CDK's two routes (deploy-stack.ts:299-301 at
+  # f7c9dca95f440a076c2abd61b66b984624b8548e, in aws/aws-cdk-cli)
+
+  # With --previous-parameters, on by default, the stack's value comes before
+  # the template's default (cfn-api.ts:628-637): a parameter deployed with
+  # another value than its default is sent back as use_previous_value, and a
+  # deploy with nothing new is skipped.
+  def test_a_defaulted_parameter_keeps_the_value_the_stack_has_by_default
+    body = template(resources: { "Bucket" => BUCKET }, "Parameters" => { "Size" => { "Type" => "Number", "Default" => 5 } })
+    client = deployed(body: body, parameters: { "Size" => "9" })
+
+    result = deploy(client, body: body, options: unattended)
+
+    assert_equal :no_changes, result.outcome, "the stack keeps the 9 it has"
+    assert_empty client.calls_to(:create_change_set)
+  end
+
+  # --no-previous-parameters is the CDK's supplyAll: the stack's values are not
+  # offered, a defaulted parameter falls to its default and is not sent, and
+  # the skip rule then sees a difference and creates the change set.
+  def test_without_previous_parameters_a_defaulted_parameter_falls_to_its_default_and_nothing_is_sent
+    body = template(resources: { "Bucket" => BUCKET },
+      "Parameters" => { "Size" => { "Type" => "Number", "Default" => 5 }, "Env" => { "Type" => "String" } })
+    client = deployed(body: body, parameters: { "Size" => "9", "Env" => "prod" })
+
+    result = deploy(client, body: body, options: unattended(parameters: { "Env" => "prod" }, use_previous_parameters: false))
+
+    assert_equal :deployed, result.outcome, "the default differs from what the stack has, so the change set decides"
+    assert_equal [ { parameter_key: "Env", parameter_value: "prod" } ], client.kwargs_of(:create_change_set).first[:parameters],
+      "the given value, and no previous one"
+  end
+
+  def test_without_previous_parameters_a_parameter_with_no_value_and_no_default_is_refused_before_any_request
+    body = template(resources: { "Bucket" => BUCKET.merge("Properties" => { "BucketName" => { "Ref" => "Pass" } }) },
+      "Parameters" => { "Pass" => { "Type" => "String", "NoEcho" => true } })
+    client = deployed(body: body, parameters: { "Pass" => "****" })
+
+    error = assert_raises(D::ParametersMissing) do
+      deploy(client, body: body, options: unattended(use_previous_parameters: false))
+    end
+
+    assert_match(/missing a value: Pass/, error.message)
+    assert_equal 1, RubyCdk::Deploy.exit_code_for(error)
+    assert_empty client.calls_to(:create_change_set)
+  end
+
+  def test_with_previous_parameters_given_a_no_echo_parameter_is_still_kept
+    body = template(resources: { "Bucket" => BUCKET.merge("Properties" => { "BucketName" => { "Ref" => "Pass" } }) },
+      "Parameters" => { "Pass" => { "Type" => "String", "NoEcho" => true } })
+    client = deployed(body: body, parameters: { "Pass" => "****" })
+
+    result = deploy(client, body: body, options: unattended(use_previous_parameters: true))
+
+    assert_equal :no_changes, result.outcome, "the flag given is the default"
+    assert_empty client.calls_to(:create_change_set)
+  end
+
   def test_a_skipped_deploy_still_reconciles_termination_protection
     client = deployed
 

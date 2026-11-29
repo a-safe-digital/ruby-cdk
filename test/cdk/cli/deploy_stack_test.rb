@@ -4,14 +4,16 @@
 #
 #   Origin:  packages/@aws-cdk/toolkit-lib/test/api/deployments/deploy-stack.test.ts,
 #            in aws/aws-cdk-cli
-#   Commit:  eca1b73d682d7763955bec30ab5dd52bbc4327b6 (main, read on 2026-11-24)
+#   Commit:  f7c9dca95f440a076c2abd61b66b984624b8548e (main, read on 2026-11-29;
+#            first read at eca1b73d682d7763955bec30ab5dd52bbc4327b6 on 2026-11-24)
 #   Licence: Apache-2.0. The AWS CDK's test scenarios; this file's wording is this repository's.
 #
-# The origin holds 91 test declarations and 5 test.each tables with 26 rows
-# between them: 117 cases. Each ported one keeps its name, as a comment above
-# the test, and what it expects. The scenarios there run deployStack() against
-# a mock CloudFormation client; here they run Deployer#deploy against the
-# scripted fake of lib/ruby_cdk/deploy/fakes.rb, through the harness of
+# The origin holds 92 test declarations and 6 test.each tables with 28 rows
+# between them: 120 cases. (At eca1b73d it held 91 and 5 tables with 26 rows:
+# 117.) Each ported one keeps its name, as a comment above the test, and what
+# it expects. The scenarios there run deployStack() against a mock
+# CloudFormation client; here they run Deployer#deploy against the scripted
+# fake of lib/ruby_cdk/deploy/fakes.rb, through the harness of
 # support/cdk_deploy.rb (the stack artifact carries target_template, the stack
 # CloudFormation holds is given start_template, and given_stack_exists,
 # given_template_is and given_no_updates_are_to_be_performed play the origin's
@@ -33,19 +35,22 @@
 #     rejection and failure texts are its own (it says "CloudFormation rejected
 #     the change set" where the origin throws "Early validation failed for
 #     change set").
-#   - usePreviousParameters has no counterpart: the engine sends the resolved
-#     parameter values in full (lib/ruby_cdk/deploy/parameters.rb) and its
-#     skip rule compares exactly those. Where a given* fixture in the origin
-#     relies on the flag, the fixture here deploys exactly what the engine
-#     would send.
+#   - usePreviousParameters is the engine's use_previous_parameters
+#     (lib/ruby_cdk/deploy/deployer.rb, parameters.rb): on, the CDK's
+#     updateExisting -- a value that is given, then the one the stack has, sent
+#     as use_previous_value, then the template's default, which is not sent;
+#     off, its supplyAll -- the given values and the defaults. The engine's
+#     option is on by default, as the CDK's --previous-parameters flag is
+#     (cli.ts:497, parse-command-line-arguments.ts:583-587), where the
+#     origin's deployStack call reads as false (deploy-stack.ts:170-177): the
+#     two cases that rely on that false pass use_previous_parameters: false.
+#   - The cases on a stack with parameters register the stack with the
+#     template and the deployed values in one call, where the origin makes two
+#     (givenStackExists, givenTemplateIs): the fake's registration keeps the
+#     ID and the events of a stack it already holds, not its parameters.
 #
 # Ported with an expectation changed, where this tool differs by design, said
 # next to the expectation:
-#   - deploy is not skipped if parameters are different: the origin also
-#     expects UsePreviousValue entries for the parameters it reuses; the
-#     engine leaves the parameters it does not name out of the request
-#     (lib/ruby_cdk/deploy/parameters.rb), and CloudFormation keeps their
-#     deployed values.
 #   - deploy is not skipped if stack is in a _FAILED state: the CDK deploys
 #     onto DELETE_FAILED (it expects CreateChangeSet and ExecuteChangeSet);
 #     the six-state table of architecture section 9 refuses every status that
@@ -55,16 +60,16 @@
 #     rollback, no replacement): the CDK fix-forwards onto the failed stack
 #     with --no-rollback; the engine refuses the state (section 9, as above).
 #
-# FINDING, left failing: no-rollback and replacement is disadvised, last row
+# FINDING, closed since: no-rollback and replacement is disadvised, last row
 # (UPDATE_COMPLETE, no rollback, replacement). The CDK refuses to execute a
 # change set that replaces a resource when rollback is disabled, and answers
 # 'replacement-requires-rollback' without executing anything
 # (lib/api/deployments/deploy-stack.ts, checkAndExecuteChangeSet: `if
 # (!rollbackEnabled && replacement) return { type:
-# 'replacement-requires-rollback' }`). This engine has no replacement check:
-# it executes the change set with disable_rollback and answers :deployed. The
-# engine is wrong or the contract is; nothing in section 21 records the
-# difference.
+# 'replacement-requires-rollback' }`). When the port was written this engine
+# had no replacement check and executed the change set. It now refuses before
+# anything is executed (architecture section 9), with ReplacementNeedsRollback,
+# and the row expects that refusal.
 #
 # Not ported, with the reason:
 #
@@ -125,9 +130,6 @@
 #     change set if the caller will execute it afterwards.
 #   - userAgentMetadata as User-Agent tokens: the engine's port carries no
 #     user agent.
-#   - --previous-parameters (UsePreviousValue), which the engine has no flag
-#     for: reuse previous parameters if requested. The difference is not in
-#     section 21; it is reported.
 #   - notificationArns, which neither DeployOptions nor the port carries:
 #     deploy is skipped if notificationArns are the same; deploy is not
 #     skipped if notificationArns are different. Not in section 21; reported.
@@ -153,7 +155,14 @@
 #   - assertIsSuccessfulDeployStackResult does what it says: a guard over the
 #     CDK's own result types, which the engine has no equivalent of.
 #
-# Parity: 117 cases in the origin; 40 ported; 77 not ported; 36 tests.
+#   Added to the origin after the first read (read at f7c9dca):
+#   - termination protection change is reported when it is the only change
+#     (method=%s) (test.each, 2 cases: change-set, direct): the change-set row
+#     asserts the CDK's line "X: termination protection disabled"
+#     (deploy-stack.ts:705), which the engine does not print when it
+#     reconciles the protection, and the direct row has no method here.
+#
+# Parity: 120 cases in the origin; 42 ported; 78 not ported; 38 tests.
 
 require "test_helper"
 require "support/deploy_fixtures"
@@ -211,12 +220,24 @@ class CdkCliDeployStackTest < Minitest::Test
     assert_equal target_template, request[:template], "the template is sent as the body"
   end
 
+  # The stacks with parameters: the origin's givenStackExists({ StackName:
+  # 'withparameters', Parameters: [...] }) followed by givenTemplateIs, in the
+  # one registration the fake keeps.
+  WITH_PARAMETERS = { "HasValue" => "TheValue", "HasDefault" => "TheOldValue" }.freeze
+
+  def given_stack_with_parameters(extra = {})
+    given_stack_exists(client, name: "withparameters", template: parameters_template, parameters: WITH_PARAMETERS.merge(extra))
+  end
+
   # test('do not reuse previous parameters if not requested')
+  #
+  # The origin gives no usePreviousParameters, which its deployStack call reads
+  # as false; the engine's option is on by default, so the port says false.
   def test_do_not_reuse_previous_parameters_if_not_requested
-    given_stack_exists(client, name: "withparameters", template: parameters_template)
+    given_stack_with_parameters
 
     deploy(client, stack: cdk_stack(name: "withparameters"), body: parameters_template,
-      options: unattended(parameters: { "HasValue" => "SomeValue", "OtherParameter" => "SomeValue" }))
+      options: unattended(parameters: { "HasValue" => "SomeValue", "OtherParameter" => "SomeValue" }, use_previous_parameters: false))
 
     request = client.kwargs_of(:create_change_set).first
     assert_equal :update, request[:change_set_type]
@@ -228,11 +249,11 @@ class CdkCliDeployStackTest < Minitest::Test
 
   # test('throw exception if not enough parameters supplied')
   def test_throw_exception_if_not_enough_parameters_supplied
-    given_stack_exists(client, name: "withparameters", template: parameters_template)
+    given_stack_with_parameters
 
     error = assert_raises(D::ParametersMissing) do
       deploy(client, stack: cdk_stack(name: "withparameters"), body: parameters_template,
-        options: unattended(parameters: { "OtherParameter" => "SomeValue" }))
+        options: unattended(parameters: { "OtherParameter" => "SomeValue" }, use_previous_parameters: false))
     end
 
     assert_match(/missing a value: HasValue/, error.message)
@@ -251,41 +272,44 @@ class CdkCliDeployStackTest < Minitest::Test
   end
 
   # test('deploy is skipped if parameters are the same')
-  #
-  # The origin reaches the skip with --previous-parameters over values deployed
-  # long ago; this engine sends the resolved values in full and compares those,
-  # so the fixture here deploys exactly what the engine would send (HasDefault
-  # takes the template default).
   def test_deploy_is_skipped_if_parameters_are_the_same
-    given_stack_exists(client, name: "withparameters", template: parameters_template,
-      parameters: { "HasValue" => "TheValue", "HasDefault" => "TheDefault", "OtherParameter" => "OtherParameter" })
+    given_stack_with_parameters("OtherParameter" => "OtherParameter")
 
     result = deploy(client, stack: cdk_stack(name: "withparameters"), body: parameters_template,
-      options: unattended(parameters: { "HasValue" => "TheValue", "OtherParameter" => "OtherParameter" }))
+      options: unattended(parameters: {}, use_previous_parameters: true))
 
     assert_equal :no_changes, result.outcome
     assert_empty client.calls_to(:create_change_set)
   end
 
   # test('deploy is not skipped if parameters are different')
-  #
-  # Changed expectation: the origin also expects UsePreviousValue entries for
-  # HasDefault and OtherParameter; this engine leaves the parameters it does
-  # not name out of the request (lib/ruby_cdk/deploy/parameters.rb), and
-  # CloudFormation keeps their deployed values. There is no
-  # --previous-parameters flag here.
   def test_deploy_is_not_skipped_if_parameters_are_different
-    given_stack_exists(client, name: "withparameters", template: parameters_template,
-      parameters: { "HasValue" => "TheValue", "HasDefault" => "TheDefault", "OtherParameter" => "OtherParameter" })
+    given_stack_with_parameters("OtherParameter" => "OtherParameter")
 
     deploy(client, stack: cdk_stack(name: "withparameters"), body: parameters_template,
-      options: unattended(parameters: { "HasValue" => "NewValue", "OtherParameter" => "OtherParameter" }))
+      options: unattended(parameters: { "HasValue" => "NewValue" }, use_previous_parameters: true))
 
     request = client.kwargs_of(:create_change_set).first
     assert_equal :update, request[:change_set_type]
     assert_equal [
       { parameter_key: "HasValue", parameter_value: "NewValue" },
-      { parameter_key: "OtherParameter", parameter_value: "OtherParameter" }
+      { parameter_key: "HasDefault", use_previous_value: true },
+      { parameter_key: "OtherParameter", use_previous_value: true }
+    ], request[:parameters]
+  end
+
+  # test('reuse previous parameters if requested')
+  def test_reuse_previous_parameters_if_requested
+    given_stack_with_parameters
+
+    deploy(client, stack: cdk_stack(name: "withparameters"), body: parameters_template,
+      options: unattended(parameters: { "OtherParameter" => "SomeValue" }, use_previous_parameters: true))
+
+    request = client.kwargs_of(:create_change_set).first
+    assert_equal [
+      { parameter_key: "HasValue", use_previous_value: true },
+      { parameter_key: "HasDefault", use_previous_value: true },
+      { parameter_key: "OtherParameter", parameter_value: "SomeValue" }
     ], request[:parameters]
   end
 
@@ -582,6 +606,26 @@ class CdkCliDeployStackTest < Minitest::Test
     deploy(client, body: target_template, options: unattended)
 
     assert_equal [ { enabled: false } ], client.calls_to(:update_termination_protection).map(&:kwargs)
+  end
+
+  # test.each('termination protection change is reported when it is the only
+  # change (method=%s)'): not ported, as the header says.
+
+  # test('termination protection is not reported when it does not change')
+  def test_termination_protection_is_not_reported_when_it_does_not_change
+    given_stack_exists(client)
+    # givenCurrentChangeSetIsEmpty(): the change set is refused as empty. The
+    # first describe answers the wait for the older change set of the same
+    # name; the second describes the new one.
+    client.on(:describe_change_set, described(status: "DELETE_COMPLETE"),
+      described(status: "FAILED", status_reason: "No updates are to be performed."))
+    out = D::Fakes::Output.new
+
+    result = deploy(client, out, body: target_template, options: unattended(force: true))
+
+    assert_equal :no_changes, result.outcome
+    assert_empty client.calls_to(:update_termination_protection)
+    assert(out.transcript.none? { |line| line.include?("termination protection") }, "nothing is said about termination protection")
   end
 
   # describe('disable rollback')

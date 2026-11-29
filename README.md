@@ -8,7 +8,7 @@ Infrastructure as code in **pure Ruby**, in the style of the AWS CDK: define sta
 
 The AWS CDK's programming model, reimplemented in Ruby. Your app file creates one `RubyCdk::App`; stacks are classes with a `build` method that declares resources, parameters and outputs; synthesis turns the object tree into CloudFormation templates whose every byte is specified, and the `ruby-cdk` CLI deploys them through change sets. Properties are written with CloudFormation's names, or in `snake_case` — the keys are normalized against AWS's own resource schemas before anything is written.
 
-"Measured against the CDK" is a number, not a claim. The CDK's own test suites are ported and run in the default gate (`rake parity`): 1,819 cases, 518 of them ported, every ported case passing, and each of the others listed in a ported file's header with the reason it is not ported. The whole suite — 2,082 runs, 24,680 assertions — passes with no AWS credential reachable; the same gate keeps line coverage above 98% over a floor of 85%, and proves that every example synthesizes byte-identical output across two runs with different Ruby hash seeds.
+"Measured against the CDK" is a number, not a claim. The CDK's own test suites are ported and run in the default gate (`rake parity`): 1,822 cases, 520 of them ported, every ported case passing, and each of the others listed in a ported file's header with the reason it is not ported. The whole suite — 2,088 runs, 24,718 assertions — passes with no AWS credential reachable; the same gate keeps line coverage above 98% over a floor of 85%, and proves that every example synthesizes byte-identical output across two runs with different Ruby hash seeds.
 
 ## Install
 
@@ -148,7 +148,7 @@ The command prints the target — account, region, profile — before the first 
 Yes executes the change set and follows the operation, printing each event as it arrives and the outputs at the end. Anything else stops: the change set is deleted, and a not-yet-created stack is deleted with it, so a refused deploy leaves nothing behind. A stack without an `env` deploys wherever your credentials point, after the command prints the target. Useful options:
 
 - `--yes` — deploy without asking. Without a terminal the command stops at the question anyway (exit 4, nothing deployed), so unattended runs must say `--yes`.
-- `--parameters K=V,K=V` and `--tags K=V,K=V` — template parameters and stack tags.
+- `--parameters K=V,K=V` and `--tags K=V,K=V` — template parameters and stack tags. A parameter you don't name again keeps the value the stack was last deployed with (the CDK's `--previous-parameters`, on by default); with `--no-previous-parameters` every parameter without a template default must be named on every deploy.
 - `--outputs-file PATH` — the outputs of each stack as JSON.
 - `--no-execute` — create the change set and leave it for the console.
 - `--on-failure DELETE|ROLLBACK|DO_NOTHING` — what CloudFormation does when a first deploy fails (default `DELETE`, so a failed creation cleans up after itself).
