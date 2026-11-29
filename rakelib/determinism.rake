@@ -24,7 +24,8 @@ module Tools
     EXAMPLES = {
       "hello" => "examples/hello/cdk.rb",
       "lambda" => "examples/lambda/cdk.rb",
-      "app" => "examples/app/cdk.rb"
+      "app" => "examples/app/cdk.rb",
+      "api" => "examples/api/cdk.rb"
     }.freeze
     ROOT = File.expand_path("..", __dir__)
 

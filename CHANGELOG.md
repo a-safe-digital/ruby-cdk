@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **The `api` example.** The Wave 8 constructs in one stack, in the shape
+  of the sandbox app that deployed and answered 200 on 2026-11-27: a
+  function behind an `ApiGateway::RestApi` proxy and an `Events::Rule`
+  schedule, with an `SQS::Queue`, an `SNS::Topic` and an `SSM::Parameter`
+  granted to its role and a `SecretsManager::Secret` reference in its
+  environment. The REST API's methods are authorized with IAM
+  (`authorization: :aws_iam`, the CDK's `defaultMethodOptions` at the
+  pinned commit), so the example passes `RC-APIGW-001` with no
+  suppression. It is the fourth example under the cross-seed determinism
+  gate and the nag rules: its template is committed under
+  `test/fixtures/templates/api/`, the first fixture to carry the two
+  `AWS::Lambda::Permission` resources a service principal needs, for
+  `apigateway.amazonaws.com` and `events.amazonaws.com`.
 - **`deploy --hotswap` and `--hotswap-fallback`.** The CDK's
   development-loop fast path: the deploy is diffed against the deployed
   template, and when every change is a Lambda function's code (an asset's S3

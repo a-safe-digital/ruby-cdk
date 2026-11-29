@@ -1,0 +1,393 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Resources": {
+    "RoleResource": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Action": "sts:AssumeRole",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              }
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+        ],
+        "RoleName": "api-role-6ff827bc"
+      }
+    },
+    "JobsResource": {
+      "Type": "AWS::SQS::Queue"
+    },
+    "EventsResource": {
+      "Type": "AWS::SNS::Topic"
+    },
+    "GreetingResource": {
+      "Type": "AWS::SSM::Parameter",
+      "Properties": {
+        "Type": "String",
+        "Value": "hello from Parameter Store",
+        "Description": "A greeting the function is granted to read"
+      }
+    },
+    "FnLogGroupResource": {
+      "Type": "AWS::Logs::LogGroup",
+      "DeletionPolicy": "RetainExceptOnCreate",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/api-fn-1edaf629",
+        "RetentionInDays": 731
+      }
+    },
+    "FnResource": {
+      "Type": "AWS::Lambda::Function",
+      "DependsOn": [
+        "RoleResource",
+        "FnLogGroupResource"
+      ],
+      "Properties": {
+        "FunctionName": "api-fn-1edaf629",
+        "Code": {
+          "S3Bucket": "ruby-cdk-assets-111122223333-eu-central-1",
+          "S3Key": "706bbfc51a42f2b7173dc2201e438d6b3b5e1bbb0f16948ecd59ad8a9e57bc26.zip"
+        },
+        "Handler": "app.handler",
+        "Runtime": "ruby4.0",
+        "Role": {
+          "Fn::GetAtt": [
+            "RoleResource",
+            "Arn"
+          ]
+        },
+        "Environment": {
+          "Variables": {
+            "QUEUE_URL": {
+              "Ref": "JobsResource"
+            },
+            "TOPIC_ARN": {
+              "Fn::GetAtt": [
+                "EventsResource",
+                "TopicArn"
+              ]
+            },
+            "GREETING_PARAMETER": {
+              "Ref": "GreetingResource"
+            },
+            "DB_PASSWORD": {
+              "Fn::Sub": "{{resolve:secretsmanager:arn:${AWS::Partition}:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:api/db-password:SecretString:::}}"
+            }
+          }
+        }
+      }
+    },
+    "ScheduleResource": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Description": "Calls the function every five minutes",
+        "State": "ENABLED",
+        "ScheduleExpression": "rate(5 minutes)",
+        "Targets": [
+          {
+            "Id": "Target0",
+            "Arn": {
+              "Fn::GetAtt": [
+                "FnResource",
+                "Arn"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "FnAllowEventRuleScheduleResource": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "FnResource",
+            "Arn"
+          ]
+        },
+        "Principal": "events.amazonaws.com",
+        "SourceArn": {
+          "Fn::GetAtt": [
+            "ScheduleResource",
+            "Arn"
+          ]
+        }
+      }
+    },
+    "ApiResource": {
+      "Type": "AWS::ApiGateway::RestApi",
+      "Properties": {
+        "Name": "Api"
+      }
+    },
+    "ApiProxy": {
+      "Type": "AWS::ApiGateway::Resource",
+      "Properties": {
+        "ParentId": {
+          "Fn::GetAtt": [
+            "ApiResource",
+            "RootResourceId"
+          ]
+        },
+        "PathPart": "{proxy+}",
+        "RestApiId": {
+          "Ref": "ApiResource"
+        }
+      }
+    },
+    "ApiRootMethod": {
+      "Type": "AWS::ApiGateway::Method",
+      "Properties": {
+        "HttpMethod": "ANY",
+        "ResourceId": {
+          "Fn::GetAtt": [
+            "ApiResource",
+            "RootResourceId"
+          ]
+        },
+        "RestApiId": {
+          "Ref": "ApiResource"
+        },
+        "AuthorizationType": "AWS_IAM",
+        "Integration": {
+          "Type": "AWS_PROXY",
+          "IntegrationHttpMethod": "POST",
+          "Uri": {
+            "Fn::Sub": [
+              "arn:${AWS::Partition}:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${FunctionArn}/invocations",
+              {
+                "FunctionArn": {
+                  "Fn::GetAtt": [
+                    "FnResource",
+                    "Arn"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "ApiProxyMethod": {
+      "Type": "AWS::ApiGateway::Method",
+      "Properties": {
+        "HttpMethod": "ANY",
+        "ResourceId": {
+          "Ref": "ApiProxy"
+        },
+        "RestApiId": {
+          "Ref": "ApiResource"
+        },
+        "AuthorizationType": "AWS_IAM",
+        "Integration": {
+          "Type": "AWS_PROXY",
+          "IntegrationHttpMethod": "POST",
+          "Uri": {
+            "Fn::Sub": [
+              "arn:${AWS::Partition}:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${FunctionArn}/invocations",
+              {
+                "FunctionArn": {
+                  "Fn::GetAtt": [
+                    "FnResource",
+                    "Arn"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "FnApiPermissionApiResource": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "FnResource",
+            "Arn"
+          ]
+        },
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Sub": [
+            "arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${__ApiId}/*/*/*",
+            {
+              "__ApiId": {
+                "Ref": "ApiResource"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ApiDeploymentcc2f6a2e": {
+      "Type": "AWS::ApiGateway::Deployment",
+      "DependsOn": [
+        "ApiRootMethod",
+        "ApiProxyMethod"
+      ],
+      "Properties": {
+        "RestApiId": {
+          "Ref": "ApiResource"
+        },
+        "Description": "Automatically created by the RestApi construct"
+      }
+    },
+    "ApiStage": {
+      "Type": "AWS::ApiGateway::Stage",
+      "Properties": {
+        "StageName": "prod",
+        "RestApiId": {
+          "Ref": "ApiResource"
+        },
+        "DeploymentId": {
+          "Ref": "ApiDeploymentcc2f6a2e"
+        }
+      }
+    },
+    "RoleDefaultPolicy": {
+      "Type": "AWS::IAM::Policy",
+      "Properties": {
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Action": [
+                "sqs:SendMessage",
+                "sqs:GetQueueAttributes",
+                "sqs:GetQueueUrl"
+              ],
+              "Effect": "Allow",
+              "Resource": {
+                "Fn::GetAtt": [
+                  "JobsResource",
+                  "Arn"
+                ]
+              }
+            },
+            {
+              "Action": [
+                "sqs:ReceiveMessage",
+                "sqs:ChangeMessageVisibility",
+                "sqs:GetQueueUrl",
+                "sqs:DeleteMessage",
+                "sqs:GetQueueAttributes"
+              ],
+              "Effect": "Allow",
+              "Resource": {
+                "Fn::GetAtt": [
+                  "JobsResource",
+                  "Arn"
+                ]
+              }
+            },
+            {
+              "Action": "sns:Publish",
+              "Effect": "Allow",
+              "Resource": {
+                "Fn::GetAtt": [
+                  "EventsResource",
+                  "TopicArn"
+                ]
+              }
+            },
+            {
+              "Action": [
+                "ssm:DescribeParameters",
+                "ssm:GetParameters",
+                "ssm:GetParameter",
+                "ssm:GetParameterHistory"
+              ],
+              "Effect": "Allow",
+              "Resource": {
+                "Fn::Sub": [
+                  "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${ParameterName}",
+                  {
+                    "ParameterName": {
+                      "Ref": "GreetingResource"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "PolicyName": "RoleDefaultPolicy",
+        "Roles": [
+          {
+            "Ref": "RoleResource"
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "ApiEndpoint": {
+      "Value": {
+        "Fn::Join": [
+          "",
+          [
+            "https://",
+            {
+              "Ref": "ApiResource"
+            },
+            ".execute-api.",
+            {
+              "Ref": "AWS::Region"
+            },
+            ".",
+            {
+              "Ref": "AWS::URLSuffix"
+            },
+            "/",
+            {
+              "Ref": "ApiStage"
+            },
+            "/"
+          ]
+        ]
+      }
+    },
+    "FunctionName": {
+      "Value": {
+        "Ref": "FnResource"
+      },
+      "Description": "The name of the function"
+    },
+    "FunctionArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "FnResource",
+          "Arn"
+        ]
+      },
+      "Description": "The ARN of the function"
+    },
+    "QueueUrl": {
+      "Value": {
+        "Ref": "JobsResource"
+      },
+      "Description": "The URL of the jobs queue"
+    },
+    "TopicArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "EventsResource",
+          "TopicArn"
+        ]
+      },
+      "Description": "The ARN of the events topic"
+    }
+  }
+}

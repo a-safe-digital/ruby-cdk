@@ -1,0 +1,19 @@
+{
+  "ruby_cdk_version": "0.1.0",
+  "schema_version": "resource specification 273.0.0, model sha256:72a25b4155afd84bfb1f287157d0ca45b2354799a22a2e03e09865975b13cab9, model format 1",
+  "stacks": [
+    {
+      "name": "api",
+      "template": "api.template.json",
+      "template_hash": "sha256:213f903e3abb6e62a7706bc95f632c1889f188d96414012408c6d2d2a4ea6fef",
+      "env": {
+        "account": "111122223333",
+        "region": "eu-central-1"
+      },
+      "dependencies": [],
+      "assets": [
+        "sha256:706bbfc51a42f2b7173dc2201e438d6b3b5e1bbb0f16948ecd59ad8a9e57bc26"
+      ]
+    }
+  ]
+}

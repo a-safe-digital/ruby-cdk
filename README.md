@@ -8,7 +8,7 @@ Infrastructure as code in **pure Ruby**, in the style of the AWS CDK: define sta
 
 The AWS CDK's programming model, reimplemented in Ruby. Your app file creates one `RubyCdk::App`; stacks are classes with a `build` method that declares resources, parameters and outputs; synthesis turns the object tree into CloudFormation templates whose every byte is specified, and the `ruby-cdk` CLI deploys them through change sets. Properties are written with CloudFormation's names, or in `snake_case` — the keys are normalized against AWS's own resource schemas before anything is written.
 
-"Measured against the CDK" is a number, not a claim. The CDK's own test suites are ported and run in the default gate (`rake parity`): 1,819 cases, 518 of them ported, every ported case passing, and each of the others listed in a ported file's header with the reason it is not ported. The whole suite — 2,073 runs, 24,654 assertions — passes with no AWS credential reachable; the same gate keeps line coverage above 98% over a floor of 85%, and proves that every example synthesizes byte-identical output across two runs with different Ruby hash seeds.
+"Measured against the CDK" is a number, not a claim. The CDK's own test suites are ported and run in the default gate (`rake parity`): 1,819 cases, 518 of them ported, every ported case passing, and each of the others listed in a ported file's header with the reason it is not ported. The whole suite — 2,075 runs, 24,658 assertions — passes with no AWS credential reachable; the same gate keeps line coverage above 98% over a floor of 85%, and proves that every example synthesizes byte-identical output across two runs with different Ruby hash seeds.
 
 ## Install
 
@@ -289,6 +289,7 @@ Works today:
 - The test kit, `RubyCdk::Test`, with the CDK's assertions ported.
 - A stack is created, updated through a change set, deployed again with nothing changed, and destroyed, end to end in CI against the AWS Emulator, which answers as CloudFormation does (`rake integration`).
 - Curated constructs — `S3::Bucket`, `IAM::Role`, `Lambda::Function`, `DynamoDB::Table`, `SQS::Queue`, `SNS::Topic`, `Logs::LogGroup`, `SSM::Parameter`, a `SecretsManager::Secret` reference, `Events::Rule`, `ApiGateway::RestApi` — with explicit grants, and `ruby-cdk diff` against the deployed template.
+- Two examples that put the constructs in one stack: `examples/app` — a function, a table, a bucket and one least-privilege role for them all — and `examples/api` — a function behind a REST API and a scheduled rule, with the queue, topic and parameter grants and the two Lambda permissions a service principal needs to call a function itself. Both are under the determinism and nag gates.
 
 Next: context providers (lookups of existing resources). `deploy --hotswap` is there (see "The hotswap fast path" above).
 
