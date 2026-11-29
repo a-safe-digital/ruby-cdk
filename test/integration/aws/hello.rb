@@ -2,11 +2,11 @@
 
 # The AWS side of the harness, for Wave 1's `examples/hello`. This file is
 # loaded by `rake integration` and by nothing else; `rake test` never sees it.
-# It is the only place in the repository that calls AWS, and it runs only under
-# WF-5 (docs/06-workflows.md): the owner has approved the run, and the three
-# variables of the protocol are in the environment. `rake integration` fails
-# closed when any of the three is missing, before anything is loaded that could
-# reach AWS.
+# It and lambda.rb, beside it, are the only places in the repository that call
+# AWS, and they run only under WF-5 (docs/06-workflows.md): the owner has
+# approved the run, and the three variables of the protocol are in the
+# environment. `rake integration` fails closed when any of the three is
+# missing, before anything is loaded that could reach AWS.
 
 require "ruby_cdk"
 require_relative "../guard"

@@ -26,7 +26,7 @@ jobs:
           bundler-cache: true
       - name: The full gate
         run: bundle exec rake
-      - name: The emulator scenario, deployed and destroyed
+      - name: Both emulator scenarios, the stack and the Lambda hotswap, end to end
         run: |
           mkdir -p "$HOME/.aws-emulator-build"
           cat > "$HOME/.aws-emulator-build/Dockerfile" <<'DOCKERFILE'
