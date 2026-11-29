@@ -287,10 +287,10 @@ Works today:
 - File assets with content hashing, zipping at deploy, and the bootstrap bucket; templates above 51,200 bytes deploy by URL.
 - The nag rule pack — seventeen security rules over every template of `cdk.out`, run with `rake nag`, suppressed per resource or in `.ruby-cdk/nag.yml`.
 - The test kit, `RubyCdk::Test`, with the CDK's assertions ported.
-- Deploy and destroy run end to end in CI against an emulator that speaks CloudFormation's real API (`rake integration`).
+- A stack is created, updated through a change set, deployed again with nothing changed, and destroyed, end to end in CI against the AWS Emulator, which answers as CloudFormation does (`rake integration`).
 - Curated constructs — `S3::Bucket`, `IAM::Role`, `Lambda::Function`, `DynamoDB::Table`, `SQS::Queue`, `SNS::Topic`, `Logs::LogGroup`, `SSM::Parameter`, a `SecretsManager::Secret` reference, `Events::Rule`, `ApiGateway::RestApi` — with explicit grants, and `ruby-cdk diff` against the deployed template.
 
-Next: context providers (lookups of existing resources) and hotswap.
+Next: context providers (lookups of existing resources). `deploy --hotswap` is there (see "The hotswap fast path" above).
 
 And the honest part: this is 0.1.0. The APIs — `Stack`, `App`, `Test`, the constructs, the CLI options — may still change between versions. Pin the version you build against.
 

@@ -99,7 +99,7 @@ jobs:
   # way it checks the sandbox's. This is the pre-flight layer; the release
   # evidence still comes from the real sandbox (WF-5).
   emulator:
-    name: Deploy and destroy against the AWS Emulator
+    name: Create, update and destroy against the AWS Emulator
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -107,7 +107,7 @@ jobs:
         with:
           ruby-version: "4.0"
           bundler-cache: true
-      - name: Emulator up, SDK pointed at it, hello deployed and destroyed
+      - name: Emulator up, SDK pointed at it, hello created, updated, deployed again and destroyed
         run: |
           mkdir -p "$HOME/.aws-emulator-build" "$HOME/.aws/emulator"
           # The container runs as uid 1000 and Docker creates the mounted
