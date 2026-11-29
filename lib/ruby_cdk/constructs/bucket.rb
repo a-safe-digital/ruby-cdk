@@ -3,6 +3,7 @@
 require_relative "../errors"
 require_relative "../fn"
 require_relative "grant"
+require_relative "kms_key"
 
 module RubyCdk
   module S3
@@ -11,6 +12,7 @@ module RubyCdk
     #
     #   RubyCdk::S3::Bucket.new(stack, "Images",
     #     versioned: true, bucket_name: "my-images-1a2b3c4d")
+    #   RubyCdk::S3::Bucket.new(stack, "Images", encryption: :kms, encryption_key: key)
     #
     # Defaults, and where they differ from the CDK (architecture section 7
     # wins; both rows are listed in section 21):
@@ -34,13 +36,28 @@ module RubyCdk
     #     synthesis gives every AWS::S3::Bucket, as the CDK's
     #     applyRemovalPolicy does.
     #
+    # Customer-managed encryption is the CDK's KMS mode (bucket.ts:2873-2892,
+    # parseEncryption): encryption: :kms writes aws:kms with the key's ARN in
+    # KMSMasterKeyID. encryption_key is a RubyCdk::KMS::Key, the ARN of a key
+    # that exists, or an intrinsic; with none given a key is created under the
+    # bucket, id Key, described "Created by <the bucket's path>" and with
+    # rotation on, as the CDK's. A key given with no encryption: implies :kms,
+    # as in the CDK - and a key given with any other mode is refused, as the
+    # CDK refuses it (EncryptionkeySpecified). bucketKeyEnabled and the DSSE
+    # modes are not carried.
+    #
     # The grants are the CDK's read and readWrite (aws-s3/lib/bucket-grants.ts
     # and perms.ts, at the same commit): read is s3:GetObject*, s3:GetBucket*
     # and s3:List* on the bucket ARN and on the objects' ARN; read_write adds
-    # the delete and put actions. A bucket encrypted with a KMS key here has no
-    # key object to grant on, so the kms:* actions the CDK adds on the key are
-    # not granted; use encryption: :kms_managed only with principals that
-    # already may use aws/s3.
+    # the delete and put actions. On a bucket encrypted with a customer-managed
+    # key, each also grants the key's actions on the key's ARN, a second
+    # statement on the same principal's policy: read adds kms:Decrypt and
+    # kms:DescribeKey (KEY_READ_ACTIONS), read_write those and the write set,
+    # kms:Encrypt, kms:ReEncrypt* and kms:GenerateDataKey* (KEY_WRITE_ACTIONS,
+    # its kms:Decrypt already in the read set), as the CDK's grantOnKey does
+    # (BucketBase#grantOnKey, bucket.ts:675-679; bucket-grants.ts:52-54 and
+    # 177-183). A bucket under :kms_managed has no key to grant on: its
+    # principals need aws/s3's key already.
     class Bucket < Construct
       # The four settings, all true, as the CDK's BlockPublicAccess.BLOCK_ALL.
       PUBLIC_ACCESS_BLOCK = {
@@ -64,11 +81,37 @@ module RubyCdk
         "s3:PutObjectTagging", "s3:PutObjectVersionTagging", "s3:Abort*"
       ].freeze
 
-      attr_reader :encryption, :public_access_block
+      # The CDK's key actions of a KMS-encrypted bucket (perms.ts,
+      # KEY_READ_ACTIONS): what read grants on the key.
+      KEY_READ_ACTIONS = [ "kms:Decrypt", "kms:DescribeKey" ].freeze
 
-      def initialize(scope, id, bucket_name: nil, versioned: false, encryption: :s3_managed, public_access_block: nil)
+      # perms.ts, KEY_WRITE_ACTIONS: the write set, with the Decrypt that
+      # multipart uploads need.
+      KEY_WRITE_ACTIONS = [ "kms:Encrypt", "kms:ReEncrypt*", "kms:GenerateDataKey*", "kms:Decrypt" ].freeze
+
+      # readWrite's key actions: the two lists without a repeat, first
+      # occurrences kept (bucket-grants.ts:177-183).
+      KEY_READ_WRITE_ACTIONS = (KEY_READ_ACTIONS + KEY_WRITE_ACTIONS).uniq.freeze
+
+      # What encryption: is when it is not given (bucket.ts:2827-2831 picks
+      # KMS for a key and UNENCRYPTED otherwise; section 7 makes SSE-S3 the
+      # written default here).
+      DEFAULT_ENCRYPTION = :s3_managed
+
+      # Stands for an encryption: that was not given, which nil is not: nil is
+      # UNENCRYPTED, the rule left out.
+      UNSET = Object.new.freeze
+      private_constant :UNSET
+
+      ENCRYPTION_NAMES = { nil => "UNENCRYPTED", s3_managed: "S3_MANAGED", kms_managed: "KMS_MANAGED", kms: "KMS" }.freeze
+      private_constant :ENCRYPTION_NAMES
+
+      attr_reader :encryption, :public_access_block, :encryption_key
+
+      def initialize(scope, id, bucket_name: nil, versioned: false, encryption: UNSET, encryption_key: nil, public_access_block: nil)
         super(scope, id)
-        @encryption = valid_encryption(encryption)
+        @encryption_key = encryption_key && KMS.key_reference(encryption_key, "#{path}: encryption_key")
+        @encryption, @encryption_key = parse_encryption(encryption, @encryption_key)
         @bucket_name = valid_bucket_name(bucket_name)
         @public_access_block = public_access_settings(public_access_block)
 
@@ -108,24 +151,46 @@ module RubyCdk
       # Grants read on the bucket and its contents to the principal: the CDK's
       # grantRead (bucket-grants.ts, read). An IAM::Role carries the statement
       # on its own policy; a principal named by ARN gets the Grant back
-      # unapplied.
+      # unapplied. Under a customer-managed key, the key's read actions are
+      # granted the same way, after it.
       def grant_read(principal, objects_key_pattern: "*")
-        Constructs::Grant.add_to_principal(principal, READ_ACTIONS, [ arn, objects_arn(objects_key_pattern) ])
+        grant = Constructs::Grant.add_to_principal(principal, READ_ACTIONS, [ arn, objects_arn(objects_key_pattern) ])
+        KMS.grant_on_key(@encryption_key, principal, KEY_READ_ACTIONS) if @encryption_key
+        grant
       end
 
       # Grants read and write: the CDK's grantReadWrite (bucket-grants.ts,
       # readWrite, with the put actions its S3_GRANT_WRITE_WITHOUT_ACL flag
-      # enables).
+      # enables). Under a customer-managed key, the key's read and write
+      # actions are granted the same way, after it.
       def grant_read_write(principal, objects_key_pattern: "*")
-        Constructs::Grant.add_to_principal(principal, READ_WRITE_ACTIONS, [ arn, objects_arn(objects_key_pattern) ])
+        grant = Constructs::Grant.add_to_principal(principal, READ_WRITE_ACTIONS, [ arn, objects_arn(objects_key_pattern) ])
+        KMS.grant_on_key(@encryption_key, principal, KEY_READ_WRITE_ACTIONS) if @encryption_key
+        grant
       end
 
       private
 
+      # The mode when encryption: was given, else nil.
       def valid_encryption(value)
-        return value if value.nil? || %i[s3_managed kms_managed].include?(value)
+        return value if value.nil? || %i[s3_managed kms_managed kms].include?(value)
 
-        raise UsageError, "#{path}: encryption takes :s3_managed, :kms_managed or nil, got #{value.inspect}"
+        raise UsageError, "#{path}: encryption takes :s3_managed, :kms_managed, :kms or nil, got #{value.inspect}"
+      end
+
+      # The port of parseEncryption (bucket.ts:2823-2955) over the modes this
+      # tool carries. Answers [the mode, the key]. The CDK's default is KMS
+      # for a key and UNENCRYPTED otherwise; here a bucket built without
+      # either is SSE-S3 (section 7), and a key still implies KMS.
+      def parse_encryption(encryption, key)
+        encryption = encryption.equal?(UNSET) ? (key ? :kms : DEFAULT_ENCRYPTION) : valid_encryption(encryption)
+        if encryption != :kms && key
+          raise UsageError, "#{path}: encryption_key is specified, so 'encryption' must be set to KMS or DSSE " \
+            "(value: #{ENCRYPTION_NAMES.fetch(encryption)})"
+        end
+
+        key ||= KMS::Key.new(self, "Key", description: "Created by #{path}", enable_key_rotation: true) if encryption == :kms
+        [ encryption, key ]
       end
 
       # S3's own rules for a bucket name, as the CDK validates them
@@ -175,14 +240,17 @@ module RubyCdk
 
       # The CDK's rendering per mode (bucket.ts, parseEncryption): SSE-S3 is
       # the AES256 algorithm, KMS_MANAGED the aws:kms one with the AWS-managed
-      # key, and nothing is written when encryption is nil.
+      # key, KMS the aws:kms one with the customer-managed key's ARN beside it
+      # (bucket.ts:2879-2890), and nothing is written when encryption is nil.
       def encryption_property
         return nil if @encryption.nil?
 
-        algorithm = @encryption == :kms_managed ? "aws:kms" : "AES256"
+        algorithm = @encryption == :s3_managed ? "AES256" : "aws:kms"
+        by_default = { "SSEAlgorithm" => algorithm }
+        by_default = { "KMSMasterKeyID" => KMS.key_arn(@encryption_key), "SSEAlgorithm" => algorithm } if @encryption == :kms
         {
           "ServerSideEncryptionConfiguration" => [
-            { "ServerSideEncryptionByDefault" => { "SSEAlgorithm" => algorithm } }
+            { "ServerSideEncryptionByDefault" => by_default }
           ]
         }
       end

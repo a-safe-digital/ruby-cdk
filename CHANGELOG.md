@@ -48,6 +48,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   list. The CDK's five parameter cases of deploy-stack.test.ts are ported as
   the origin has them (`test/cdk/cli/deploy_stack_test.rb`: 120 cases at
   f7c9dca, 42 ported).
+- **`KMS::Key`, and customer-managed encryption on the stateful constructs.**
+  `RubyCdk::KMS::Key` is the CDK's Key (aws-kms/lib/key.ts, read at the
+  pinned commit): an `AWS::KMS::Key` with the CDK's default key policy — one
+  statement delegating the account's IAM through `kms:*` — replaced by
+  `policy:` when statements are given and extended by
+  `add_to_resource_policy`; `description`, `enabled`, `enable_key_rotation`,
+  `rotation_period`, `pending_window`, `key_spec`, `key_usage`,
+  `multi_region`, `admins:` and an `alias_name:` (an `AWS::KMS::Alias`, more
+  through `add_alias`); and the CDK's grants — `grant_encrypt_decrypt`,
+  `grant_decrypt`, `grant_encrypt`, the sign, verify and MAC ones,
+  `grant_admin` and `grant` — each a statement on the key's ARN in the
+  principal's own policy. Every construct that takes a key takes a
+  `KMS::Key`, the ARN of a key that exists, or an intrinsic. `S3::Bucket`
+  gains `encryption: :kms` with `encryption_key:` (a key is created under the
+  bucket when none is given, and a key with no `encryption:` implies KMS),
+  and `grant_read` / `grant_read_write` add the key's actions. `SQS::Queue`
+  gains `encryption:` (`:unencrypted`, `:kms_managed`, `:kms`,
+  `:sqs_managed`), `encryption_master_key:` and `data_key_reuse:`, and its
+  consume and send grants add the key's actions; a key given over another
+  mode is refused, naming `encryption: :kms`, where the CDK switches the mode
+  and annotates a warning. `SNS::Topic` gains `master_key:`, and publish adds
+  the key's actions. `DynamoDB::Table` gains `encryption:` (`:default`,
+  `:aws_managed`, `:customer_managed`) and `encryption_key:`, and its read,
+  read-write and full-access grants add the key's actions. No default
+  changed. The CDK's own cases are ported: `key.test.ts` (80 of 112) in
+  `test/cdk/constructs/kms_key_test.rb`, and the encryption and key-grant
+  cases of the other four in their files, whose headers now count the
+  deprecated, skipped and tabulated cases of their origins (bucket 243, not
+  200; queue 65, not 59; topic 60, not 54; table 187, not 166). Parity now
+  2,007 cases, 627 ported.
 - **`deploy --hotswap` and `--hotswap-fallback`.** The CDK's
   development-loop fast path: the deploy is diffed against the deployed
   template, and when every change is a Lambda function's code (an asset's S3

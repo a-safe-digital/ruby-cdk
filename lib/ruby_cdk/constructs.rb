@@ -9,7 +9,7 @@
 #   RubyCdk::DynamoDB::Table, RubyCdk::SQS::Queue, RubyCdk::SNS::Topic,
 #   RubyCdk::Logs::LogGroup, RubyCdk::SSM::Parameter,
 #   RubyCdk::SecretsManager::Secret, RubyCdk::Events::Rule,
-#   RubyCdk::ApiGateway::RestApi
+#   RubyCdk::ApiGateway::RestApi, RubyCdk::KMS::Key
 #
 # The sources behind the defaults were read in aws/aws-cdk at commit
 # c070afb54b9e4dbddd52a85a21077fe970354985 (main, read on 2026-11-25,
@@ -54,6 +54,7 @@ end
 require_relative "constructs/policy_statement"
 require_relative "constructs/grant"
 require_relative "constructs/role"
+require_relative "constructs/kms_key"
 require_relative "constructs/bucket"
 require_relative "constructs/log_group"
 require_relative "constructs/function"

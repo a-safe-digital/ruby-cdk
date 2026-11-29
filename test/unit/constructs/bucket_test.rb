@@ -104,7 +104,140 @@ class ConstructsBucketTest < CoreHelpers::TestCase
       build_stack { RubyCdk::S3::Bucket.new(self, "Bucket", encryption: :unencrypted) }
     end
 
-    assert_match(/encryption takes :s3_managed, :kms_managed or nil/, error.message)
+    assert_match(/encryption takes :s3_managed, :kms_managed, :kms or nil/, error.message)
+  end
+
+  def test_the_grants_of_a_kms_bucket_carry_the_key_s_actions
+    built, = build_stack do
+      key = RubyCdk::KMS::Key.new(self, "Key")
+      bucket = RubyCdk::S3::Bucket.new(self, "Bucket", encryption: :kms, encryption_key: key)
+      reader = RubyCdk::IAM::Role.new(self, "Reader", assumed_by: "lambda.amazonaws.com")
+      writer = RubyCdk::IAM::Role.new(self, "Writer", assumed_by: "lambda.amazonaws.com")
+      bucket.grant_read(reader, objects_key_pattern: "home/*")
+      bucket.grant_read_write(writer)
+    end
+    template = RubyCdk::Test.template(built)
+
+    # read: the s3 statement, then the key's read actions on the key's ARN.
+    template.has_resource_properties("AWS::IAM::Policy", {
+      "PolicyDocument" => {
+        "Statement" => [
+          {
+            "Action" => [ "s3:GetObject*", "s3:GetBucket*", "s3:List*" ],
+            "Effect" => "Allow",
+            "Resource" => [
+              { "Fn::GetAtt" => [ "BucketResource", "Arn" ] },
+              { "Fn::Join" => [ "", [ { "Fn::GetAtt" => [ "BucketResource", "Arn" ] }, "/home/*" ] ] }
+            ]
+          },
+          {
+            "Action" => [ "kms:Decrypt", "kms:DescribeKey" ],
+            "Effect" => "Allow",
+            "Resource" => { "Fn::GetAtt" => [ "KeyResource", "Arn" ] }
+          }
+        ],
+        "Version" => "2012-10-17"
+      },
+      "Roles" => [ { "Ref" => "ReaderResource" } ]
+    })
+    # read_write: the key's read and write actions, its Decrypt written once.
+    template.has_resource_properties("AWS::IAM::Policy", {
+      "PolicyDocument" => {
+        "Statement" => [
+          {
+            "Action" => [
+              "s3:GetObject*", "s3:GetBucket*", "s3:List*",
+              "s3:DeleteObject*",
+              "s3:PutObject", "s3:PutObjectLegalHold", "s3:PutObjectRetention",
+              "s3:PutObjectTagging", "s3:PutObjectVersionTagging", "s3:Abort*"
+            ],
+            "Effect" => "Allow",
+            "Resource" => [
+              { "Fn::GetAtt" => [ "BucketResource", "Arn" ] },
+              { "Fn::Join" => [ "", [ { "Fn::GetAtt" => [ "BucketResource", "Arn" ] }, "/*" ] ] }
+            ]
+          },
+          {
+            "Action" => [ "kms:Decrypt", "kms:DescribeKey", "kms:Encrypt", "kms:ReEncrypt*", "kms:GenerateDataKey*" ],
+            "Effect" => "Allow",
+            "Resource" => { "Fn::GetAtt" => [ "KeyResource", "Arn" ] }
+          }
+        ],
+        "Version" => "2012-10-17"
+      },
+      "Roles" => [ { "Ref" => "WriterResource" } ]
+    })
+    template.resource_count_is("AWS::IAM::Policy", 2)
+  end
+
+  def test_a_kms_managed_bucket_grants_nothing_on_a_key
+    built, = build_stack do
+      bucket = RubyCdk::S3::Bucket.new(self, "Bucket", encryption: :kms_managed)
+      bucket.grant_read_write(RubyCdk::IAM::Role.new(self, "Writer", assumed_by: "lambda.amazonaws.com"))
+    end
+
+    RubyCdk::Test.template(built).has_resource_properties("AWS::IAM::Policy", {
+      "PolicyDocument" => {
+        "Statement" => RubyCdk::Test.array_with([
+          RubyCdk::Test.object_like("Effect" => "Allow", "Resource" => RubyCdk::Test.array_with([
+            { "Fn::GetAtt" => [ "BucketResource", "Arn" ] }
+          ]))
+        ])
+      }
+    })
+    statements = RubyCdk::Test.template(built).get("Resources.WriterDefaultPolicy.Properties.PolicyDocument.Statement").as_array
+    assert_equal 1, statements.length
+    refute statements.first["Action"].any? { |action| action.start_with?("kms:") }
+  end
+
+  def test_a_key_given_as_an_arn_is_written_and_granted_on
+    arn = "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab"
+    built, bucket = build_stack do
+      RubyCdk::S3::Bucket.new(self, "Bucket", encryption: :kms, encryption_key: arn).tap do |bucket|
+        bucket.grant_read(RubyCdk::IAM::Role.new(self, "Reader", assumed_by: "lambda.amazonaws.com"))
+      end
+    end
+    template = RubyCdk::Test.template(built)
+
+    assert_equal arn, bucket.encryption_key
+    assert_equal :kms, bucket.encryption
+    template.resource_count_is("AWS::KMS::Key", 0)
+    template.has_resource_properties("AWS::S3::Bucket", {
+      "BucketEncryption" => { "ServerSideEncryptionConfiguration" => [
+        { "ServerSideEncryptionByDefault" => { "KMSMasterKeyID" => arn, "SSEAlgorithm" => "aws:kms" } }
+      ] }
+    })
+    template.has_resource_properties("AWS::IAM::Policy", {
+      "PolicyDocument" => { "Statement" => RubyCdk::Test.array_with([
+        { "Action" => [ "kms:Decrypt", "kms:DescribeKey" ], "Effect" => "Allow", "Resource" => arn }
+      ]) }
+    })
+  end
+
+  def test_two_kms_buckets_get_a_key_each
+    built, = build_stack do
+      RubyCdk::S3::Bucket.new(self, "Bucket", encryption: :kms)
+      RubyCdk::S3::Bucket.new(self, "Bucket2", encryption: :kms)
+    end
+    template = RubyCdk::Test.template(built)
+
+    template.resource_count_is("AWS::KMS::Key", 2)
+    template.has_resource_properties("AWS::KMS::Key", { "Description" => "Created by App/Stack/Bucket", "EnableKeyRotation" => true })
+    template.has_resource_properties("AWS::KMS::Key", { "Description" => "Created by App/Stack/Bucket2", "EnableKeyRotation" => true })
+    rule = [ "Properties", "BucketEncryption", "ServerSideEncryptionConfiguration", 0,
+      "ServerSideEncryptionByDefault", "KMSMasterKeyID" ]
+    assert_equal({ "Fn::GetAtt" => [ "BucketKeyResource", "Arn" ] },
+      template.get([ "Resources", "BucketResource", *rule ]).as_object)
+    assert_equal({ "Fn::GetAtt" => [ "Bucket2KeyResource", "Arn" ] },
+      template.get([ "Resources", "Bucket2Resource", *rule ]).as_object)
+  end
+
+  def test_a_key_reference_of_the_wrong_kind_is_refused
+    error = assert_raises(RubyCdk::UsageError) do
+      build_stack { RubyCdk::S3::Bucket.new(self, "Bucket", encryption: :kms, encryption_key: 42) }
+    end
+
+    assert_equal "App/Stack/Bucket: encryption_key takes a RubyCdk::KMS::Key, a key ARN or an intrinsic, got 42", error.message
   end
 
   def test_the_name_validator_collects_every_broken_rule
