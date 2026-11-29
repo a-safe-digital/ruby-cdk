@@ -299,6 +299,35 @@ class SdkAdaptersTest < Minitest::Test
 
   # --- change sets
 
+  # --- the change set that is not there
+
+  # AWS's answer for a change set that was never created and for one already
+  # deleted, as read on a real stack on 2026-11-29: the error ChangeSetNotFound
+  # with these words. What the SDK raises for it is the class
+  # Aws::CloudFormation::Errors::ChangeSetNotFound with code "ChangeSetNotFound"
+  # -- read the same day with this gem's own SDK against the real stack, which
+  # is why the stub builds that class and not the modelled
+  # ChangeSetNotFoundException, whose code would be its own name. The adapter
+  # raises the typed error for it, so the engine rescues a class and never the
+  # wording -- the wording is what broke every update through a change set on a
+  # real stack while every test was green.
+  def test_describing_a_change_set_that_is_not_there_raises_the_typed_error
+    cfn.raw.stub_responses(:describe_change_set,
+      Aws::CloudFormation::Errors::ChangeSetNotFound.new(nil, "ChangeSet [ruby-cdk-deploy-change-set] does not exist"))
+
+    error = assert_raises(RubyCdk::ChangeSetNotFound) { cfn.describe_change_set("blog", "ruby-cdk-deploy-change-set") }
+
+    assert_match(/ChangeSet \[ruby-cdk-deploy-change-set\] does not exist/, error.message)
+    assert_kind_of RubyCdk::PreconditionError, error
+  end
+
+  def test_deleting_a_change_set_that_is_not_there_is_left_to_cloudformation
+    cfn.raw.stub_responses(:delete_change_set, {})
+
+    assert_nil cfn.delete_change_set("blog", "ruby-cdk-deploy-change-set")
+    assert_equal "ruby-cdk-deploy-change-set", sent(cfn, :delete_change_set)[:change_set_name]
+  end
+
   def test_a_change_set_is_created_with_what_cloudformation_takes
     cfn.raw.stub_responses(:create_change_set, { id: CHANGE_SET_ID, stack_id: STACK_ID })
 

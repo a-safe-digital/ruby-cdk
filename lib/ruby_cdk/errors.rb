@@ -13,6 +13,19 @@ module RubyCdk
   # Exit 3: CloudFormation rejected the change set.
   class ChangeSetRejected < Error; end
 
+  # Exit 1: a change set that was asked for is not there. The port raises it
+  # for CloudFormation's ChangeSetNotFound, "ChangeSet [name] does not exist",
+  # which is its answer for a change set that was never created and for one
+  # already deleted (read on a real stack on 2026-11-29); the engine rescues
+  # it where a missing change set is the answer it waits for
+  # (deploy/deployer.rb, wait_for_change_set_gone). It is a class and not a
+  # message to match because of that day: the fake answered a change set that
+  # was not there with a DELETE_COMPLETE status, AWS answers an error whose
+  # words are "does not exist", the engine matched "not found", and every
+  # update of an existing stack through a change set failed on a real stack
+  # while every test was green.
+  class ChangeSetNotFound < PreconditionError; end
+
   # Exit 4: approval was refused, or needed and not given.
   class ApprovalRefused < Error; end
 

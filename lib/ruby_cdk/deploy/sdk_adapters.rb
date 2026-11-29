@@ -148,6 +148,7 @@ module RubyCdk
           code = error.code || error.class.name.to_s.split("::").last
           message = "#{code}: #{error.message}"
           return ChangeSetRequestRejected.new(message, code: code) if rejects && CloudFormationClient::REJECTED_CODES.include?(code)
+          return ChangeSetNotFound.new(message) if CloudFormationClient::MISSING_CHANGE_SET == code
 
           RequestFailed.new(message, code: code)
         when Seahorse::Client::NetworkingError
@@ -215,6 +216,12 @@ module RubyCdk
 
         # How CloudFormation says that there is no such stack.
         MISSING_STACK = /does not exist/i
+
+        # How CloudFormation says that there is no such change set: never
+        # created, or already deleted. Its answer becomes the typed
+        # ChangeSetNotFound, so that the engine rescues the class and never
+        # the wording (errors.rb).
+        MISSING_CHANGE_SET = "ChangeSetNotFound"
 
         attr_reader :raw
 

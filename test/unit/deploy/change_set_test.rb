@@ -45,6 +45,49 @@ class DeployChangeSetTest < Minitest::Test
     refute_includes client.operations, :execute_change_set
   end
 
+  # --- the earlier change set of the same name
+
+  # Every change set this engine creates carries one name, so an update first
+  # deletes what may be left of the earlier one and waits for it to be gone. On
+  # a stack that never had one -- every ordinary update -- CloudFormation
+  # answers that wait with the error ChangeSetNotFound and never with a status:
+  # read on a real stack on 2026-11-29, the day the first update through a
+  # change set failed there with "ChangeSet [ruby-cdk-deploy-change-set] does
+  # not exist" while every test was green. The fake had answered a status, and
+  # the engine had matched the words "not found". The fake now answers as AWS
+  # does and the engine takes the class.
+  def test_an_update_of_a_stack_that_never_had_a_change_set_deploys
+    client.stack("blog", template: "{}")
+
+    result = deploy(client, options: unattended)
+
+    assert_equal :deployed, result.outcome
+    assert_equal "UPDATE_COMPLETE", client.stack_record("blog").status
+    assert_equal 1, client.calls_to(:create_change_set).length
+    assert_equal 1, client.calls_to(:execute_change_set).length
+  end
+
+  # The first describe is the wait for the earlier change set, by name; it may
+  # also answer as deleted for as long as CloudFormation keeps it listed.
+  def test_an_update_takes_the_name_once_the_earlier_change_set_answers_as_deleted
+    client.stack("blog", template: "{}")
+    client.on(:describe_change_set, described(status: "DELETE_COMPLETE"), described(status: "CREATE_COMPLETE"))
+
+    result = deploy(client, options: unattended)
+
+    assert_equal :deployed, result.outcome
+    describes = client.calls_to(:describe_change_set)
+    assert_equal NAME, describes.first.args[1], "the earlier set is asked for by its name"
+    assert_equal 2, describes.length, "and once for the new change set"
+  end
+
+  def test_a_creation_never_waits_for_an_earlier_change_set
+    deploy(client, options: unattended)
+
+    refute_includes client.operations, :delete_change_set
+    assert_equal [ CHANGE_SET_ID ], client.calls_to(:describe_change_set).map { |call| call.args[1] }
+  end
+
   # --- no changes
 
   NO_CHANGE_REASONS = {
@@ -313,11 +356,12 @@ class DeployChangeSetTest < Minitest::Test
 
   # The name of a change set is unique per stack while it exists, so the one
   # deleted to free the name is waited for, as the CDK waits for it ("deleting
-  # may take a bit").
+  # may take a bit"): asked for while it answers as deleting, gone once
+  # CloudFormation answers ChangeSetNotFound for it.
   def test_the_older_change_set_is_waited_for_before_its_name_is_taken
     client.stack("blog", template: "{}")
     client.on(:describe_change_set, change_set(status: "DELETE_IN_PROGRESS"),
-      RubyCdk::PreconditionError.new("#{NAME} not found: it is still being deleted"),
+      RubyCdk::ChangeSetNotFound.new("ChangeSetNotFound: ChangeSet [#{NAME}] does not exist"),
       described(status: "CREATE_COMPLETE"))
 
     deploy(client, options: unattended)

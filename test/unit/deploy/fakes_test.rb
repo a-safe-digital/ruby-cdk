@@ -166,14 +166,29 @@ class DeployFakesTest < Minitest::Test
     assert_equal "CREATE_COMPLETE", client.describe_change_set("blog", answer.id).status
   end
 
-  def test_a_change_set_that_is_gone_answers_as_deleted
+  # CloudFormation answers a change set that is not there with an error, never
+  # with a status -- for one that was never created and for one already deleted
+  # alike (read on a real stack on 2026-11-29). The fake says the same, in the
+  # same words, so that the engine is written against AWS's answer.
+  def test_a_change_set_that_was_never_created_raises_change_set_not_found
+    error = assert_raises(RubyCdk::ChangeSetNotFound) { client.describe_change_set("blog", "ruby-cdk-deploy-change-set") }
+
+    assert_match(/ChangeSet \[ruby-cdk-deploy-change-set\] does not exist/, error.message)
+    assert_equal 1, RubyCdk::Deploy.exit_code_for(error)
+  end
+
+  def test_a_change_set_that_was_deleted_raises_change_set_not_found_too
     client.create_change_set("blog", "a-name", template: TEMPLATE, change_set_type: :create, parameters: [], tags: [], capabilities: [])
     id = client.change_sets.keys.first
     client.delete_change_set("blog", id)
 
-    answer = client.describe_change_set("blog", id)
+    assert_raises(RubyCdk::ChangeSetNotFound) { client.describe_change_set("blog", id) }
+  end
 
-    assert_equal "DELETE_COMPLETE", answer.status, "as CloudFormation answers for a deleted set"
+  def test_deleting_a_change_set_that_is_not_there_is_not_an_error
+    client.delete_change_set("blog", "ruby-cdk-deploy-change-set")
+
+    assert_empty client.change_sets, "and nothing was made by deleting it"
   end
 
   def test_deleting_a_stack_ends_in_delete_complete_and_it_stops_being_listed

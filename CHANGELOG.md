@@ -33,6 +33,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Schedule` and pattern merging, and `ApiGateway::RestApi` with a Lambda
   proxy (`{proxy+}`, ANY, a prod stage, the CDK's method-set hash on the
   Deployment). Parity now 1,755 cases, 485 ported.
+- **The resource policies a service principal needs.**
+  `Function#add_permission` writes the `AWS::Lambda::Permission` of the CDK
+  on a function's resource policy. `ApiGateway::RestApi` writes it for
+  `apigateway.amazonaws.com` and `Events::Rule#add_target` for
+  `events.amazonaws.com`, each scoped by its source ARN, so an endpoint and
+  a scheduled rule reach a function with no permission added by hand.
+
+### Fixed
+
+- **Every update of an existing stack through a change set failed against
+  AWS**, with `ChangeSetNotFound`. Before creating its change set the engine
+  deletes an earlier one of the same name and waits for it to be gone, and it
+  took as gone only an error whose message said "not found". AWS answers
+  `ChangeSetNotFound` — "ChangeSet [name] does not exist" — for a change set
+  that was never created, which is every ordinary update. The scripted fake
+  had answered a status, so every test was green. The port now raises the
+  typed `RubyCdk::ChangeSetNotFound` for AWS's answer and the engine takes
+  the class. Found on 2026-11-29, on the first update ever run against a
+  real stack; 0.1.0 carries the defect.
 
 ## [0.1.0] - 2026-11-27
 

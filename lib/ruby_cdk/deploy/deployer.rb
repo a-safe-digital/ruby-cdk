@@ -654,15 +654,19 @@ module RubyCdk
         end
       end
 
-      # A change set that is gone answers as deleted or is not found at all;
-      # anything else keeps being asked, until the change-set poller gives up.
+      # A change set that is not there raises ChangeSetNotFound -- CloudFormation's
+      # answer for one that was never created and for one already deleted, as it
+      # answered a real stack on 2026-11-29 -- and is gone; one that answers as
+      # deleted, or as failed to delete, is gone too; anything else keeps being
+      # asked, until the change-set poller gives up. The class is what is
+      # rescued: the first version matched the words "not found", which AWS
+      # does not say, and no update through a change set ever passed on a real
+      # stack.
       def wait_for_change_set_gone(name, change_set_id)
         polling(poller, "CloudFormation did not finish deleting the earlier change set of stack #{name}") do
           described = begin
             client.describe_change_set(name, change_set_id)
-          rescue RubyCdk::PreconditionError => e
-            raise unless /not found/i.match?(e.message)
-
+          rescue RubyCdk::ChangeSetNotFound
             :gone
           end
           :gone if described == :gone || %w[DELETE_COMPLETE DELETE_FAILED].include?(described.status)

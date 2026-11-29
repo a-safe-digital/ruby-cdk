@@ -215,9 +215,14 @@ module RubyCdk
           scripted(:describe_change_set, name, change_set_id) do
             change_set = @change_sets[change_set_id]
             if change_set.nil?
-              # A change set that is gone answers as a deleted one, as
-              # CloudFormation answers for a deleted set.
-              ChangeSet.new(id: change_set_id, status: "DELETE_COMPLETE")
+              # A change set that is not there is an error, as it is to
+              # CloudFormation: never created or already deleted, it answers
+              # ChangeSetNotFound (read on a real stack on 2026-11-29). The
+              # first version of this fake answered a DELETE_COMPLETE status
+              # instead, and the engine matched the words "not found": every
+              # test was green while every update through a change set failed
+              # on a real stack.
+              raise RubyCdk::ChangeSetNotFound, "ChangeSetNotFound: ChangeSet [#{change_set_id}] does not exist"
             elsif change_set.empty
               ChangeSet.new(id: change_set_id, status: "FAILED",
                 status_reason: "The submitted information didn't contain changes.", changes: [])

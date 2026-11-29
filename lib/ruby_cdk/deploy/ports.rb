@@ -150,6 +150,10 @@ module RubyCdk
         Kernel.raise NotImplementedError
       end
 
+      # The change set change_set_id names, by its ARN or by its name. One that
+      # is not there -- never created, or already deleted -- raises
+      # ChangeSetNotFound (errors.rb), which is CloudFormation's own answer and
+      # is matched by its class, never by its words.
       def describe_change_set(name, change_set_id)
         Kernel.raise NotImplementedError
       end
@@ -158,6 +162,8 @@ module RubyCdk
         Kernel.raise NotImplementedError
       end
 
+      # Deleting a change set that is not there is not an error, as it is not
+      # one to CloudFormation: it answers success for a name it never saw.
       def delete_change_set(name, change_set_id)
         Kernel.raise NotImplementedError
       end
