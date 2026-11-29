@@ -285,7 +285,7 @@ Works today:
 - `ruby-cdk synth`, `validate`, `ls`, `diff`, `deploy`, `destroy`, `new`, `bootstrap` (`ruby-cdk help COMMAND` for each). `new PROJECT` scaffolds an app: `cdk.rb`, one stack with one private bucket, a Gemfile, `.gitattributes` and `.gitignore`.
 - Schema-backed synthesis with the normalizer and rules V1–V23.
 - File assets with content hashing, zipping at deploy, and the bootstrap bucket; templates above 51,200 bytes deploy by URL.
-- The nag rule pack — seventeen security rules over every template of `cdk.out`, run with `rake nag`, suppressed per resource or in `.ruby-cdk/nag.yml`.
+- The nag rule pack — seventeen security rules over every example's synthesized template, run with `rake nag`, suppressed per resource or in `.ruby-cdk/nag.yml`.
 - The test kit, `RubyCdk::Test`, with the CDK's assertions ported.
 - A stack is created, updated through a change set, deployed again with nothing changed, and destroyed, end to end in CI against the AWS Emulator, which answers as CloudFormation does (`rake integration`).
 - Curated constructs — `S3::Bucket`, `IAM::Role`, `Lambda::Function`, `DynamoDB::Table`, `SQS::Queue`, `SNS::Topic`, `Logs::LogGroup`, `SSM::Parameter`, a `SecretsManager::Secret` reference, `Events::Rule`, `ApiGateway::RestApi` — with explicit grants, and `ruby-cdk diff` against the deployed template.
