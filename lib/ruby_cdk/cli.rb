@@ -154,7 +154,11 @@ module RubyCdk
     method_option :exclusively, type: :boolean, aliases: "-e",
       desc: "Diff only the stacks named, not the ones they depend on"
     method_option :fail, type: :boolean,
-      desc: "Exit with 1 when a stack has differences. Without it the command exits 0 either way, as the CDK's diff does"
+      desc: "Exit with 1 when a stack has differences: the same as --fail-on=any-change, and never given together with it. " \
+        "Without it the command exits 0 either way, as the CDK's diff does"
+    method_option :fail_on, type: :string, enum: Cli::Diff::FAIL_ON,
+      desc: "Exit with 1 when the diff holds the kind of change named. any-change: any difference; broadening: a change that " \
+        "broadens permissions; destructive: a resource replaced, destroyed or orphaned; never: nothing. Cannot be used with --fail"
     method_option :security_only, type: :boolean,
       desc: "Show only the security view: the IAM statements and the capability-affecting resources a deployment adds or " \
         "takes away. It is exact by resource type: every property name AWS publishes a policy document in is read, " \

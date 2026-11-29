@@ -296,7 +296,17 @@ module RubyCdk
         @security ||= Security.build(self)
       end
 
-      # The whole diff as one machine object (--json, section 10).
+      # The resource changes that replace, destroy or orphan an existing
+      # physical resource (module Destructive): what --fail-on=destructive
+      # fails on.
+      def destructive_changes
+        Destructive.of(self)
+      end
+
+      # The whole diff as one machine object (--json, section 10). It carries
+      # the facts the exit code of --fail is decided on: has_changes for
+      # any-change, security.broadening for broadening, destructive_changes for
+      # destructive.
       def to_h
         {
           "name" => stack_name,
@@ -309,7 +319,8 @@ module RubyCdk
           end,
           "resources" => changes.map { |change| change.to_h(security: security.security_change?(change)) },
           "other" => @unknown.to_h { |key, difference| [ key, { "old" => difference.old_value, "new" => difference.new_value } ] },
-          "security" => security.to_h
+          "security" => security.to_h,
+          "destructive_changes" => destructive_changes.map(&:to_h)
         }.compact
       end
 

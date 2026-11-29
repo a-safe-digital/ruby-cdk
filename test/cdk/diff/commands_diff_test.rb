@@ -4,22 +4,24 @@
 #
 #   Origin:  packages/aws-cdk/test/commands/diff.test.ts,
 #            in aws/aws-cdk-cli
-#   Commit:  eca1b73d682d7763955bec30ab5dd52bbc4327b6 (main, read on 2026-11-25)
+#   Commit:  f7c9dca95f440a076c2abd61b66b984624b8548e (main, read on 2026-11-29;
+#            first read at eca1b73d682d7763955bec30ab5dd52bbc4327b6 on 2026-11-25)
 #   Licence: Apache-2.0
 #
-# The origin holds 52 test declarations, each one case. The scenarios there
-# run the CDK's diff command against a mock CloudFormation and read the exit
-# code and the printed text; here they run `ruby-cdk diff` in process, over
-# the app of four stacks the origin's beforeEach builds (A, B and C depending
-# on A, D on its own), with the scripted fake of deploy/fakes.rb answering
-# get_template: nothing deployed for A, B and C, and A's own template already
-# deployed for D, which is what the origin's readCurrentTemplateWithNestedStacks
-# mock answers.
+# The origin holds 52 test declarations and 2 test.each tables with 9 rows
+# between them: 61 cases. (The first count here said 52, leaving the two tables
+# out.) Each ported one keeps its name, as a comment above the test, and what
+# it expects. The scenarios there run the CDK's diff command against a mock
+# CloudFormation and read the exit code and the printed text; here they run
+# `ruby-cdk diff` in process, over the app of four stacks the origin's
+# beforeEach builds (A, B and C depending on A, D on its own), with the
+# scripted fake of deploy/fakes.rb answering get_template: nothing deployed for
+# A, B and C, and A's own template already deployed for D, which is what the
+# origin's readCurrentTemplateWithNestedStacks mock answers.
 #
 # Changed, with nothing else in a scenario, an input or an outcome:
-#   - toolkit.diff({ failOn: RequireApproval.ANYCHANGE }) is `ruby-cdk diff
-#     --fail`: the CDK's --fail is its alias for --fail-on=any-change, and the
-#     one fail behaviour this tool ports.
+#   - toolkit.diff({ failOn: RequireApproval.X }) is `ruby-cdk diff
+#     --fail-on=X`, the CDK's own words for it.
 #   - "throws an error during diffs on stack with error metadata" expects the
 #     synthesis to be rejected with "Synthesis finished with errors". Here the
 #     pipeline raises at synthesis and the command line reports exit code 2
@@ -29,10 +31,14 @@
 #     change set: it reads get_template, answers nil for the absent stack, and
 #     diffs against nothing. The assert is on the outcome the CDK's case
 #     protects -- a new stack diffs successfully and everything is an Add.
-#   - "--fail-on=broadening works with --security-only" expects exit 1; this
-#     tool ports --security-only without the --fail-on table, so the assert is
-#     on what the case mostly protects: the security view alone is shown, with
-#     the CDK's warning, and the command still exits 0 without --fail.
+#   - The cases of the two --fail-on describes name `method: 'template'`;
+#     this tool has the one method, the templates against get_template, so
+#     they run the same templates against the stack the fake holds. The new
+#     template is synthesized here, where the origin's MockCloudExecutable
+#     hands it over as written: a resource keeps the DeletionPolicy and the
+#     UpdateReplacePolicy this tool writes for its type. The deployed template
+#     is the origin's with the format version this tool writes, so that a
+#     stack the origin leaves unchanged is unchanged here too.
 #
 # Not ported, with the reason, case by case:
 #
@@ -75,25 +81,26 @@
 #     stack header is unannotated...; an environment-agnostic stack shows the
 #     resolved environment...; diffing against a local template does not
 #     resolve the environment (this header carries the stack's name alone);
-#   - --fail-on > --fail-on=broadening still prints the full diff;
-#     --fail-on=broadening works when comparing against a local template;
-#     --fail-on=broadening detects broadening changes in nested stacks;
-#     --fail-on=broadening works with --security-only when comparing against a
-#     local template; the --fail-on test.each rows; --fail-on=destructive >
-#     does not fail when the diff only updates resources in place; fails and
-#     lists replaced, destroyed and orphaned resources; shows the construct
-#     path...; takes the construct path...; detects destructive changes in
-#     nested stacks; detects destructive changes with --security-only; does
-#     not fail on replacements that the change set says will not happen; does
-#     not fail on changes that are omitted as mangled non-ASCII characters;
-#     does not fail when only CDK metadata is removed; detects destructive
-#     changes when comparing against a local template (only --fail is ported,
-#     the CDK's --fail-on=any-change; the broadening and destructive tables
-#     are backlog);
-#   - does not fail on changes that are omitted as mangled non-ASCII
-#     characters (this tool mangles nothing).
+#   - --fail-on > --fail-on=broadening works when comparing against a local
+#     template; --fail-on=broadening works with --security-only when comparing
+#     against a local template; --fail-on=destructive > detects destructive
+#     changes when comparing against a local template (--template PATH is not
+#     an option here; backlog);
+#   - --fail-on=broadening detects broadening changes in nested stacks;
+#     --fail-on=destructive > detects destructive changes in nested stacks
+#     (nested stacks are not in this version);
+#   - --fail-on=destructive > shows the construct path of a resource like the
+#     diff does; takes the construct path from the cloud assembly like the
+#     diff does (there is no construct path here: no aws:cdk:path metadata is
+#     written or read, D-004, and the list names the logical ID alone);
+#   - --fail-on=destructive > does not fail on replacements that the change
+#     set says will not happen (there is no change set to say so: the schema
+#     model prices BucketName as create-only, and the replacement is listed);
+#   - --fail-on=destructive > does not fail on changes that are omitted as
+#     mangled non-ASCII characters (this tool mangles nothing, so the change
+#     stands and the replacement is listed).
 #
-# Parity: 52 cases in the origin; 11 ported; 41 not ported.
+# Parity: 61 cases in the origin; 25 ported; 36 not ported; 18 tests.
 
 require "test_helper"
 require "support/cli_helpers"
@@ -172,7 +179,7 @@ module CdkDiff
     end
 
     def test_exits_with_1_with_diffs_and_fail_set_to_true
-      result = cli("diff", "A", "--fail", aws: @aws)
+      result = cli("diff", "A", "--fail-on=any-change", aws: @aws)
 
       assert_equal 1, result.code
       assert_includes result.err.string, "Number of stacks with differences: 1"
@@ -186,7 +193,7 @@ module CdkDiff
     end
 
     def test_exits_with_1_with_diff_in_first_stack_but_not_in_second_stack_and_fail_set_to_true
-      result = cli("diff", "A", "D", "--fail", aws: @aws)
+      result = cli("diff", "A", "D", "--fail-on=any-change", aws: @aws)
 
       assert_equal 1, result.code
       assert_includes result.err.string, "Number of stacks with differences: 1"
@@ -229,32 +236,171 @@ module CdkDiff
       assert_includes result.err.string, "[+] AWS::SQS::Queue Resource"
     end
 
-    def test_security_only_shows_the_security_view_alone_with_the_cdk_warning
-      role_app = <<~RUBY
+    # describe('--fail-on'): stack A against the origin's deployedTemplate, a
+    # queue; its lines here, and the template this tool synthesizes for it.
+
+    FAIL_ON_DEPLOYED = {
+      "AWSTemplateFormatVersion" => "2010-09-09",
+      "Resources" => { "Queue" => { "Type" => "AWS::SQS::Queue", "Properties" => { "VisibilityTimeout" => 30 } } }
+    }.freeze
+    QUEUE_30 = 'resource("Queue", "AWS::SQS::Queue", properties: { "VisibilityTimeout" => 30 })'
+    QUEUE_60 = 'resource("Queue", "AWS::SQS::Queue", properties: { "VisibilityTimeout" => 60 })'
+    BROADENING_ROLE = 'resource("Role", "AWS::IAM::Role", properties: { "AssumeRolePolicyDocument" => { ' \
+      '"Version" => "2012-10-17", "Statement" => [ { "Effect" => "Allow", ' \
+      '"Principal" => { "Service" => "lambda.amazonaws.com" }, "Action" => "sts:AssumeRole" } ] } })'
+
+    # The app of the --fail-on describes: stack A, with the resources given as
+    # the lines of its block; and the stack the fake holds for it.
+    def app_of(*resources)
+      <<~RUBY
         require "ruby-cdk"
         RubyCdk::App.new do |app|
           RubyCdk::Stack.new(app, "A") do
-            resource("Role", "AWS::IAM::Role", properties: {
-              "AssumeRolePolicyDocument" => { "Statement" => { "Effect" => "Allow",
-                "Principal" => { "Service" => "sns.amazonaws.com" }, "Action" => "sts:AssumeRole" } },
-              "Policies" => [ { "PolicyName" => "p", "PolicyDocument" => {
-                "Statement" => { "Effect" => "Allow", "Action" => "s3:*", "Resource" => "*" } } } ]
-            } )
+            #{resources.join("\n    ")}
           end
         end
       RUBY
-      write_app(role_app)
-      result = cli("diff", "A", "--security-only", aws: @aws)
+    end
 
-      assert_equal 0, result.code
+    def given_deployed(template)
+      @client.stack("A", status: "CREATE_COMPLETE", template: template)
+    end
+
+    # test.each([ANYCHANGE, updatedResources, 1], [ANYCHANGE, broadeningResources, 1],
+    # [ANYCHANGE, deployedTemplate.Resources, 0], [BROADENING, updatedResources, 0],
+    # [BROADENING, broadeningResources, 1], [NEVER, broadeningResources, 0])
+    # ('--fail-on=%s exits with the expected code (case %#)')
+    FAIL_ON_ROWS = [
+      # [ failOn, the resources of stack A, the exit code ]
+      [ "any-change", [ QUEUE_60 ], 1 ],
+      [ "any-change", [ QUEUE_30, BROADENING_ROLE ], 1 ],
+      [ "any-change", [ QUEUE_30 ], 0 ],
+      [ "broadening", [ QUEUE_60 ], 0 ],
+      [ "broadening", [ QUEUE_30, BROADENING_ROLE ], 1 ],
+      [ "never", [ QUEUE_30, BROADENING_ROLE ], 0 ]
+    ].freeze
+
+    def test_fail_on_exits_with_the_expected_code
+      FAIL_ON_ROWS.each_with_index do |(fail_on, resources, expected), index|
+        write_app(app_of(*resources))
+        given_deployed(FAIL_ON_DEPLOYED)
+
+        result = cli("diff", "A", "--fail-on=#{fail_on}", aws: @aws)
+
+        assert_equal expected, result.code, "case #{index}: --fail-on=#{fail_on}"
+      end
+    end
+
+    def test_fail_on_broadening_still_prints_the_full_diff
+      write_app(app_of(QUEUE_60, BROADENING_ROLE))
+      given_deployed(FAIL_ON_DEPLOYED)
+
+      result = cli("diff", "A", "--fail-on=broadening", aws: @aws)
+
+      assert_includes result.err.string, "VisibilityTimeout"
+      assert_includes result.err.string, "AWS::IAM::Role"
+      assert_equal 1, result.code
+    end
+
+    # The origin asserts the exit code; the two lines are what this tool shows
+    # for it.
+    def test_fail_on_broadening_works_with_security_only
+      write_app(app_of(QUEUE_30, BROADENING_ROLE))
+      given_deployed(FAIL_ON_DEPLOYED)
+
+      result = cli("diff", "A", "--security-only", "--fail-on=broadening", aws: @aws)
+
       assert_includes result.err.string, "IAM Statement Changes"
       assert_includes result.err.string, "This deployment will make potentially sensitive changes"
       refute_includes result.err.string, "Resources"
+      assert_equal 1, result.code
     end
 
     def test_does_not_fail_by_default
+      write_app(app_of(QUEUE_30, BROADENING_ROLE))
+      given_deployed(FAIL_ON_DEPLOYED)
+
       result = cli("diff", "A", aws: @aws)
 
+      assert_equal 0, result.code
+    end
+
+    # describe('--fail-on=destructive'): stack A against the origin's
+    # deployedTemplate of a queue, a bucket, a topic and a retained table.
+
+    DESTRUCTIVE_DEPLOYED = {
+      "AWSTemplateFormatVersion" => "2010-09-09",
+      "Resources" => {
+        "Queue" => { "Type" => "AWS::SQS::Queue", "Properties" => { "VisibilityTimeout" => 30 } },
+        "Bucket" => { "Type" => "AWS::S3::Bucket", "Properties" => { "BucketName" => "old-name" } },
+        "Topic" => { "Type" => "AWS::SNS::Topic" },
+        "Table" => { "Type" => "AWS::DynamoDB::Table", "DeletionPolicy" => "Retain", "Properties" => {} }
+      }
+    }.freeze
+    OLD_BUCKET = 'resource("Bucket", "AWS::S3::Bucket", properties: { "BucketName" => "old-name" })'
+    NEW_BUCKET = 'resource("Bucket", "AWS::S3::Bucket", properties: { "BucketName" => "new-name" })'
+    TOPIC = 'resource("Topic", "AWS::SNS::Topic")'
+    TABLE = 'resource("Table", "AWS::DynamoDB::Table")'
+
+    def test_does_not_fail_when_the_diff_only_updates_resources_in_place
+      write_app(app_of(QUEUE_60, OLD_BUCKET, TOPIC, TABLE, 'resource("NewTopic", "AWS::SNS::Topic")'))
+      given_deployed(DESTRUCTIVE_DEPLOYED)
+
+      result = cli("diff", "A", "--fail-on=destructive", aws: @aws)
+
+      assert_includes result.err.string, "Number of stacks with differences: 1"
+      refute_includes result.err.string, "destructive change"
+      assert_equal 0, result.code
+    end
+
+    def test_fails_and_lists_replaced_destroyed_and_orphaned_resources
+      write_app(app_of(QUEUE_30, NEW_BUCKET))
+      given_deployed(DESTRUCTIVE_DEPLOYED)
+
+      result = cli("diff", "A", "--fail-on=destructive", aws: @aws)
+
+      text = result.err.string
+      assert_includes text, "❌  Found 3 destructive change(s) (--fail-on=destructive):"
+      assert_includes text, "A: AWS::S3::Bucket Bucket will be replaced"
+      assert_includes text, "A: AWS::SNS::Topic Topic will be destroyed"
+      assert_includes text, "A: AWS::DynamoDB::Table Table will be orphaned"
+      assert_equal 1, result.code
+    end
+
+    # test.each([NEVER, 0], [BROADENING, 0], [ANYCHANGE, 1])('does not check
+    # destructive changes with --fail-on=%s')
+    def test_does_not_check_destructive_changes_with_fail_on
+      [ [ "never", 0 ], [ "broadening", 0 ], [ "any-change", 1 ] ].each do |fail_on, expected|
+        write_app(app_of(QUEUE_30))
+        given_deployed(DESTRUCTIVE_DEPLOYED)
+
+        result = cli("diff", "A", "--fail-on=#{fail_on}", aws: @aws)
+
+        refute_includes result.err.string, "destructive change", "--fail-on=#{fail_on}"
+        assert_equal expected, result.code, "--fail-on=#{fail_on}"
+      end
+    end
+
+    def test_detects_destructive_changes_with_security_only
+      write_app(app_of(QUEUE_30, OLD_BUCKET, TABLE))
+      given_deployed(DESTRUCTIVE_DEPLOYED)
+
+      result = cli("diff", "A", "--security-only", "--fail-on=destructive", aws: @aws)
+
+      assert_includes result.err.string, "A: AWS::SNS::Topic Topic will be destroyed"
+      assert_equal 1, result.code
+    end
+
+    def test_does_not_fail_when_only_cdk_metadata_is_removed
+      write_app(app_of(QUEUE_30, OLD_BUCKET, TOPIC, TABLE))
+      deployed = DESTRUCTIVE_DEPLOYED.dup
+      resources = deployed["Resources"] = deployed["Resources"].dup
+      resources["CDKMetadata"] = { "Type" => "AWS::CDK::Metadata", "Properties" => { "Analytics" => "v2" } }
+      given_deployed(deployed)
+
+      result = cli("diff", "A", "--security-only", "--fail-on=destructive", aws: @aws)
+
+      refute_includes result.err.string, "destructive change"
       assert_equal 0, result.code
     end
   end

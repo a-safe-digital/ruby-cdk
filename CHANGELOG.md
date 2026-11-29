@@ -22,6 +22,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `test/fixtures/templates/api/`, the first fixture to carry the two
   `AWS::Lambda::Permission` resources a service principal needs, for
   `apigateway.amazonaws.com` and `events.amazonaws.com`.
+- **`diff --fail-on`.** The CDK's table of what a diff fails on, read at
+  f7c9dca95f440a076c2abd61b66b984624b8548e: `--fail-on=any-change` exits 1
+  when a stack differs, `broadening` when a stack's changes broaden
+  permissions, `destructive` when a change replaces, destroys or orphans a
+  resource, and `never` never does; without the option the command exits 0
+  either way, as before. `--fail` is the CDK's alias for `any-change` and
+  `--no-fail` for `never`, and neither goes with `--fail-on`: a usage error in
+  the CDK's words. Under `--fail-on=destructive` the CDK's list follows the
+  closing line, one line per change (`Stack: Type LogicalId will be
+  replaced`, `will be destroyed` or `will be orphaned`), and `--json` gains
+  `destructive_changes` per stack. The CDK's own cases are ported: the two
+  `--fail-on` describes of its diff command tests
+  (`test/cdk/diff/commands_diff_test.rb`, whose count now includes its two
+  test.each tables: 61 cases, 25 ported) and its `diff --fail-on` option tests
+  (`test/cdk/cli/diff_options_test.rb`: 19 cases, 9 ported). Parity now
+  1,850 cases, 543 ported.
 - **`deploy --previous-parameters` / `--no-previous-parameters`.** The CDK's
   flag of that name (`usePreviousParameters` is what it hands to its
   toolkit), on by default: a parameter that is not named again keeps the
@@ -86,6 +102,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   stack deployed with another value than a parameter's default was never
   recognised as unchanged, and each of its redeploys asked CloudFormation for
   a change set that had nothing in it.
+
+### Fixed
+
+- `diff --security-only` counted a stack for the closing line and for `--fail`
+  whenever it had a security change. The CDK counts it only when the changes
+  broaden permissions (cdk-toolkit.ts:331-336 and 401-406), and so does the
+  command now.
 
 ## [0.1.0] - 2026-11-27
 

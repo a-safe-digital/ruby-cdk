@@ -246,6 +246,275 @@ module CliTests
       assert_includes result.err.string, "Number of stacks with differences: 0"
     end
 
+    # --- --fail-on: the kinds of change the command fails on (the CDK's diffFails)
+
+    # The deployed template of the destructive cases, the CDK's own
+    # (packages/aws-cdk/test/commands/diff.test.ts, --fail-on=destructive).
+    DEPLOYED_MIX = {
+      "AWSTemplateFormatVersion" => "2010-09-09",
+      "Resources" => {
+        "Queue" => { "Type" => "AWS::SQS::Queue", "Properties" => { "VisibilityTimeout" => 30 } },
+        "Bucket" => { "Type" => "AWS::S3::Bucket", "Properties" => { "BucketName" => "old-name" } },
+        "Topic" => { "Type" => "AWS::SNS::Topic" },
+        "Table" => { "Type" => "AWS::DynamoDB::Table", "DeletionPolicy" => "Retain", "Properties" => {} }
+      }
+    }.freeze
+
+    # Against DEPLOYED_MIX: the queue is updated in place, the bucket's name
+    # replaces it, and the topic and the table are removed.
+    REPLACING_APP = <<~RUBY
+      require "ruby-cdk"
+      RubyCdk::App.new do |app|
+        RubyCdk::Stack.new(app, "blog") do
+          resource("Queue", "AWS::SQS::Queue", properties: { "VisibilityTimeout" => 60 })
+          resource("Bucket", "AWS::S3::Bucket", properties: { "BucketName" => "new-name" })
+        end
+      end
+    RUBY
+
+    def test_fail_on_any_change_is_what_fail_does
+      write_app(APP)
+      assert_equal 1, cli("diff", "blog", "--fail-on=any-change", aws: @aws).code
+
+      @client.stack("blog", status: "CREATE_COMPLETE", template: DEPLOYED)
+      assert_equal 0, cli("diff", "blog", "--fail-on=any-change", aws: @aws).code
+    end
+
+    def test_fail_on_never_exits_0_whatever_the_diff_holds
+      write_app(REPLACING_APP)
+      @client.stack("blog", status: "CREATE_COMPLETE", template: DEPLOYED_MIX)
+
+      result = cli("diff", "blog", "--fail-on=never", aws: @aws)
+
+      assert_equal 0, result.code
+      assert_includes result.err.string, "Number of stacks with differences: 1"
+      refute_includes result.err.string, "destructive change"
+    end
+
+    def test_fail_on_broadening_fails_on_broadened_permissions_and_on_nothing_else
+      write_app(role_app_file)
+      assert_equal 1, cli("diff", "blog", "--fail-on=broadening", aws: @aws).code
+
+      # An ordinary change, and a destructive one, do not broaden anything.
+      write_app(REPLACING_APP)
+      @client.stack("blog", status: "CREATE_COMPLETE", template: DEPLOYED_MIX)
+      result = cli("diff", "blog", "--fail-on=broadening", aws: @aws)
+
+      assert_equal 0, result.code
+      assert_includes result.err.string, "Number of stacks with differences: 1"
+    end
+
+    def test_fail_on_destructive_lists_what_would_be_replaced_destroyed_and_orphaned
+      write_app(REPLACING_APP)
+      @client.stack("blog", status: "CREATE_COMPLETE", template: DEPLOYED_MIX)
+
+      result = cli("diff", "blog", "--fail-on=destructive", aws: @aws)
+
+      assert_equal 1, result.code
+      text = result.err.string
+      assert_includes text, "Number of stacks with differences: 1"
+      assert_includes text, "❌  Found 3 destructive change(s) (--fail-on=destructive):"
+      assert_includes text, "  blog: AWS::S3::Bucket Bucket will be replaced"
+      assert_includes text, "  blog: AWS::SNS::Topic Topic will be destroyed"
+      assert_includes text, "  blog: AWS::DynamoDB::Table Table will be orphaned"
+      assert_equal "", result.out.string, "the list is for a person"
+      assert_operator text.index("Number of stacks with differences"), :<, text.index("destructive change(s)"),
+        "the list comes after the closing line, as in the CDK"
+      refute_includes text, "Queue will be", "the in-place update is not listed"
+    end
+
+    def test_fail_on_destructive_exits_0_when_resources_only_update_in_place_or_are_added
+      in_place_app = <<~RUBY
+        require "ruby-cdk"
+        RubyCdk::App.new do |app|
+          RubyCdk::Stack.new(app, "blog") do
+            resource("Queue", "AWS::SQS::Queue", properties: { "VisibilityTimeout" => 60 })
+            resource("Bucket", "AWS::S3::Bucket", properties: { "BucketName" => "old-name" })
+            resource("Topic", "AWS::SNS::Topic")
+            resource("Table", "AWS::DynamoDB::Table")
+            resource("NewTopic", "AWS::SNS::Topic")
+          end
+        end
+      RUBY
+      write_app(in_place_app)
+      @client.stack("blog", status: "CREATE_COMPLETE", template: DEPLOYED_MIX)
+
+      result = cli("diff", "blog", "--fail-on=destructive", aws: @aws)
+
+      assert_equal 0, result.code
+      assert_includes result.err.string, "Number of stacks with differences: 1"
+      refute_includes result.err.string, "destructive change"
+    end
+
+    def test_the_destructive_list_is_looked_for_under_destructive_alone
+      write_app(REPLACING_APP)
+      @client.stack("blog", status: "CREATE_COMPLETE", template: DEPLOYED_MIX)
+
+      { "--fail-on=never" => 0, "--fail-on=broadening" => 0, "--fail-on=any-change" => 1, "--fail" => 1 }.each do |option, code|
+        result = cli("diff", "blog", option, aws: @aws)
+
+        assert_equal code, result.code, option
+        refute_includes result.err.string, "destructive change", option
+      end
+    end
+
+    def test_fail_on_destructive_finds_the_changes_under_security_only_too
+      keep_topic_app = <<~RUBY
+        require "ruby-cdk"
+        RubyCdk::App.new do |app|
+          RubyCdk::Stack.new(app, "blog") do
+            resource("Queue", "AWS::SQS::Queue", properties: { "VisibilityTimeout" => 30 })
+            resource("Bucket", "AWS::S3::Bucket", properties: { "BucketName" => "old-name" })
+            resource("Table", "AWS::DynamoDB::Table")
+          end
+        end
+      RUBY
+      write_app(keep_topic_app)
+      @client.stack("blog", status: "CREATE_COMPLETE", template: DEPLOYED_MIX)
+
+      result = cli("diff", "blog", "--security-only", "--fail-on=destructive", aws: @aws)
+
+      assert_equal 1, result.code
+      assert_includes result.err.string, "blog: AWS::SNS::Topic Topic will be destroyed"
+      assert_includes result.err.string, "❌  Found 1 destructive change(s) (--fail-on=destructive):"
+    end
+
+    def test_a_resource_that_may_be_replaced_is_destructive
+      machine_app = <<~RUBY
+        require "ruby-cdk"
+        RubyCdk::App.new do |app|
+          RubyCdk::Stack.new(app, "blog") do
+            resource("Machine", "AWS::EC2::Instance", properties: {
+              "ImageId" => "ami-0123456789abcdef0",
+              "PrivateDnsNameOptions" => { "EnableResourceNameDnsARecord" => true }
+            })
+          end
+        end
+      RUBY
+      write_app(machine_app)
+      @client.stack("blog", status: "CREATE_COMPLETE", template: {
+        "AWSTemplateFormatVersion" => "2010-09-09",
+        "Resources" => { "Machine" => { "Type" => "AWS::EC2::Instance", "Properties" => {
+          "ImageId" => "ami-0123456789abcdef0", "PrivateDnsNameOptions" => { "EnableResourceNameDnsARecord" => false } } } }
+      })
+
+      result = cli("diff", "blog", "--fail-on=destructive", aws: @aws)
+
+      assert_equal 1, result.code
+      assert_includes result.err.string, "blog: AWS::EC2::Instance Machine may be replaced"
+    end
+
+    def test_a_removed_cdk_metadata_resource_is_never_destructive
+      write_app(APP)
+      deployed = DEPLOYED.dup
+      resources = deployed["Resources"] = deployed["Resources"].dup
+      resources["CDKMetadata"] = { "Type" => "AWS::CDK::Metadata", "Properties" => { "Analytics" => "v2" } }
+      @client.stack("blog", status: "CREATE_COMPLETE", template: deployed)
+
+      result = cli("diff", "blog", "--security-only", "--fail-on=destructive", aws: @aws)
+
+      assert_equal 0, result.code
+      refute_includes result.err.string, "destructive change"
+    end
+
+    def test_json_carries_the_destructive_changes_and_prints_nothing_for_a_person
+      write_app(REPLACING_APP)
+      @client.stack("blog", status: "CREATE_COMPLETE", template: DEPLOYED_MIX)
+
+      result = cli("diff", "blog", "--fail-on=destructive", "--json", aws: @aws)
+
+      assert_equal 1, result.code
+      assert_equal [
+        { "logical_id" => "Topic", "resource_type" => "AWS::SNS::Topic", "impact" => "destroy" },
+        { "logical_id" => "Table", "resource_type" => "AWS::DynamoDB::Table", "impact" => "orphan" },
+        { "logical_id" => "Bucket", "resource_type" => "AWS::S3::Bucket", "impact" => "replace" }
+      ], result.records.first["destructive_changes"], "removals first, then additions, then updates"
+      assert_equal "", result.err.string
+    end
+
+    def test_json_carries_an_empty_list_when_nothing_is_destructive
+      write_app(APP)
+
+      result = cli("diff", "blog", "--json", aws: @aws)
+
+      assert_equal [], result.records.first["destructive_changes"]
+    end
+
+    # Under --security-only the CDK counts a stack, for the closing line and
+    # for any-change, only when its changes broaden permissions
+    # (cdk-toolkit.ts:331-336 and 401-406).
+    def test_under_security_only_a_stack_counts_only_when_its_changes_broaden_permissions
+      _deployed_app, deployed = role_with([ "s3", "s3:*" ], [ "sqs", "sqs:*" ])
+      narrower_app, = role_with([ "s3", "s3:*" ])
+      write_app(narrower_app)
+      @client.stack("blog", status: "CREATE_COMPLETE", template: deployed)
+
+      result = cli("diff", "blog", "--security-only", aws: @aws)
+      assert_equal 0, result.code
+      assert_includes result.err.string, "IAM Statement Changes", "the view still shows what was taken away"
+      assert_includes result.err.string, "Number of stacks with differences: 0", "and the stack does not count: nothing was broadened"
+
+      assert_equal 0, cli("diff", "blog", "--security-only", "--fail", aws: @aws).code
+      assert_equal 0, cli("diff", "blog", "--security-only", "--fail-on=any-change", aws: @aws).code
+    end
+
+    def test_under_security_only_a_broadening_stack_counts_and_fails_any_change
+      write_app(role_app_file)
+
+      result = cli("diff", "blog", "--security-only", "--fail", aws: @aws)
+
+      assert_equal 1, result.code
+      assert_includes result.err.string, "Number of stacks with differences: 1"
+    end
+
+    def test_fail_and_fail_on_together_are_a_usage_error_in_the_cdk_s_words
+      {
+        [ "--fail", "--fail-on=any-change" ] => "--fail cannot be used with --fail-on, use --fail-on=any-change instead of --fail",
+        [ "--no-fail", "--fail-on=broadening" ] => "--no-fail cannot be used with --fail-on, use --fail-on=never instead of --no-fail"
+      }.each do |words, message|
+        result = cli("diff", "blog", *words, aws: @aws)
+
+        assert_equal 1, result.code, words.join(" ")
+        assert_includes result.err.string, message
+        assert_includes result.err.string, "Run `ruby-cdk diff` again with --fail-on alone"
+        assert_empty @client.calls, "#{words.join(" ")} is read before anything is asked of CloudFormation"
+      end
+    end
+
+    def test_no_fail_exits_0_whatever_the_diff_holds
+      write_app(REPLACING_APP)
+      @client.stack("blog", status: "CREATE_COMPLETE", template: DEPLOYED_MIX)
+
+      assert_equal 0, cli("diff", "blog", "--no-fail", aws: @aws).code
+    end
+
+    def test_fail_on_with_a_word_outside_its_table_is_a_usage_error
+      write_app(APP)
+
+      result = cli("diff", "blog", "--fail-on=sometimes", aws: @aws)
+
+      assert_equal 1, result.code
+      assert_includes result.err.string, "Expected '--fail-on' to be one of never, any-change, broadening, destructive; got sometimes"
+      assert_includes result.err.string, "Run `ruby-cdk help diff` to see what it takes."
+      assert_empty @client.calls
+    end
+
+    def test_fail_on_without_a_value_is_a_usage_error
+      write_app(APP)
+
+      result = cli("diff", "blog", "--fail-on", aws: @aws)
+
+      assert_equal 1, result.code
+      assert_includes result.err.string, "--fail-on must be one of never, any-change, broadening, destructive"
+      assert_empty @client.calls
+    end
+
+    def test_the_help_of_diff_names_the_table
+      result = cli("help", "diff")
+
+      assert_includes result.out.string, "Possible values: never, any-change, broadening, destructive"
+    end
+
     def test_a_stack_in_another_region_is_read_through_that_region
       env_app = <<~RUBY
         require "ruby-cdk"
@@ -272,6 +541,28 @@ module CliTests
     end
 
     private
+
+    # An app with a role trusted by SNS and carrying the inline policies given
+    # as [ name, action ] pairs, and the template this tool synthesizes for it.
+    def role_with(*policies)
+      properties = {
+        "AssumeRolePolicyDocument" => { "Statement" => { "Effect" => "Allow",
+          "Principal" => { "Service" => "sns.amazonaws.com" }, "Action" => "sts:AssumeRole" } },
+        "Policies" => policies.map do |name, action|
+          { "PolicyName" => name, "PolicyDocument" => { "Statement" => { "Effect" => "Allow", "Action" => action, "Resource" => "*" } } }
+        end
+      }
+      app = <<~RUBY
+        require "ruby-cdk"
+        RubyCdk::App.new do |app|
+          RubyCdk::Stack.new(app, "blog") do
+            resource("Role", "AWS::IAM::Role", properties: #{properties.inspect})
+          end
+        end
+      RUBY
+      template = { "AWSTemplateFormatVersion" => "2010-09-09", "Resources" => { "Role" => { "Type" => "AWS::IAM::Role", "Properties" => properties } } }
+      [ app, template ]
+    end
 
     def role_app_file
       <<~RUBY

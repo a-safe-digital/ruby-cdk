@@ -8,7 +8,7 @@ Infrastructure as code in **pure Ruby**, in the style of the AWS CDK: define sta
 
 The AWS CDK's programming model, reimplemented in Ruby. Your app file creates one `RubyCdk::App`; stacks are classes with a `build` method that declares resources, parameters and outputs; synthesis turns the object tree into CloudFormation templates whose every byte is specified, and the `ruby-cdk` CLI deploys them through change sets. Properties are written with CloudFormation's names, or in `snake_case` — the keys are normalized against AWS's own resource schemas before anything is written.
 
-"Measured against the CDK" is a number, not a claim. The CDK's own test suites are ported and run in the default gate (`rake parity`): 1,822 cases, 520 of them ported, every ported case passing, and each of the others listed in a ported file's header with the reason it is not ported. The whole suite — 2,088 runs, 24,718 assertions — passes with no AWS credential reachable; the same gate keeps line coverage above 98% over a floor of 85%, and proves that every example synthesizes byte-identical output across two runs with different Ruby hash seeds.
+"Measured against the CDK" is a number, not a claim. The CDK's own test suites are ported and run in the default gate (`rake parity`): 1,850 cases, 543 of them ported, every ported case passing, and each of the others listed in a ported file's header with the reason it is not ported. The whole suite — 2,118 runs, 24,883 assertions — passes with no AWS credential reachable; the same gate keeps line coverage above 98% over a floor of 85%, and proves that every example synthesizes byte-identical output across two runs with different Ruby hash seeds.
 
 ## Install
 
@@ -162,6 +162,13 @@ Yes executes the change set and follows the operation, printing each event as it
     ⚠️ They should only be used for development - never use them for your production Stacks!
 
 A hotswap puts the stack outside what CloudFormation last deployed (drift); the next ordinary deploy brings it back in line. Do not use either flag on a production stack.
+
+**Preview a deploy.** `bundle exec ruby-cdk diff` compares each stack's synthesized template with the one CloudFormation holds: per resource and per changed property path, the properties whose change replaces the resource marked as such, and the security view — the IAM statements a deployment adds or takes away. It reads the deployed template and writes nothing. The command exits 0 whether or not there are differences; these options decide otherwise, as the CDK's do:
+
+- `--fail` — exit 1 when a stack differs.
+- `--fail-on=any-change` | `broadening` | `destructive` | `never` — exit 1 when the diff holds that kind of change: any difference; a change that broadens permissions; a resource that would be replaced, destroyed or orphaned, listed after the closing line; or never. Not together with `--fail`.
+- `--security-only` — the security view alone.
+- `--json` — one object per stack on standard output: the changes with their replacement facts, the security view, and the destructive changes.
 
 `bundle exec ruby-cdk destroy` prints what the stack retains, then asks you to type the stack's name — a yes/no is not enough for an irreversible act — and deletes it. `--yes` skips the question; a termination-protected stack is refused.
 

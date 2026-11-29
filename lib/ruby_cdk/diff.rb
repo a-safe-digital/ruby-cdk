@@ -8,6 +8,7 @@ require_relative "diff/compare"
 require_relative "diff/statement"
 require_relative "diff/security"
 require_relative "diff/template"
+require_relative "diff/destructive"
 require_relative "diff/render"
 
 module RubyCdk
