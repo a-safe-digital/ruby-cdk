@@ -8,7 +8,7 @@ Infrastructure as code in **pure Ruby**, in the style of the AWS CDK: define sta
 
 The AWS CDK's programming model, reimplemented in Ruby. Your app file creates one `RubyCdk::App`; stacks are classes with a `build` method that declares resources, parameters and outputs; synthesis turns the object tree into CloudFormation templates whose every byte is specified, and the `ruby-cdk` CLI deploys them through change sets. Properties are written with CloudFormation's names, or in `snake_case` — the keys are normalized against AWS's own resource schemas before anything is written.
 
-"Measured against the CDK" is a number, not a claim. The CDK's own test suites are ported and run in the default gate (`rake parity`): 1,819 cases, 518 of them ported, every ported case passing, and each of the others listed in a ported file's header with the reason it is not ported. The whole suite — 2,075 runs, 24,658 assertions — passes with no AWS credential reachable; the same gate keeps line coverage above 98% over a floor of 85%, and proves that every example synthesizes byte-identical output across two runs with different Ruby hash seeds.
+"Measured against the CDK" is a number, not a claim. The CDK's own test suites are ported and run in the default gate (`rake parity`): 1,819 cases, 518 of them ported, every ported case passing, and each of the others listed in a ported file's header with the reason it is not ported. The whole suite — 2,082 runs, 24,680 assertions — passes with no AWS credential reachable; the same gate keeps line coverage above 98% over a floor of 85%, and proves that every example synthesizes byte-identical output across two runs with different Ruby hash seeds.
 
 ## Install
 

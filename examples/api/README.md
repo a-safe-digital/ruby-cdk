@@ -184,7 +184,10 @@ partial ARN, as one `Fn::Sub` over the pseudo parameters — and that is what
 
 CloudFormation resolves the reference when it creates or updates the
 function, under the permission of whoever deploys: that principal needs
-`secretsmanager:GetSecretValue` on the secret. From then on it is the value
+`secretsmanager:GetSecretValue` on the secret. It does so with the reference
+written exactly as above — read on a real stack on 2026-11-29: the function's
+environment held the secret's value, through the `Fn::Sub` and the partial ARN
+built from the name. From then on it is the value
 itself, not the reference, that sits in the function's environment: anyone
 who can read the function's configuration can read it. The CloudFormation
 documentation says the same of every dynamic reference — the secret value may

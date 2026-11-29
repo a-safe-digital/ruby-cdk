@@ -35,9 +35,11 @@ ruby-cdk deploy --yes
 - an output `BucketName` with the bucket's name.
 
 The bucket keeps the retention default for S3 (`DeletionPolicy:
-RetainExceptOnCreate`), so `destroy` deletes the stack and CloudFormation
-deletes the bucket with it — a failed first deploy, though, leaves nothing
-behind either.
+RetainExceptOnCreate`): `destroy` deletes the stack and keeps the bucket, with
+whatever it holds — the command lists it under what is kept. A failed first
+deploy leaves nothing behind either, because a creation that rolls back
+deletes its new, empty resources. Delete the bucket yourself when you want it
+gone.
 
 ## Files
 

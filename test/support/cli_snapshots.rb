@@ -21,7 +21,8 @@ module RubyCdk
         {
           "hello" => "examples/hello/cdk.rb",
           "lambda" => "examples/lambda/cdk.rb",
-          "app" => "examples/app/cdk.rb"
+          "app" => "examples/app/cdk.rb",
+          "api" => "examples/api/cdk.rb"
         }
       end
 
