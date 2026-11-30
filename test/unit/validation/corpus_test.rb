@@ -36,7 +36,10 @@ class ValidationCorpusTest < Minitest::Test
     assert_empty unexplained, "the corpus was rejected by this tool, and CloudFormation accepted it: #{check}"
 
     # 2026-11-25, lead-approved count update: W2.5 completed core's stateful list with the ten types the CDK retains, so V15 counts 16 more.
-    assert_equal({ "V1" => 220, "V15" => 119 }, check.warnings_by_rule)
+    # 2026-11-30, lead-reviewed with the corpus refreshed after aws/aws-cdk moved: the sample's seven new V1 findings were checked one family at a
+    # time — every one of the 227 is a Custom::* resource of the assertion stacks (72 distinct types, Custom::DeployAssert@..., Custom::LogRetention,
+    # Custom::Trigger among them), which is exactly the designed warning; the new model of 273.0.0 knows none of them and resolves none away.
+    assert_equal({ "V1" => 227, "V15" => 119 }, check.warnings_by_rule)
 
     loose = check.warnings_by_rule.keys - DESIGNED_WARNINGS
     assert_empty loose, "a warning the rules were not made to give: #{check}"
