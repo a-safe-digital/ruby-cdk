@@ -309,14 +309,18 @@ module RubyCdk
         # the bucket, and the request carries its URL instead of its body: the
         # two never go together, as the port promises.
         def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:,
-          on_stack_failure: nil, template_url: nil, notification_arns: nil, rollback_configuration: nil)
+          on_stack_failure: nil, template_url: nil, notification_arns: nil, rollback_configuration: nil,
+          import_existing_resources: false)
           params = {
             stack_name: name,
             change_set_name: change_set_name,
             change_set_type: change_set_type.to_s.upcase,
             parameters: parameter_pairs(parameters),
             tags: pairs(tags, :key, :value),
-            capabilities: capabilities
+            capabilities: capabilities,
+            # The CDK names the field on every change set, false included
+            # (deploy-stack.ts:640).
+            import_existing_resources: import_existing_resources
           }
           params[:template_body] = template if template
           params[:template_url] = template_url if template_url

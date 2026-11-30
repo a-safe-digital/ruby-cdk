@@ -92,7 +92,7 @@ module RubyCdk
     # What a deploy or a destroy may do.
     class DeployOptions
       attr_reader :parameters, :tags, :yes, :no_execute, :on_failure, :no_rollback, :outputs_file, :account, :force, :profile,
-        :hotswap, :hotswap_fallback, :use_previous_parameters, :notification_arns, :rollback_configuration
+        :hotswap, :hotswap_fallback, :use_previous_parameters, :notification_arns, :rollback_configuration, :import_existing_resources
 
       # force deploys even when the template and the parameters are unchanged.
       # profile is the name of the credential profile; it is shown on the target
@@ -126,9 +126,16 @@ module RubyCdk
       # the field is not sent, and the triggers the stack has are left alone
       # (deploy-stack.ts:1012-1019). What is given is validated as the CDK
       # validates it (Checks).
+      #
+      # import_existing_resources is the CDK's --import-existing-resources
+      # (parse-command-line-arguments.ts:558-562, default false): the change
+      # set imports resources that already exist instead of failing on them.
+      # It is a field of the CreateChangeSet only, never of the direct
+      # update, as in the CDK (deploy-stack.ts:640; its --method=direct
+      # refuses the flag, cli.ts:905-908).
       def initialize(parameters: {}, tags: {}, yes: false, no_execute: false, on_failure: :delete, no_rollback: false, outputs_file: nil, account: nil,
         force: false, profile: nil, hotswap: false, hotswap_fallback: false, use_previous_parameters: true, notification_arns: nil,
-        rollback_configuration: nil)
+        rollback_configuration: nil, import_existing_resources: false)
         @parameters = parameters
         @tags = tags
         @yes = yes
@@ -144,6 +151,7 @@ module RubyCdk
         @use_previous_parameters = use_previous_parameters
         @notification_arns = Checks.notification_arns(notification_arns)
         @rollback_configuration = Checks.rollback_configuration(rollback_configuration)
+        @import_existing_resources = !!import_existing_resources
       end
     end
 
@@ -479,7 +487,8 @@ module RubyCdk
           client.create_change_set(name, CHANGE_SET_NAME, template: template_url ? nil : template,
             change_set_type: creating ? :create : :update, parameters: parameters.api, tags: tags, capabilities: capabilities,
             on_stack_failure: creating ? on_failure : nil, template_url: template_url, notification_arns: options.notification_arns,
-            rollback_configuration: options.rollback_configuration)
+            rollback_configuration: options.rollback_configuration,
+            import_existing_resources: options.import_existing_resources)
         end
         change_set = wait_for_change_set(name, change_set.id)
 

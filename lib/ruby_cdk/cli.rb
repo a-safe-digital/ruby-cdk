@@ -137,6 +137,8 @@ module RubyCdk
       desc: "The number of minutes CloudFormation continues to monitor the rollback trigger alarms after the deployment " \
         "completes, before cleaning up old resources. Must be a whole number between 0 and 180. " \
         "Must be used together with --rollback-trigger-alarm-arns"
+    method_option :import_existing_resources, type: :boolean,
+      desc: "Indicates if the stack set imports resources that already exist"
     method_option :outputs_file, type: :string, aliases: "-O",
       desc: "File the outputs of each stack are written to, as JSON"
     method_option :previous_parameters, type: :boolean, default: true,

@@ -340,7 +340,7 @@ class SdkAdaptersTest < Minitest::Test
     assert_equal(
       { stack_name: "blog", change_set_name: "ruby-cdk-deploy-change-set", template_body: "{}", change_set_type: "CREATE",
         parameters: [ { parameter_key: "Env", parameter_value: "prod" } ], tags: [ { key: "Team", value: "a" } ],
-        capabilities: %w[CAPABILITY_IAM], on_stack_failure: "DELETE" },
+        capabilities: %w[CAPABILITY_IAM], on_stack_failure: "DELETE", import_existing_resources: false },
       sent(cfn, :create_change_set)
     )
   end
@@ -431,6 +431,27 @@ class SdkAdaptersTest < Minitest::Test
       rollback_configuration: nil)
 
     refute sent(cfn, :create_change_set).key?(:rollback_configuration), "the triggers the stack has are left alone"
+  end
+
+  # ImportExistingResources is named on every change set, false included, as
+  # the CDK names it (deploy-stack.ts:640).
+  def test_import_existing_resources_is_always_on_the_change_set
+    cfn.raw.stub_responses(:create_change_set, { id: CHANGE_SET_ID, stack_id: STACK_ID })
+
+    cfn.create_change_set("blog", "cs", template: "{}", change_set_type: :create, parameters: [], tags: [], capabilities: [])
+    assert_equal false, sent(cfn, :create_change_set)[:import_existing_resources]
+
+    cfn.create_change_set("blog", "cs", template: "{}", change_set_type: :update, parameters: [], tags: [], capabilities: [],
+      import_existing_resources: true)
+    assert_equal true, sent(cfn, :create_change_set)[:import_existing_resources]
+  end
+
+  def test_import_existing_resources_is_never_on_the_direct_update
+    cfn.raw.stub_responses(:update_stack, { stack_id: STACK_ID })
+
+    cfn.update_stack("blog", template: "{}", parameters: [], tags: [], capabilities: [])
+
+    refute sent(cfn, :update_stack).key?(:import_existing_resources), "the CDK's UpdateStack carries no such field"
   end
 
   def test_a_stack_s_description_carries_its_notification_arns

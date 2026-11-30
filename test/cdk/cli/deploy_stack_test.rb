@@ -135,11 +135,11 @@
 #     change set once): describes the change set again without property values
 #     when it would hide a template difference (#2036). Not in section 21;
 #     reported.
-#   - import existing resources (no ImportExistingResources in the port):
-#     import-existing-resources > is disabled by default; > is added to the
-#     CreateChangeSetCommandInput; > enhances error message with construct
-#     paths when changeset fails; > falls back to logical ID when no construct
-#     path metadata exists. Not in section 21; reported.
+#   - import existing resources, the diagnoser half (no construct paths in
+#     this engine's change-set failure report): import-existing-resources >
+#     enhances error message with construct paths when changeset fails; >
+#     falls back to logical ID when no construct path metadata exists. Not
+#     in section 21; reported.
 #   - --revert-drift: revert-drift > is disabled by default; > is added to the
 #     CreateChangeSetCommandInput.
 #   - nested stacks (docs/07-testing.md section 12): passes IncludeNestedStacks
@@ -155,7 +155,7 @@
 #     (deploy-stack.ts:705), which the engine does not print when it
 #     reconciles the protection, and the direct row has no method here.
 #
-# Parity: 120 cases in the origin; 47 ported; 73 not ported; 43 tests.
+# Parity: 120 cases in the origin; 49 ported; 71 not ported; 45 tests.
 
 require "test_helper"
 require "support/deploy_fixtures"
@@ -515,6 +515,22 @@ class CdkCliDeployStackTest < Minitest::Test
 
     assert_equal 1, client.calls_to(:create_change_set).length
     assert_equal longer, client.kwargs_of(:create_change_set).first[:rollback_configuration]
+  end
+
+  # describe('import-existing-resources')
+
+  # test('import-existing-resources > is disabled by default')
+  def test_import_existing_resources_is_disabled_by_default
+    deploy(client, body: target_template, options: unattended)
+
+    assert_equal false, client.kwargs_of(:create_change_set).first[:import_existing_resources]
+  end
+
+  # test('import-existing-resources > is added to the CreateChangeSetCommandInput')
+  def test_import_existing_resources_is_added_to_the_change_set
+    deploy(client, body: target_template, options: unattended(import_existing_resources: true))
+
+    assert_equal true, client.kwargs_of(:create_change_set).first[:import_existing_resources]
   end
 
   # test('deploy is not skipped if stack is in a _FAILED state')

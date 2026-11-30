@@ -20,7 +20,7 @@ module RubyCdk
       # was given is true.
       Options = Data.define(:app, :out, :profile, :region, :account, :yes, :force, :quiet, :verbose, :json, :color,
         :long, :all, :exclusively, :execute, :on_failure, :parameters, :tags, :notification_arns,
-        :rollback_trigger_alarm_arns, :monitoring_time_minutes, :outputs_file,
+        :rollback_trigger_alarm_arns, :monitoring_time_minutes, :import_existing_resources, :outputs_file,
         :previous_parameters, :no_validate, :strict_types, :deployer, :fail, :fail_on, :security_only, :hotswap,
         :hotswap_fallback)
 
@@ -194,6 +194,7 @@ module RubyCdk
           tags: Pairs.parse(options.tags, option: "--tags", command:),
           notification_arns: split_arn_list(options.notification_arns),
           rollback_configuration: rollback_configuration,
+          import_existing_resources: !!options.import_existing_resources,
           yes: !!options.yes,
           no_execute: options.execute == false,
           on_failure: on_failure,

@@ -39,7 +39,7 @@ class CliDeployTest < CliHelpers::TestCase
   # them on as positionals, which the engine's fake refuses by arity.
   class WebIsRejected < RubyCdk::Deploy::Fakes::CfnClient
     def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:, on_stack_failure: nil,
-      template_url: nil, notification_arns: nil, rollback_configuration: nil)
+      template_url: nil, notification_arns: nil, rollback_configuration: nil, import_existing_resources: false)
       raise RubyCdk::ChangeSetRejected, "ValidationError: web is not allowed here" if name == "web"
 
       super

@@ -132,6 +132,29 @@ class CliDeployOptionsTest < CliHelpers::TestCase
     assert_nil first_change_set(aws).kwargs[:rollback_configuration], "the triggers the stack has are left alone"
   end
 
+  # --- --import-existing-resources: the change set imports what is already there
+
+  def test_import_existing_resources_reaches_the_change_set
+    write_app(ONE_STACK)
+    aws = CliHelpers::FakeAws.new
+
+    assert_equal 0, deployed(aws, "--import-existing-resources").code
+
+    assert_equal true, first_change_set(aws).kwargs[:import_existing_resources]
+  end
+
+  def test_import_existing_resources_is_false_by_default_and_absent_from_the_direct_update
+    write_app(ONE_STACK)
+    aws = CliHelpers::FakeAws.new
+
+    assert_equal 0, deployed(aws).code
+
+    assert_equal false, first_change_set(aws).kwargs[:import_existing_resources]
+    updates = aws.cfn.calls_to(:update_stack)
+    assert updates.empty? || updates.all? { |call| !call.kwargs.key?(:import_existing_resources) },
+      "the CDK's UpdateStack carries no such field"
+  end
+
   # --- --previous-parameters: the CDK's flag, on by default
 
   WITH_PARAMETER = <<~RUBY

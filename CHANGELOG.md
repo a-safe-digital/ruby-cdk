@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **The three change-set options the architecture listed as not in this
+  version, and the template URL.** `deploy --notification-arns ARN[,ARN]`
+  sends the SNS topics as `NotificationARNs` on the change set and the direct
+  update alike, validated per ARN as the CDK validates them
+  (`validateSnsTopicArn`, util/cloudformation.ts:11-20, read at
+  f7c9dca95f440a076c2abd61b66b984624b8548e) before any client is built;
+  `deploy --rollback-trigger-alarm-arns ARN[,ARN]` and
+  `--monitoring-time-minutes N` — the CDK's rollback triggers, which the
+  pinned CLI does carry (parse-command-line-arguments.ts:521-532), with its
+  `none` clearing, its five-alarms and 0-to-180-minutes bounds, and
+  `RollbackConfiguration` on the same two requests;
+  `deploy --import-existing-resources` sends `ImportExistingResources` on
+  every change set, as the CDK names the field there and nowhere else
+  (deploy-stack.ts:640). When the notification ARNs or the rollback
+  configuration are the deployed ones and nothing else differs, the deploy is
+  skipped, as the CDK's skip rule decides (deploy-stack.ts:992-994,
+  1079-1089). The origin's eight cases are ported
+  (test/cdk/cli/deploy_stack_test.rb: 120 in the origin, 49 ported).
+- **A template too large for a request goes to the bucket by the URL the
+  object-store port answers.** The port gains `object_url`, and the adapter
+  derives the answer from the S3 client's own region and endpoint
+  configuration — the CDK's shape (the endpoint origin, then bucket and key,
+  template-body-parameter.ts `restUrlFromManifest`), so another partition
+  shows in the host and an overridden endpoint (AWS_ENDPOINT_URL_S3,
+  AWS_ENDPOINT_URL — the emulator scenario) names itself. Until now the URL
+  was written by hand in the commercial partition's virtual-hosted shape,
+  an assumption recorded in architecture section 8; it is gone.
+
 ### Fixed
 
 - **`diff --fail-on=broadening` now counts security-group rule additions and

@@ -158,8 +158,10 @@ module RubyCdk
       # out, and whatever the stack carries stays. rollback_configuration,
       # when given, is the RollbackConfiguration of the request; nil is the
       # field not given, and the triggers the stack has are left alone.
+      # import_existing_resources is the request's ImportExistingResources,
+      # sent either way, as the CDK sends it (deploy-stack.ts:640).
       def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:, on_stack_failure: nil,
-        template_url: nil, notification_arns: nil, rollback_configuration: nil)
+        template_url: nil, notification_arns: nil, rollback_configuration: nil, import_existing_resources: false)
         Kernel.raise NotImplementedError
       end
 

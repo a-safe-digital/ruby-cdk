@@ -43,7 +43,7 @@ module RubyCdk
       # A change set as the fake keeps it. empty marks one CloudFormation would
       # refuse: created for a stack whose template is already the new one.
       ChangeSetRecord = Struct.new(:id, :type, :template, :template_url, :parameters, :tags, :capabilities, :on_stack_failure,
-        :notification_arns, :rollback_configuration, :empty, keyword_init: true)
+        :notification_arns, :rollback_configuration, :import_existing_resources, :empty, keyword_init: true)
 
       # The CloudFormation port, scripted.
       class CfnClient
@@ -165,10 +165,12 @@ module RubyCdk
         end
 
         def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:,
-          on_stack_failure: nil, template_url: nil, notification_arns: nil, rollback_configuration: nil)
+          on_stack_failure: nil, template_url: nil, notification_arns: nil, rollback_configuration: nil,
+          import_existing_resources: false)
           scripted(:create_change_set, name, change_set_name, template: template, change_set_type: change_set_type,
             parameters: parameters, tags: tags, capabilities: capabilities, on_stack_failure: on_stack_failure,
-            template_url: template_url, notification_arns: notification_arns, rollback_configuration: rollback_configuration) do
+            template_url: template_url, notification_arns: notification_arns, rollback_configuration: rollback_configuration,
+            import_existing_resources: import_existing_resources) do
             id = "arn:aws:cloudformation:#{REGION}:#{ACCOUNT}:changeSet/#{change_set_name}/#{next_number}"
             record = lookup(name)
             # CloudFormation refuses a change set that would change nothing: the
@@ -184,7 +186,8 @@ module RubyCdk
               same_notification_arns?(record, notification_arns)
             @change_sets[id] = ChangeSetRecord.new(id: id, type: change_set_type, template: template, template_url: template_url,
               parameters: new_parameters, tags: tags, capabilities: capabilities, on_stack_failure: on_stack_failure,
-              notification_arns: notification_arns, rollback_configuration: rollback_configuration, empty: unchanged)
+              notification_arns: notification_arns, rollback_configuration: rollback_configuration,
+              import_existing_resources: import_existing_resources, empty: unchanged)
             bring_into_review(name, template, parameters, tags, notification_arns) if change_set_type == :create
             ChangeSet.new(id: id)
           end
