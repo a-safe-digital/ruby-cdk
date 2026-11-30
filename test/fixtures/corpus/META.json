@@ -1,11 +1,11 @@
 {
-  "commit": "622f51fa4999d5557c1d1da292c04cc186ac6818",
-  "date": "2026-11-23",
+  "commit": "f6d320a10caa4896bfd6f6f46e5b8e49e140a0d9",
+  "date": "2026-11-27",
   "corpus": {
     "templates": 3994,
-    "bytes": 26832559,
+    "bytes": 26841649,
     "resource_types": 696,
-    "without_resources": 1285,
+    "without_resources": 1284,
     "services": {
       "amplify": 20,
       "apigateway": 91,
@@ -108,7 +108,7 @@
   },
   "sample": {
     "templates": 400,
-    "bytes": 3032802,
+    "bytes": 3046737,
     "resource_types": 337,
     "without_resources": 50,
     "services": {
