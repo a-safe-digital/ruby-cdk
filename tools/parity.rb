@@ -18,18 +18,21 @@
 #   # Parity: 76 cases in the origin; 76 ported; 0 not ported; 2 tests.
 #
 # The scoreboard fails on a test that does not pass, on a ported file without
-# its line, on a line that does not add up, and on a line that disagrees with
-# the number of tests in the file.
+# its line, on a line that does not add up, on a line that disagrees with
+# the number of tests in the file, and on a line whose origin count is not
+# the one counted (test/cdk/origins.json).
 require_relative "aws_isolation"
 
 Tools::AwsIsolation.scrub!
 
+require "json"
 require "minitest"
 
 module Parity
   ROOT = File.expand_path("..", __dir__)
   PORTED = File.join(ROOT, "test", "cdk")
   SUMMARY = /\A# Parity: (\d+) cases? in the origin; (\d+) ported; (\d+) not ported(?:; (\d+) tests?)?\.\z/
+  MANIFEST = File.join(PORTED, "origins.json")
 
   # What one test did: the file that defines it, its name, and its outcome.
   Outcome = Data.define(:file, :test, :outcome)
@@ -49,6 +52,35 @@ module Parity
     # header, or nil when the header does not say.
     def summary_of(path)
       summary_in(File.readlines(path, chomp: true))
+    end
+
+    # The counted facts about the origins: test/cdk/origins.json. One entry
+    # per ported file - the repository, the origin path or paths, the commit
+    # they were counted at, the cases counted and the day of the count - so
+    # that a header's origin count is a counted fact and not a hope. Moving
+    # one means recounting the origin and dating the change.
+    def manifest
+      JSON.parse(File.read(MANIFEST))
+    end
+
+    # What the manifest says against the headers: a ported file without an
+    # entry, or a header whose origin count is not the counted one, is a
+    # problem.
+    def manifest_problems(files, lines)
+      counted = manifest.fetch("origins")
+      by_file = lines.to_h { |line| [ line.file, line ] }
+      files.filter_map do |file|
+        name = file.delete_prefix("#{ROOT}/")
+        entry = counted[name]
+        next "#{name}: has no entry in the manifest of the origins (test/cdk/origins.json)" unless entry
+
+        line = by_file[file]
+        next nil unless line&.origin
+        next "#{name}: says #{line.origin} cases in the origin, but the manifest counts #{entry["cases"]} " \
+          "at #{entry["commit"][0, 7]} (counted #{entry["counted"]})" if line.origin != entry["cases"]
+
+        nil
+      end
     end
 
     # The same, over the lines of a header: it ends at the first line that is
@@ -188,6 +220,7 @@ if $PROGRAM_NAME == __FILE__
   passed = Minitest.run([])
 
   lines, problems = Parity.scoreboard(Parity.recorder.outcomes)
+  problems += Parity.manifest_problems(ported, lines)
   puts
   puts Parity.table(lines)
   puts

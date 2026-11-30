@@ -6,7 +6,9 @@
 #   Commit:  c070afb54b9e4dbddd52a85a21077fe970354985 (main, read on 2026-11-25)
 #   Licence: Apache-2.0. The AWS CDK's test scenarios; this file's wording is this repository's.
 #
-# The origin has 57 cases. Each ported one keeps its name, as a comment above
+# The origin holds 56 test declarations and one `it(` inside a forEach over
+# ten characters (role.test.ts:1394-1403), plus the `it(` of "rejects names
+# with spaces": 69 cases. Each ported one keeps its name, as a comment above
 # the test, and what it expects. What changed to get there:
 #
 #   - The origin's `new Stack()` is `stack` here (CdkConstructs::TestCase#stack);
@@ -35,43 +37,52 @@
 # Not ported, with the reason:
 #
 #   Not ported because this tool does not have the feature:
-#   - Role.isRole (true/false/undefined), customizeRoles and precreated roles
-#     (throws if precreatedRoles is not used; a token; preventSynthesis=false;
-#     works at the app scope, a relative scope and an absolute scope; can use
-#     all role properties; does not create policies). There are no precreated
-#     roles and no context system here; lookups of existing resources are not
-#     in 0.1.0 (D-022).
-#   - externalIds, single and multiple. The trust policy carries them as a
-#     Condition in the CDK; our Role takes assumed_by as a principal, a Hash or
-#     a list, and a Hash can carry the condition verbatim. The explicit
-#     externalId props join when a wave asks for them.
+#   - Role.isRole (true, false, undefined): three. There is no import to test
+#     it against (D-022).
+#   - customizeRoles and precreated roles: throws if precreatedRoles is not
+#     used; throws if it has a token; does not throw if preventSynthesis=
+#     false; works at the app scope, a relative scope and an absolute scope;
+#     does not create policies; can use all role properties: eight. There are
+#     no precreated roles and no context system here; lookups of existing
+#     resources are not in 0.1.0 (D-022).
+#   - the grants this tool does not carry: a role cannot grant AssumeRole
+#     permission to a Service Principal, and to an Account Principal: two.
+#     Ported above, under this tool's grant_assume_role.
+#   - externalIds: can supply externalId (deprecated in the origin), single
+#     and multiple: three. The trust policy carries them as a Condition in
+#     the CDK; our Role takes assumed_by as a principal, a Hash or a list,
+#     and a Hash can carry the condition verbatim. The explicit externalId
+#     props join when a wave asks for them.
 #   - federated principal can change AssumeRoleAction. There is no
 #     FederatedPrincipal here.
 #   - role path: used, one character, empty, over 512, must start and end with
-#     a forward slash, unicode characters. No path prop in this wave.
-#   - permissions boundary managed policy, and the qualifier and stage cases of
-#     the permissions-boundary block. No PermissionsBoundary prop yet; it is a
-#     row for a later wave, not a silent omission.
+#     a forward slash, unicode characters: seven. No path prop in this wave.
+#   - permissions boundary managed policy (can supply one), and the
+#     permissions-boundary block: applied to an app, a stage, a stage with
+#     placeholders, a custom qualifier, a custom boundary, a boundary and a
+#     qualifier: seven. No PermissionsBoundary prop yet; it is a row for a
+#     later wave, not a silent omission.
 #   - fails if managed policy is invalid / default role policy is invalid /
 #     inline policy from props is invalid / attached inline policy is invalid /
-#     assumeRolePolicy is invalid. These test the CDK's policy-document
+#     assumeRolePolicy is invalid: five. These test the CDK's policy-document
 #     validation (V-rules) inside aws-iam; this tool validates templates at
 #     synthesis, from AWS's own schemas (architecture section 6), which the
 #     validation suite covers.
-#   - can be applied to an app / to a stage / to a stage with placeholders, and
-#     the cross-env role ARNs include path case. There is no Stage and no
-#     cross-env reference here (D-003).
-#   - too many managed policies warning, and Dependables track the final
-#     declaring construct. There are no Annotations and no dependable objects
-#     here; a resource's DependsOn is declared when it is created.
+#   - too many managed policies warning. There are no Annotations here; a
+#     resource's DependsOn is declared when it is created.
+#   - the too-large inline policy: excess gets split off into ManagedPolicies,
+#     and Dependables track the final declaring construct: two. A statement
+#     that outgrows IAM's 10,240-character policy quota is not split here;
+#     the refusal comes from CloudFormation at deploy, and the splitting is
+#     backlog; there are no dependable objects.
 #   - many copies of the same statement do not result in overflow policies
-#     (splitLargePolicy). A statement that outgrows IAM's 10,240-character
-#     policy quota is not split here; the refusal comes from CloudFormation at
-#     deploy, and the splitting is backlog.
+#     (splitLargePolicy). The same splitting, backlog.
+#   - cross-env role ARNs include path. There is no cross-env reference here
+#     (D-003).
 #   - roleName validation with Tokens. There are no tokens to validate: a
 #     physical name is a literal or nothing.
 #
-# Parity: 57 cases in the origin; 16 ported; 41 not ported.
+# Parity: 69 cases in the origin; 29 ported; 40 not ported; 20 tests.
 
 require "test_helper"
 require "support/cdk_constructs"
@@ -370,6 +381,58 @@ class CdkConstructsRoleTest < CdkConstructs::TestCase
       },
       "Roles" => [ { "Ref" => "UserResource" } ]
     })
+  end
+
+  # test('a role cannot grant AssumeRole permission to a Service Principal')
+  #
+  # Changed: the refusal names this tool's grant_assume_role, where the
+  # origin's names grantAssumeRole.
+  def test_a_role_cannot_grant_assume_role_permission_to_a_service_principal
+    role = nil
+    stack { role = RubyCdk::IAM::Role.new(self, "MyRole", assumed_by: "ecs-tasks.amazonaws.com") }
+
+    error = assert_raises(RubyCdk::UsageError) do
+      role.grant_assume_role("beep-boop.amazonaws.com")
+    end
+
+    assert_match(/Cannot use a service or account principal with grant_assume_role/, error.message)
+  end
+
+  # test('a role cannot grant AssumeRole permission to an Account Principal')
+  def test_a_role_cannot_grant_assume_role_permission_to_an_account_principal
+    role = nil
+    stack { role = RubyCdk::IAM::Role.new(self, "MyRole", assumed_by: "ecs-tasks.amazonaws.com") }
+
+    error = assert_raises(RubyCdk::UsageError) do
+      role.grant_assume_role("123456789")
+    end
+
+    assert_match(/Cannot use a service or account principal with grant_assume_role/, error.message)
+  end
+
+  # it('rejects names with spaces')
+  def test_rejects_names_with_spaces
+    error = assert_raises(RubyCdk::UsageError) do
+      build_stack do
+        RubyCdk::IAM::Role.new(self, "Test", assumed_by: "sns.amazonaws.com", role_name: "invalid name")
+      end
+    end
+
+    assert_match(/the role name must be 1 to 64 characters/, error.message)
+  end
+
+  # it(`rejects name with ${char}`), over the origin's ten characters of
+  # invalidChars (role.test.ts:1384-1404): one case each.
+  def test_rejects_names_with_invalid_characters
+    "!#$%^&*()".each_char do |char|
+      error = assert_raises(RubyCdk::UsageError) do
+        build_stack do
+          RubyCdk::IAM::Role.new(self, "Test", assumed_by: "sns.amazonaws.com", role_name: "invalid#{char}")
+        end
+      end
+
+      assert_match(/the role name must be 1 to 64 characters/, error.message, char)
+    end
   end
 
   private

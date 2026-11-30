@@ -55,7 +55,8 @@
 #     creates cross-account targets, cross-region targets, do not create
 #     duplicated targets, requires that the target is not imported, requires
 #     that the source and target stacks be part of the same App, generates
-#     the correct rules in the source and target stacks twice). Cross-stack
+#     the correct rules in the source and target stacks twice), and allow an
+#     imported target if is in the same account and region: ten. Cross-stack
 #     target wiring is not in this wave; a target is a function of the rule's
 #     own stack.
 #   - asEventRuleTarget can use the ruleArn and a uniqueId of the rule. No

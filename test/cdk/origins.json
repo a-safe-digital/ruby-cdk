@@ -1,0 +1,211 @@
+{
+  "counted_on": "2026-11-30",
+  "origins": {
+    "test/cdk/assertions/capture_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/assertions/test/capture.test.ts",
+      "commit": "025a6f67fec3d37a6ffdc6168f8a751a04918f66",
+      "cases": 12,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/assertions/match_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/assertions/test/match.test.ts",
+      "commit": "025a6f67fec3d37a6ffdc6168f8a751a04918f66",
+      "cases": 35,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/assertions/render_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/assertions/test/render.test.ts",
+      "commit": "025a6f67fec3d37a6ffdc6168f8a751a04918f66",
+      "cases": 11,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/assertions/section_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/assertions/test/private/section.test.ts",
+      "commit": "025a6f67fec3d37a6ffdc6168f8a751a04918f66",
+      "cases": 2,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/assertions/template_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/assertions/test/template.test.ts",
+      "commit": "025a6f67fec3d37a6ffdc6168f8a751a04918f66",
+      "cases": 85,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/cli/cloudformation_deployments_test.rb": {
+      "repository": "aws/aws-cdk-cli",
+      "path": "packages/@aws-cdk/toolkit-lib/test/api/deployments/cloudformation-deployments.test.ts",
+      "commit": "eca1b73d682d7763955bec30ab5dd52bbc4327b6",
+      "cases": 35,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/cli/deploy_stack_test.rb": {
+      "repository": "aws/aws-cdk-cli",
+      "path": "packages/@aws-cdk/toolkit-lib/test/api/deployments/deploy-stack.test.ts",
+      "commit": "f7c9dca95f440a076c2abd61b66b984624b8548e",
+      "cases": 120,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/cli/destroy_test.rb": {
+      "repository": "aws/aws-cdk-cli",
+      "path": "packages/@aws-cdk/toolkit-lib/test/actions/destroy.test.ts",
+      "commit": "eca1b73d682d7763955bec30ab5dd52bbc4327b6",
+      "cases": 25,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/cli/diff_options_test.rb": {
+      "repository": "aws/aws-cdk-cli",
+      "path": "packages/aws-cdk/test/cli/diff-options.test.ts",
+      "commit": "f7c9dca95f440a076c2abd61b66b984624b8548e",
+      "cases": 19,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/cli/hotswap_test.rb": {
+      "repository": "aws/aws-cdk-cli",
+      "path": [
+        "packages/@aws-cdk/toolkit-lib/test/api/hotswap/lambda-functions-hotswap-deployments.test.ts",
+        "packages/@aws-cdk/toolkit-lib/test/api/hotswap/lambda-functions-inline-hotswap-deployments.test.ts"
+      ],
+      "commit": "f7c9dca95f440a076c2abd61b66b984624b8548e",
+      "cases": 44,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/constructs/bucket_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/aws-s3/test/bucket.test.ts",
+      "commit": "c070afb54b9e4dbddd52a85a21077fe970354985",
+      "cases": 243,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/constructs/events_rule_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": [
+        "packages/aws-cdk-lib/aws-events/test/rule.test.ts",
+        "packages/aws-cdk-lib/aws-events-targets/test/lambda/lambda.test.ts"
+      ],
+      "commit": "c070afb54b9e4dbddd52a85a21077fe970354985",
+      "cases": 53,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/constructs/function_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/aws-lambda/test/function.test.ts",
+      "commit": "c070afb54b9e4dbddd52a85a21077fe970354985",
+      "cases": 225,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/constructs/kms_key_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/aws-kms/test/key.test.ts",
+      "commit": "c070afb54b9e4dbddd52a85a21077fe970354985",
+      "cases": 112,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/constructs/log_group_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/aws-logs/test/loggroup.test.ts",
+      "commit": "c070afb54b9e4dbddd52a85a21077fe970354985",
+      "cases": 60,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/constructs/queue_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/aws-sqs/test/sqs.test.ts",
+      "commit": "c070afb54b9e4dbddd52a85a21077fe970354985",
+      "cases": 65,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/constructs/restapi_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": [
+        "packages/aws-cdk-lib/aws-apigateway/test/restapi.test.ts",
+        "packages/aws-cdk-lib/aws-apigateway/test/lambda-api.test.ts",
+        "packages/aws-cdk-lib/aws-apigateway/test/integrations/lambda.test.ts"
+      ],
+      "commit": "c070afb54b9e4dbddd52a85a21077fe970354985",
+      "cases": 114,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/constructs/role_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/aws-iam/test/role.test.ts",
+      "commit": "c070afb54b9e4dbddd52a85a21077fe970354985",
+      "cases": 69,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/constructs/ssm_parameter_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/aws-ssm/test/parameter.test.ts",
+      "commit": "c070afb54b9e4dbddd52a85a21077fe970354985",
+      "cases": 63,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/constructs/table_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/aws-dynamodb/test/dynamodb.test.ts",
+      "commit": "c070afb54b9e4dbddd52a85a21077fe970354985",
+      "cases": 187,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/constructs/topic_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/aws-sns/test/sns.test.ts",
+      "commit": "c070afb54b9e4dbddd52a85a21077fe970354985",
+      "cases": 60,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/core/fn_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/core/test/fn.test.ts",
+      "commit": "78649cb7cf7399204ed63f629964779eeaa8b37a",
+      "cases": 23,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/core/resource_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/core/test/resource.test.ts",
+      "commit": "622f51fa4999d5557c1d1da292c04cc186ac6818",
+      "cases": 38,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/core/stack_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/core/test/stack.test.ts",
+      "commit": "622f51fa4999d5557c1d1da292c04cc186ac6818",
+      "cases": 168,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/diff/commands_diff_test.rb": {
+      "repository": "aws/aws-cdk-cli",
+      "path": "packages/aws-cdk/test/commands/diff.test.ts",
+      "commit": "f7c9dca95f440a076c2abd61b66b984624b8548e",
+      "cases": 61,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/diff/diff_template_test.rb": {
+      "repository": "aws/aws-cdk-cli",
+      "path": "packages/@aws-cdk/cloudformation-diff/test/diff-template.test.ts",
+      "commit": "eca1b73d682d7763955bec30ab5dd52bbc4327b6",
+      "cases": 31,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/validation/invalid_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/cloudformation-include/test/invalid-templates.test.ts",
+      "commit": "68b2516c09791d78b199f30e455e4670dc9cde6d",
+      "cases": 42,
+      "counted": "2026-11-30"
+    },
+    "test/cdk/validation/valid_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/cloudformation-include/test/valid-templates.test.ts",
+      "commit": "68b2516c09791d78b199f30e455e4670dc9cde6d",
+      "cases": 82,
+      "counted": "2026-11-30"
+    }
+  }
+}

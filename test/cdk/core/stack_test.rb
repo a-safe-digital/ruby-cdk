@@ -151,7 +151,9 @@
 #   - the 15 rows of test.each('valid stack artifact id for construct id').
 #     An assembly artifact id does not exist here: the template file is named
 #     after the stack name (architecture §12), and the name is the id behind
-#     the app's prefix (§3).
+#     the app's prefix (§3). The same holds for the two artifact-id cases:
+#     artifactId and templateFile use the unique id and not the stack name,
+#     and use the artifact id as the template name.
 #   - getter values involving tokens return the same value every invocation;
 #     Cross-stack use of Region and account returns nonscoped intrinsic
 #     because the two stacks must be in the same region anyway; urlSuffix does

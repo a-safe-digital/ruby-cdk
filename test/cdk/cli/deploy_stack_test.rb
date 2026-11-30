@@ -123,7 +123,8 @@
 #     replacement-requires-rollback when the description silently leaves the
 #     replacement out (#2036); > is never skipped by canSkipDeploy; > '17: UC,
 #     stack S, existing standard change set with a replacement, req E,
-#     rollback unset -> deploys'.
+#     rollback unset -> deploys'; and > existing express change set on a stuck
+#     express stack (test.each, 3 cases).
 #   - the internal two-phase prepare (willExecuteChangeSet; the engine has one
 #     deploy call): deploy is skipped if template did not change and the
 #     caller will execute the change set afterwards; does not announce the

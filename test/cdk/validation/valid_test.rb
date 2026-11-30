@@ -14,19 +14,25 @@
 #   Not ported, with the reason. Most of the file is about what the CDK does with a
 #   template after it has read it - the include's own API - and none of that exists
 #   here; what a case proves about the template being accepted is kept, the rest is
-#   listed:
-#   - getResource, getParameter, getCondition, getMapping, getOutput, getRule and
-#     getHook, and the throwing cases for names that are not there (7 cases)
-#   - changing a property, a parameter, a condition, an output or a mapping of an
-#     ingested template, and reflecting the change in the synthesized template
+#   listed (the count of each bullet is the origin's own cases):
+#   - the getters and the throwing cases for names that are not there: a
+#     resource, a parameter, an output, a mapping, a rule and a hook (6 cases)
+#   - the include's object API: referring to a bucket defined in the template
+#     in CDK code, changing a property of an ingested template, reflecting
+#     changes to a retrieved parameter and condition, and modifying an output
 #     (5 cases)
-#   - overrideLogicalId, with preserveLogicalIds true and false, and the re-naming of
-#     references that follows (5 cases)
-#   - parameters passed to the include and substituted in Ref, Fn::Sub, CreationPolicy
-#     and the sections outside Resources, with their throwing cases (9 cases)
-#   - referring to an ingested resource from another stack (2 cases)
-#   - Fn.sub of a parameter substituted with a deploy-time value (1 case)
-#   - output mutation through `output.value =` (1 case)
+#   - overrideLogicalId with preserveLogicalIds false, the re-naming of
+#     references that follows, and the renaming of Mapping references
+#     (3 cases)
+#   - parameters passed to the include and substituted in Ref and Fn::Sub,
+#     with falsey values, the Fn::ValueOf refusal, and the three throwing
+#     cases (a resource name, a name not in the template, a template with no
+#     parameters) (8 cases)
+#   - referring to an ingested resource from another stack (1 case)
+#   - modifying resources used in Fn::Sub, in map form and in string form
+#     (2 cases)
+#   - a parameter of an Fn::Sub expression substituted with a deploy-time
+#     value (1 case)
 #
 #   Changed, with nothing else in a scenario, an input or an outcome:
 #   - The CDK asserts the template comes out unchanged; this tool never rewrites one,

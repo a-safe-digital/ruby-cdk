@@ -51,6 +51,10 @@
 #     (sourceQueues missing with BY_QUEUE, sourceQueues with ALLOW_ALL, more
 #     than ten, a blank array). No deadLetterQueue or redriveAllowPolicy prop
 #     in this wave.
+#   - the redrive-allow-policy validations (does not throw for a valid
+#     policy, sourceQueues with ALLOW_ALL refused, sourceQueues missing with
+#     BY_QUEUE refused, more than ten sourceQueues refused): four. Same
+#     absent prop.
 #   - the prop-validation cases: multiple prop validation errors are presented
 #     to the user (out-of-range retentionPeriod and deliveryDelay), message
 #     retention period must be between 1 minute to 14 days, the test.each

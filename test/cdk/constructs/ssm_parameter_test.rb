@@ -39,8 +39,9 @@
 #     StringListParameter.fromName, fromListParameterAttributes (correct
 #     value, not-read laziness), valueForTypedStringParameter,
 #     valueForTypedListParameter (plain, with type), the string type and
-#     string valueType cases, the SsmParameterValue token, de-dup by name,
-#     and can query actual SSM Parameter Names multiple times. Lookups of
+#     string valueType cases, the SsmParameterValue token, the de-dup by
+#     name, the second query of the same name reusing the CfnParameter, and
+#     can query actual SSM Parameter Names multiple times. Lookups of
 #     existing resources are not in 0.1.0 (D-022).
 #   - fromLookup, three cases. The same D-022: no AWS call at synthesis.
 #   - if parameterName is a token separator must be specified; fails if name
