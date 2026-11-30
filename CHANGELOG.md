@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`diff --fail-on=broadening` now counts security-group rule additions and
+  the IAM Identity Center additions the CDK counts.** The security view read
+  only the policy documents and the managed policy attachments, so a rule
+  added to a group's lists, a new `AWS::EC2::SecurityGroupIngress` or
+  `AWS::EC2::SecurityGroupEgress` resource, and a new `AWS::SSO::PermissionSet`,
+  `AWS::SSO::Assignment` or
+  `AWS::SSO::InstanceAccessControlAttributeConfiguration`, made none of it:
+  no exit 1, no stack counted under `--security-only`, no row in the view.
+  They now carry the same weight as in the CDK's `permissionsBroadened`
+  (diff/types.ts:125-127, iam-changes.ts:75-82, security-group-changes.ts:95-98,
+  read at f7c9dca95f440a076c2abd61b66b984624b8548e), with its "Security Group
+  Changes" and "IAM Identity Center Changes" tables beside the IAM ones, and
+  the additions and removals in `--json`. A rule taken away is a security
+  change that is not a broadening, as there. The CDK's broadening and
+  security-group cases are ported (test/cdk/diff/diff_template_test.rb, three
+  origins now: 41 cases, 36 ported).
+
 ## [0.2.0] - 2026-11-30
 
 ### Added

@@ -173,7 +173,114 @@ module DiffTests
       assert_equal({ "not" => false, "values" => [ "AWS:${Readers}" ] }, object["statements"]["additions"].first["principals"])
     end
 
+    # --- security group rules and IAM Identity Center entries, which the CDK
+    # --- counts too (its permissionsBroadened, iam-changes.ts:75-82, with its
+    # --- rulesAdded beside it, diff/types.ts:125-127)
+
+    def test_a_rule_resource_addition_broadens
+      ingress = { "Type" => "AWS::EC2::SecurityGroupIngress", "Properties" => {
+        "GroupId" => { "Ref" => "Group" }, "IpProtocol" => "tcp", "FromPort" => 22, "ToPort" => 22, "CidrIp" => "10.0.0.0/8" } }
+      security = RubyCdk::Diff.of({ "Resources" => {} }, { "Resources" => { "Ssh" => ingress } }).security
+
+      assert_equal 1, security.rule_additions.length
+      rule = security.rule_additions.first
+      assert_equal :ingress, rule.direction
+      assert_equal "${Group}", rule.group_id
+      assert_equal "tcp", rule.ip_protocol
+      assert_equal 22, rule.from_port
+      assert_equal({ "kind" => "cidr-ip", "ip" => "10.0.0.0/8" }, rule.peer)
+      assert_predicate security, :broadening?
+    end
+
+    def test_an_inline_rule_added_to_a_group_broadens_and_a_rule_taken_away_does_not
+      rules = ->(*cidrs) { cidrs.map { |cidr| { "CidrIp" => cidr, "FromPort" => 443, "ToPort" => 443, "IpProtocol" => "tcp" } } }
+      deployed = { "Resources" => { "Web" => group({ "SecurityGroupIngress" => rules.call("10.0.0.0/8") }) } }
+      opened = { "Resources" => { "Web" => group({ "SecurityGroupIngress" => rules.call("10.0.0.0/8", "0.0.0.0/0") }) } }
+      closed = { "Resources" => { "Web" => group({ "SecurityGroupIngress" => [] }) } }
+
+      opened_security = RubyCdk::Diff.of(deployed, opened).security
+      assert_equal 1, opened_security.rule_additions.length
+      assert_equal "${Web.GroupId}", opened_security.rule_additions.first.group_id
+      assert_equal "Everyone (IPv4)", opened_security.rule_additions.first.describe_peer
+      assert_predicate opened_security, :broadening?
+
+      closed_security = RubyCdk::Diff.of(deployed, closed).security
+      assert_equal 1, closed_security.rule_removals.length
+      assert_empty closed_security.rule_additions
+      assert_predicate closed_security, :has_changes?
+      refute_predicate closed_security, :broadening?, "a hole closed is not a broadening"
+    end
+
+    def test_an_identity_center_addition_broadens_and_its_removal_does_not
+      assignment = { "Type" => "AWS::SSO::Assignment", "Properties" => {
+        "InstanceArn" => "arn:aws:sso:::instance/ssoins-1", "PermissionSetArn" => "arn:aws:sso:::permissionSet/p",
+        "PrincipalId" => "pid", "PrincipalType" => "USER", "TargetId" => "111122223333", "TargetType" => "AWS_ACCOUNT" } }
+      added = RubyCdk::Diff.of({ "Resources" => {} }, { "Resources" => { "Grant" => assignment } }).security
+      assert_equal 1, added.sso_assignment_additions.length
+      assert_equal "USER", added.sso_assignment_additions.first.principal_type
+      assert_predicate added, :broadening?
+
+      removed = RubyCdk::Diff.of({ "Resources" => { "Grant" => assignment } }, { "Resources" => {} }).security
+      assert_equal 1, removed.sso_assignment_removals.length
+      assert_predicate removed, :has_changes?
+      refute_predicate removed, :broadening?
+    end
+
+    def test_the_permission_set_and_the_instance_configuration_broaden_when_added_or_changed
+      named = ->(name) { { "Resources" => { "Set" => { "Type" => "AWS::SSO::PermissionSet", "Properties" => {
+        "Name" => name, "InstanceArn" => "arn:aws:sso:::instance/ssoins-1" } } } } }
+      configured = { "Resources" => { "Attrs" => { "Type" => "AWS::SSO::InstanceAccessControlAttributeConfiguration", "Properties" => {
+        "InstanceArn" => "arn:aws:sso:::instance/ssoins-1",
+        "AccessControlAttributes" => [ { "Key" => "dept", "Value" => { "Source" => [ "finance" ] } } ] } } } }
+
+      both = named.call("readers")
+      both["Resources"].merge!(configured["Resources"])
+      added = RubyCdk::Diff.of({ "Resources" => {} }, both).security
+      assert_equal 1, added.sso_permission_set_additions.length
+      assert_equal 1, added.sso_instance_config_additions.length
+      assert_predicate added, :broadening?
+
+      renamed = RubyCdk::Diff.of(named.call("readers"), named.call("writers")).security
+      assert_equal 1, renamed.sso_permission_set_additions.length
+      assert_equal 1, renamed.sso_permission_set_removals.length
+      assert_predicate renamed, :broadening?
+    end
+
+    def test_rules_and_identity_center_resources_are_security_changes_and_a_plain_group_is_not
+      ruled = RubyCdk::Diff.of({ "Resources" => {} }, { "Resources" => { "Web" => group({ "SecurityGroupEgress" => [] }) } })
+      assert ruled.security.security_change?(ruled.changes.first)
+
+      plain = RubyCdk::Diff.of({ "Resources" => {} }, { "Resources" => { "Web" => group({}) } })
+      refute plain.security.security_change?(plain.changes.first), "a group without rules is not one the view owns"
+
+      permission_set = RubyCdk::Diff.of({ "Resources" => {} }, { "Resources" => { "Set" => {
+        "Type" => "AWS::SSO::PermissionSet", "Properties" => { "Name" => "n", "InstanceArn" => "arn:aws:sso:::instance/i" } } } })
+      assert permission_set.security.security_change?(permission_set.changes.first)
+    end
+
+    def test_the_machine_object_carries_the_rules_and_the_identity_center_entries
+      resources = { "Web" => group({ "SecurityGroupIngress" => [ { "CidrIp" => "10.0.0.0/8", "FromPort" => 22, "ToPort" => 22, "IpProtocol" => "tcp" } ] }) }
+      resources.merge!("Grant" => { "Type" => "AWS::SSO::Assignment", "Properties" => {
+        "InstanceArn" => "arn:aws:sso:::instance/i", "PermissionSetArn" => "arn:aws:sso:::permissionSet/p",
+        "PrincipalId" => "pid", "PrincipalType" => "USER", "TargetId" => "111122223333", "TargetType" => "AWS_ACCOUNT" } })
+      object = RubyCdk::Diff.of({ "Resources" => {} }, { "Resources" => resources }).security.to_h
+
+      assert_equal 1, object["security_group_rules"]["additions"].length
+      assert_equal [ "ingress", "${Web.GroupId}", "tcp" ],
+        object["security_group_rules"]["additions"].first.values_at("direction", "group_id", "ip_protocol")
+      assert_equal 1, object["identity_center"]["assignments"]["additions"].length
+      assert_equal "pid", object["identity_center"]["assignments"]["additions"].first["principal_id"]
+    end
+
     private
+
+    # The AWS::EC2::SecurityGroup resource definition, its properties as
+    # given.
+    def group(properties)
+      resource = { "Type" => "AWS::EC2::SecurityGroup" }
+      resource["Properties"] = properties unless properties.empty?
+      resource
+    end
 
     def diff_with(resource)
       RubyCdk::Diff.of({ "Resources" => {} }, { "Resources" => resource })

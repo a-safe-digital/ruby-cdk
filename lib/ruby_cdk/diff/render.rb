@@ -7,12 +7,14 @@ module RubyCdk
     # The diff, as text for a person. What is printed is the CDK's
     # formatDifferences (cloudformation-diff, lib/format.ts at eca1b73d):
     # the stack's name, then the sections in its order -- the template's own
-    # attributes, the security tables, Parameters, Metadata, Mappings,
-    # Conditions, Resources with the property changes under each resource, and
-    # Outputs, with anything else under Other Changes. A resource carries one
-    # of the markers [+], [-] and [~], the words "replace", "may be replaced",
-    # "destroy" and "orphan" for what happens to it, and a line per changed
-    # property path with the values on both sides.
+    # attributes, the security tables (the statements, the managed policies,
+    # the IAM Identity Center entries, the security group rules), Parameters,
+    # Metadata, Mappings, Conditions, Resources with the property changes
+    # under each resource, and Outputs, with anything else under Other
+    # Changes. A resource carries one of the markers [+], [-] and [~], the
+    # words "replace", "may be replaced", "destroy" and "orphan" for what
+    # happens to it, and a line per changed property path with the values on
+    # both sides.
     #
     # Two departures from the CDK, both recorded (architecture section 21):
     # its tables are drawn with unicode box characters and colour; this
@@ -99,6 +101,8 @@ module RubyCdk
           lines.concat(table([ "", "Resource", "Managed Policy ARN" ], rows))
           lines << ""
         end
+        lines.concat(identity_center_tables(security))
+        lines.concat(security_group_table(security))
         if security.capabilities_added.any?
           reason = if security.capabilities_added.include?("CAPABILITY_NAMED_IAM")
             "the new template creates IAM resources, some with explicit names"
@@ -108,6 +112,131 @@ module RubyCdk
           lines << "New capabilities needed: #{security.capabilities_added.join(", ")}, because #{reason}."
         end
         lines
+      end
+
+      # The IAM Identity Center tables under the CDK's one header
+      # (format.ts:430-441): the permission sets, then the access-control
+      # attribute configurations, then the assignments, each the summary its
+      # summarize method lays out.
+      def identity_center_tables(security)
+        lines = []
+        if security.sso_permission_set_additions.any? || security.sso_permission_set_removals.any?
+          rows = security.sso_permission_set_additions.map { |entry| permission_set_row("+", entry) } +
+            security.sso_permission_set_removals.map { |entry| permission_set_row("-", entry) }
+          rows.sort_by! { |cells| cells[1].to_s }
+          lines << "IAM Identity Center Changes"
+          lines.concat(table(PERMISSION_SET_HEADER, rows))
+          lines << ""
+        end
+        if security.sso_instance_config_additions.any? || security.sso_instance_config_removals.any?
+          rows = security.sso_instance_config_additions.map { |entry| instance_config_row("+", entry) } +
+            security.sso_instance_config_removals.map { |entry| instance_config_row("-", entry) }
+          rows.sort_by! { |cells| cells[1].to_s }
+          lines << "IAM Identity Center Changes" unless lines.any?
+          lines.concat(table(INSTANCE_CONFIG_HEADER, rows))
+          lines << ""
+        end
+        if security.sso_assignment_additions.any? || security.sso_assignment_removals.any?
+          rows = security.sso_assignment_additions.map { |entry| assignment_row("+", entry) } +
+            security.sso_assignment_removals.map { |entry| assignment_row("-", entry) }
+          rows.sort_by! { |cells| cells[1].to_s }
+          lines << "IAM Identity Center Changes" unless lines.any?
+          lines.concat(table(ASSIGNMENT_HEADER, rows))
+          lines << ""
+        end
+        lines
+      end
+
+      # The security group table, the CDK's summarize under its "Security Group
+      # Changes" header (format.ts:444-451, security-group-changes.ts:55-84):
+      # additions first, sorted by group, ingress before egress.
+      def security_group_table(security)
+        return [] unless security.rule_additions.any? || security.rule_removals.any?
+
+        rows = security.rule_additions.map { |rule| rule_row("+", rule) } +
+          security.rule_removals.map { |rule| rule_row("-", rule) }
+        rows.sort_by! { |cells| [ cells[1].to_s, cells[2] == "In" ? 0 : 1 ] }
+        [ "Security Group Changes", *table(GROUP_HEADER, rows), "" ]
+      end
+
+      # One row of the permission set table, the CDK's summarizeSsoPermissionSets:
+      # the marker, then what the set says, its boundary and its customer
+      # managed policy references the way it renders them.
+      def permission_set_row(marker, entry)
+        [
+          marker,
+          entry.logical_id,
+          entry.instance_arn,
+          entry.name,
+          permissions_boundary(entry.permissions_boundary),
+          customer_managed_policy_references(entry.customer_managed_policy_references)
+        ]
+      end
+
+      # The PermissionsBoundary cell (formatSsoPermissionsBoundary): the ARN,
+      # or the customer managed policy reference in braces. The ARN is taken
+      # where AWS lets both be given.
+      def permissions_boundary(boundary)
+        return "" unless boundary.is_a?(Hash)
+
+        arn = boundary["ManagedPolicyArn"]
+        return "ManagedPolicyArn: #{arn}" unless arn.nil?
+
+        reference = boundary["CustomerManagedPolicyReference"]
+        return "" if reference.nil?
+
+        "CustomerManagedPolicyReference: {\n  #{managed_policy_reference(reference)}\n}"
+      end
+
+      # One "Name: ..., Path: ..." pair (formatManagedPolicyRef), empty where
+      # nothing is named.
+      def managed_policy_reference(reference)
+        reference = {} unless reference.is_a?(Hash)
+        "Name: #{reference["Name"] || ""}, Path: #{reference["Path"] || ""}"
+      end
+
+      def customer_managed_policy_references(references)
+        return "" unless references.is_a?(Array)
+
+        references.map { |reference| managed_policy_reference(reference) }.join("\n")
+      end
+
+      # One row of the access-control attribute configuration table, the CDK's
+      # summarizeSsoInstanceACAConfigs.
+      def instance_config_row(marker, entry)
+        [ marker, entry.logical_id, entry.instance_arn, access_control_attributes(entry.access_control_attributes) ]
+      end
+
+      # One "Key: ..., Values: [...]" line per attribute.
+      def access_control_attributes(attributes)
+        return "" unless attributes.is_a?(Array)
+
+        attributes.map do |attribute|
+          attribute = {} unless attribute.is_a?(Hash)
+          raw = attribute["Value"].is_a?(Hash) ? attribute["Value"]["Source"] : nil
+          sources = raw.is_a?(Array) ? raw : [ raw ].compact
+          "Key: #{attribute["Key"]}, Values: [#{sources.join(", ")}]"
+        end.join("\n")
+      end
+
+      # One row of the assignment table, the CDK's summarizeSsoAssignments.
+      def assignment_row(marker, entry)
+        [
+          marker,
+          entry.logical_id,
+          entry.instance_arn,
+          entry.permission_set_arn,
+          entry.principal_id,
+          entry.principal_type,
+          entry.target_id,
+          entry.target_type
+        ]
+      end
+
+      # One row of the security group table: the marker, the group, the
+      # direction, the protocol and the peer.
+      def rule_row(marker, rule)
+        [ marker, rule.group_id, rule.direction == :ingress ? "In" : "Out", rule.describe_protocol, rule.describe_peer ]
       end
 
       # One row of the statement table, the CDK's summarizeStatements: the
@@ -235,8 +364,18 @@ module RubyCdk
         end
       end
 
-      NO_CHANGES = "There were no differences"
-      NO_SECURITY_CHANGES = "There were no security-related changes"
+    NO_CHANGES = "There were no differences"
+    NO_SECURITY_CHANGES = "There were no security-related changes"
+
+    # The columns of the security view's later tables, the CDK's summary
+    # headers (iam-changes.ts:90, 126, 153, 189, 221;
+    # security-group-changes.ts:58).
+    PERMISSION_SET_HEADER = [ "", "Resource", "InstanceArn", "PermissionSet name", "PermissionsBoundary",
+      "CustomerManagedPolicyReferences" ].freeze
+    INSTANCE_CONFIG_HEADER = [ "", "Resource", "InstanceArn", "AccessControlAttributes" ].freeze
+    ASSIGNMENT_HEADER = [ "", "Resource", "InstanceArn", "PermissionSetArn", "PrincipalId", "PrincipalType",
+      "TargetId", "TargetType" ].freeze
+    GROUP_HEADER = [ "", "Group", "Dir", "Protocol", "Peer" ].freeze
     end
   end
 end

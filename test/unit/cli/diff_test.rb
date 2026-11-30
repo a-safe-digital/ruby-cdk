@@ -304,6 +304,71 @@ module CliTests
       assert_includes result.err.string, "Number of stacks with differences: 1"
     end
 
+    # The broadening the CDK counts beside its statements and managed policies
+    # (diff/types.ts:125-127): a security group rule added, an IAM Identity
+    # Center entry added.
+    GROUP_DEPLOYED = {
+      "AWSTemplateFormatVersion" => "2010-09-09",
+      "Resources" => { "Group" => { "Type" => "AWS::EC2::SecurityGroup", "Properties" => { "GroupDescription" => "web" } } }
+    }.freeze
+
+    def group_app(with_rule)
+      rule_line = if with_rule
+        %q(resource("Ssh", "AWS::EC2::SecurityGroupIngress", properties: {
+          "GroupId" => { "Fn::GetAtt" => [ "Group", "GroupId" ] }, "IpProtocol" => "tcp",
+          "FromPort" => 22, "ToPort" => 22, "CidrIp" => "10.0.0.0/8" }))
+      else
+        ""
+      end
+      <<~RUBY
+        require "ruby-cdk"
+        RubyCdk::App.new do |app|
+          RubyCdk::Stack.new(app, "blog") do
+            resource("Group", "AWS::EC2::SecurityGroup", properties: { "GroupDescription" => "web" })
+            #{rule_line}
+          end
+        end
+      RUBY
+    end
+
+    def test_fail_on_broadening_counts_a_security_group_rule_addition
+      write_app(group_app(true))
+      @client.stack("blog", status: "CREATE_COMPLETE", template: GROUP_DEPLOYED)
+      assert_equal 1, cli("diff", "blog", "--fail-on=broadening", aws: @aws).code
+
+      write_app(group_app(false))
+      assert_equal 0, cli("diff", "blog", "--fail-on=broadening", aws: @aws).code
+    end
+
+    def test_fail_on_broadening_counts_an_identity_center_addition
+      write_app(<<~RUBY)
+        require "ruby-cdk"
+        RubyCdk::App.new do |app|
+          RubyCdk::Stack.new(app, "blog") do
+            resource("Grant", "AWS::SSO::Assignment", properties: {
+              "InstanceArn" => "arn:aws:sso:::instance/ssoins-1",
+              "PermissionSetArn" => "arn:aws:sso:::permissionSet/ps-1",
+              "PrincipalId" => "9e4f35d1", "PrincipalType" => "USER",
+              "TargetId" => "111122223333", "TargetType" => "AWS_ACCOUNT" })
+          end
+        end
+      RUBY
+
+      assert_equal 1, cli("diff", "blog", "--fail-on=broadening", aws: @aws).code
+    end
+
+    def test_security_only_shows_the_security_group_table_and_counts_the_stack
+      write_app(group_app(true))
+
+      result = cli("diff", "blog", "--security-only", aws: @aws)
+
+      assert_equal 0, result.code
+      assert_includes result.err.string, "Security Group Changes"
+      assert_includes result.err.string, "TCP 22"
+      assert_includes result.err.string, "Number of stacks with differences: 1"
+      refute_includes result.err.string, "Resources"
+    end
+
     def test_fail_on_destructive_lists_what_would_be_replaced_destroyed_and_orphaned
       write_app(REPLACING_APP)
       @client.stack("blog", status: "CREATE_COMPLETE", template: DEPLOYED_MIX)

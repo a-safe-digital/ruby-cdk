@@ -132,6 +132,32 @@ module DiffTests
       assert_includes text, "New capabilities needed: CAPABILITY_IAM, CAPABILITY_NAMED_IAM, because the new template creates IAM resources, some with explicit names."
     end
 
+    # The tables of the rules and the IAM Identity Center entries, the CDK's
+    # "Security Group Changes" (security-group-changes.ts:55-84) and its "IAM
+    # Identity Center Changes" (format.ts:430-441).
+    def test_the_security_group_and_identity_center_tables_show_what_the_view_counts
+      resources = {
+        "Web" => { "Type" => "AWS::EC2::SecurityGroup", "Properties" => {
+          "GroupDescription" => "web",
+          "SecurityGroupIngress" => [ { "CidrIp" => "0.0.0.0/0", "FromPort" => 443, "ToPort" => 443, "IpProtocol" => "tcp" } ]
+        } },
+        "Grant" => { "Type" => "AWS::SSO::Assignment", "Properties" => {
+          "InstanceArn" => "arn:aws:sso:::instance/i", "PermissionSetArn" => "arn:aws:sso:::permissionSet/p",
+          "PrincipalId" => "pid", "PrincipalType" => "USER", "TargetId" => "111122223333", "TargetType" => "AWS_ACCOUNT" }
+        }
+      }
+      diff = RubyCdk::Diff.of({ "Resources" => {} }, { "Resources" => resources }, stack_name: "blog")
+      lines = RubyCdk::Diff.render(diff, security_only: true).split("\n")
+
+      assert_includes lines, "IAM Identity Center Changes"
+      assert_includes lines, "Security Group Changes"
+      rule_row = lines.find { |line| line.include?("TCP 443") }
+      assert_includes rule_row, "${Web.GroupId}"
+      assert_includes rule_row, "Everyone (IPv4)"
+      assignment_row = lines.find { |line| line.include?("AWS_ACCOUNT") }
+      assert_includes assignment_row, "${Grant}"
+    end
+
     def test_a_removed_value_reads_as_one_line_and_an_added_one_as_another
       old = { "Resources" => { "Bucket" => { "Type" => "AWS::S3::Bucket", "Properties" => { "BucketName" => "keep" } } } }
       new = { "Resources" => { "Bucket" => { "Type" => "AWS::S3::Bucket" } } }

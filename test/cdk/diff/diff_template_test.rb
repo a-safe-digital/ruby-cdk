@@ -3,15 +3,24 @@
 # Ported from the AWS CDK.
 #
 #   Origin:  packages/@aws-cdk/cloudformation-diff/test/diff-template.test.ts,
-#            in aws/aws-cdk-cli
-#   Commit:  eca1b73d682d7763955bec30ab5dd52bbc4327b6 (main, read on 2026-11-25)
+#            packages/@aws-cdk/cloudformation-diff/test/iam/broadening.test.ts
+#            and packages/@aws-cdk/cloudformation-diff/test/network/
+#            detect-changes.test.ts, in aws/aws-cdk-cli
+#   Commit:  f7c9dca95f440a076c2abd61b66b984624b8548e (main, read on
+#            2026-11-30; diff-template.test.ts first read at
+#            eca1b73d682d7763955bec30ab5dd52bbc4327b6 on 2026-11-25, where it
+#            holds the same 31 cases)
 #   Licence: Apache-2.0
 #
-# The origin holds 31 test declarations, 9 of them rows of two test.each
-# tables: 31 cases. Each ported one keeps its name, as a comment above the
-# test, and what it expects. The scenarios there run fullDiff(current, new)
-# and read the TemplateDiff: here they run RubyCdk::Diff.of and read the same
-# facts off RubyCdk::Diff::TemplateDiff.
+# The origins hold 41 cases: 31 in diff-template.test.ts (22 test
+# declarations and 9 rows of two test.each tables), 8 in broadening.test.ts
+# and 2 in detect-changes.test.ts. Each ported one keeps its name, as a
+# comment above the test, and what it expects. The scenarios there run
+# fullDiff(current, new) and read the TemplateDiff: here they run
+# RubyCdk::Diff.of and read the same facts off RubyCdk::Diff::TemplateDiff --
+# its change counts for the diff-template cases, and, for the broadening and
+# the security group cases, diff.permissionsBroadened as the security view's
+# broadening? and diff.securityGroupChanges as its rules.
 #
 # Changed, with nothing else in a case, an input or an outcome:
 #   - jest's toBe/toEqual are asserts on the Ruby model: differenceCount is
@@ -38,7 +47,7 @@
 #   -- that a value only resolved at deploy time is not reported as a change
 #   because its text moved -- is a change-set fact, not a template fact.
 #
-# Parity: 31 cases in the origin; 26 ported; 5 not ported.
+# Parity: 41 cases in the origin; 36 ported; 5 not ported.
 
 require "test_helper"
 require "ruby_cdk/diff"
@@ -429,6 +438,148 @@ module CdkDiff
       end
     end
 
+    # --- packages/@aws-cdk/cloudformation-diff/test/iam/broadening.test.ts
+
+    # test('broadening is > adding of positive statements')
+    def test_broadening_is_adding_of_positive_statements
+      diff = RubyCdk::Diff.of({}, template("QueuePolicy" => queue_policy(%w[MyQueue], queue_statement("sqs:SendMessage"))))
+
+      assert_predicate diff.security, :broadening?
+    end
+
+    # test('broadening is > permissions diff can be printed'): the origin
+    # prints the security tables alone and expects no raise; here the same
+    # view is rendered, and the statement table is what it shows.
+    def test_broadening_permissions_diff_can_be_printed
+      diff = RubyCdk::Diff.of({}, template("QueuePolicy" => queue_policy(%w[MyQueue], queue_statement("sqs:SendMessage"))))
+
+      text = RubyCdk::Diff.render(diff, security_only: true)
+
+      assert_includes text, "IAM Statement Changes"
+      assert_includes text, "sqs:SendMessage"
+    end
+
+    # test('broadening is > adding of positive statements to an existing policy')
+    def test_broadening_is_adding_of_positive_statements_to_an_existing_policy
+      old = template("QueuePolicy" => queue_policy(%w[MyQueue], queue_statement("sqs:SendMessage")))
+      new = template("QueuePolicy" => queue_policy(%w[MyQueue], queue_statement("sqs:SendMessage"), queue_statement("sqs:LookAtMessage")))
+
+      assert_predicate RubyCdk::Diff.of(old, new).security, :broadening?
+    end
+
+    # test('broadening is > removal of not-statements')
+    def test_broadening_is_removal_of_not_statements
+      old = template("QueuePolicy" => resource("AWS::SQS::QueuePolicy", {
+        "Queues" => [ { "Ref" => "MyQueue" } ],
+        "PolicyDocument" => poldoc({ "Effect" => "Allow", "Action" => "sqs:SendMessage", "Resource" => "*",
+          "NotPrincipal" => { "Service" => "sns.amazonaws.com" } })
+      }))
+
+      assert_predicate RubyCdk::Diff.of(old, {}).security, :broadening?
+    end
+
+    # test('broadening is > changing of resource target')
+    def test_broadening_is_changing_of_resource_target
+      old = template("QueuePolicy" => queue_policy(%w[MyQueue], queue_statement("sqs:SendMessage")))
+      new = template("QueuePolicy" => queue_policy(%w[MyOtherQueue], queue_statement("sqs:SendMessage")))
+
+      assert_predicate RubyCdk::Diff.of(old, new).security, :broadening?
+    end
+
+    # test('broadening is > addition of ingress rules')
+    def test_broadening_is_addition_of_ingress_rules
+      new = template("SG" => resource("AWS::EC2::SecurityGroup", {
+        "SecurityGroupIngress" => [ { "CidrIp" => "1.2.3.4/8", "FromPort" => 80, "ToPort" => 80, "IpProtocol" => "tcp" } ]
+      }))
+
+      assert_predicate RubyCdk::Diff.of({}, new).security, :broadening?
+    end
+
+    # test('broadening is > addition of egress rules')
+    def test_broadening_is_addition_of_egress_rules
+      new = template("SG" => resource("AWS::EC2::SecurityGroup", {
+        "SecurityGroupEgress" => [ {
+          "DestinationSecurityGroupId" => { "Fn::GetAtt" => [ "ThatOtherGroup", "GroupId" ] },
+          "FromPort" => 80, "ToPort" => 80, "IpProtocol" => "tcp"
+        } ]
+      }))
+
+      assert_predicate RubyCdk::Diff.of({}, new).security, :broadening?
+    end
+
+    # test('broadening is not > removal of positive statements from an existing policy')
+    def test_broadening_is_not_removal_of_positive_statements_from_an_existing_policy
+      old = template("QueuePolicy" => queue_policy(%w[MyQueue], queue_statement("sqs:SendMessage"), queue_statement("sqs:LookAtMessage")))
+      new = template("QueuePolicy" => queue_policy(%w[MyQueue], queue_statement("sqs:SendMessage")))
+
+      refute_predicate RubyCdk::Diff.of(old, new).security, :broadening?
+    end
+
+    # --- packages/@aws-cdk/cloudformation-diff/test/network/detect-changes.test.ts
+
+    # test('detect addition of all types of rules'): the inline lists of a
+    # group and the rule resources of their own, read into one set of
+    # additions with the group, the protocol, the ports and the peer the
+    # origin's toJson carries.
+    def test_detect_addition_of_all_types_of_rules
+      new = template(
+        "SG" => resource("AWS::EC2::SecurityGroup", {
+          "SecurityGroupIngress" => [ { "CidrIp" => "1.2.3.4/8", "FromPort" => 80, "ToPort" => 80, "IpProtocol" => "tcp" } ],
+          "SecurityGroupEgress" => [ {
+            "DestinationSecurityGroupId" => { "Fn::GetAtt" => [ "ThatOtherGroup", "GroupId" ] },
+            "FromPort" => 80, "ToPort" => 80, "IpProtocol" => "tcp"
+          } ]
+        }),
+        "InRule" => resource("AWS::EC2::SecurityGroupIngress", {
+          "GroupId" => { "Fn::GetAtt" => [ "SG", "GroupId" ] },
+          "FromPort" => -1, "ToPort" => -1, "IpProtocol" => "icmp", "SourcePrefixListId" => "pl-1234"
+        }),
+        "OutRule" => resource("AWS::EC2::SecurityGroupEgress", {
+          "GroupId" => { "Fn::GetAtt" => [ "SG", "GroupId" ] },
+          "FromPort" => -1, "ToPort" => -1, "IpProtocol" => "udp", "CidrIp" => "7.8.9.0/24"
+        })
+      )
+
+      rules = RubyCdk::Diff.of({}, new).security
+
+      assert_equal [
+        { "direction" => "ingress", "group_id" => "${SG.GroupId}", "ip_protocol" => "tcp", "from_port" => 80, "to_port" => 80,
+          "peer" => { "kind" => "cidr-ip", "ip" => "1.2.3.4/8" } },
+        { "direction" => "ingress", "group_id" => "${SG.GroupId}", "ip_protocol" => "icmp", "from_port" => -1, "to_port" => -1,
+          "peer" => { "kind" => "prefix-list", "prefix_list_id" => "pl-1234" } }
+      ], rules.rule_additions.select { |rule| rule.direction == :ingress }.map(&:to_h)
+      assert_equal [
+        { "direction" => "egress", "group_id" => "${SG.GroupId}", "ip_protocol" => "tcp", "from_port" => 80, "to_port" => 80,
+          "peer" => { "kind" => "security-group", "security_group_id" => "${ThatOtherGroup.GroupId}" } },
+        { "direction" => "egress", "group_id" => "${SG.GroupId}", "ip_protocol" => "udp", "from_port" => -1, "to_port" => -1,
+          "peer" => { "kind" => "cidr-ip", "ip" => "7.8.9.0/24" } }
+      ], rules.rule_additions.select { |rule| rule.direction == :egress }.map(&:to_h)
+      assert_empty rules.rule_removals
+    end
+
+    # test('detect a rule moving from one security group to a different one'):
+    # the same rule shape on another group is a removal and an addition, not
+    # an unchanged rule.
+    def test_detect_a_rule_moving_from_one_security_group_to_a_different_one
+      old = template(
+        "WebSG" => resource("AWS::EC2::SecurityGroup", {
+          "SecurityGroupIngress" => [ { "CidrIp" => "10.0.0.0/24", "FromPort" => 22, "ToPort" => 22, "IpProtocol" => "tcp" } ]
+        }),
+        "DbSG" => resource("AWS::EC2::SecurityGroup", {})
+      )
+      new = template(
+        "WebSG" => resource("AWS::EC2::SecurityGroup", {}),
+        "DbSG" => resource("AWS::EC2::SecurityGroup", {
+          "SecurityGroupIngress" => [ { "CidrIp" => "10.0.0.0/24", "FromPort" => 22, "ToPort" => 22, "IpProtocol" => "tcp" } ]
+        })
+      )
+
+      rules = RubyCdk::Diff.of(old, new).security
+
+      assert_equal [ "${DbSG.GroupId}" ], rules.rule_additions.map(&:group_id)
+      assert_equal [ "${WebSG.GroupId}" ], rules.rule_removals.map(&:group_id)
+    end
+
     def test_metadata_changes_are_rendered_in_the_diff
       # GIVEN
       current_template = {
@@ -461,6 +612,30 @@ module CdkDiff
     end
 
     private
+
+    # The origin's util.template, util.resource and util.poldoc, which its
+    # scenarios build their fixtures with.
+    def template(resources)
+      { "Resources" => resources }
+    end
+
+    def resource(type, properties)
+      { "Type" => type, "Properties" => properties }
+    end
+
+    def poldoc(*statements)
+      { "Version" => "2012-10-17", "Statement" => statements }
+    end
+
+    # The queue policy resource of the broadening cases: the queues the policy
+    # attaches to, and the statements of its document.
+    def queue_policy(queues, *statements)
+      resource("AWS::SQS::QueuePolicy", { "Queues" => queues.map { |name| { "Ref" => name } }, "PolicyDocument" => poldoc(*statements) })
+    end
+
+    def queue_statement(action)
+      { "Effect" => "Allow", "Action" => action, "Resource" => "*", "Principal" => { "Service" => "sns.amazonaws.com" } }
+    end
 
     # Shapes the origin's arbitraryTemplate draws from: keys with template-ish
     # names, values that are scalars, lists, or one-key intrinsic objects.

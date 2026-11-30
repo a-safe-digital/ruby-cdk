@@ -188,9 +188,13 @@
     },
     "test/cdk/diff/diff_template_test.rb": {
       "repository": "aws/aws-cdk-cli",
-      "path": "packages/@aws-cdk/cloudformation-diff/test/diff-template.test.ts",
-      "commit": "eca1b73d682d7763955bec30ab5dd52bbc4327b6",
-      "cases": 31,
+      "path": [
+        "packages/@aws-cdk/cloudformation-diff/test/diff-template.test.ts",
+        "packages/@aws-cdk/cloudformation-diff/test/iam/broadening.test.ts",
+        "packages/@aws-cdk/cloudformation-diff/test/network/detect-changes.test.ts"
+      ],
+      "commit": "f7c9dca95f440a076c2abd61b66b984624b8548e",
+      "cases": 41,
       "counted": "2026-11-30"
     },
     "test/cdk/validation/invalid_test.rb": {
