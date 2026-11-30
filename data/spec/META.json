@@ -1,23 +1,23 @@
 {
   "counts": {
-    "only_provider_schemas": 25,
+    "only_provider_schemas": 32,
     "only_resource_specification": 231,
-    "provider_schemas": 1923,
+    "provider_schemas": 1930,
     "resource_specification": 2129,
-    "types": 2154
+    "types": 2161
   },
   "meta_format": 2,
   "model_format": 1,
-  "model_sha256": "72a25b4155afd84bfb1f287157d0ca45b2354799a22a2e03e09865975b13cab9",
+  "model_sha256": "2e26ca273097180f07a9d9a73a8873055c9ea0926edb8f001d270fcbaa9dafd8",
   "region": "us-east-1",
-  "schema_version": "resource specification 273.0.0, model sha256:72a25b4155afd84bfb1f287157d0ca45b2354799a22a2e03e09865975b13cab9, model format 1",
+  "schema_version": "resource specification 273.0.0, model sha256:2e26ca273097180f07a9d9a73a8873055c9ea0926edb8f001d270fcbaa9dafd8, model format 1",
   "sources": {
     "provider_schemas": {
-      "bytes": 3423945,
-      "etag": "\"72f6b2075c20d73a53a58be2512231b4\"",
-      "last_modified": "2026-11-24T05:29:10Z",
-      "sha256": "005e18553699e38c549d76407254106e4ba6d4c0c811719195649244fc73cf6e",
-      "types": 1923,
+      "bytes": 3440832,
+      "etag": "\"cc9255aab77bcb2172e0f0a7b122c4ea\"",
+      "last_modified": "2026-11-30T02:29:14Z",
+      "sha256": "c715c07836ece9337135cb32b7928d9f8963c4821f055b62ae3b2dfe44da96b9",
+      "types": 1930,
       "url": "https://schema.cloudformation.us-east-1.amazonaws.com/CloudformationSchema.zip"
     },
     "resource_specification": {
