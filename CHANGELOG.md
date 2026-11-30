@@ -92,6 +92,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   runtime gems — the fifth (D-012, owner-delegated), loaded only by the
   lookup command, so `synth` never loads the AWS SDK and a deploy never
   loads the EC2 gem.
+- **`SSM::Parameter.from_lookup` — the second context provider, on the
+  machinery of D-022.** `SSM::Parameter.from_lookup(stack, "Pwd",
+  name: "/app/db-password")` reads an existing parameter's answer from
+  `cdk.context.json` beside the app file and answers literals — the value,
+  the type as AWS reads it (`String`, `StringList`), and the parameter's
+  name — synthesizing no resource, because the parameter exists: a consumer
+  writes the value literally, the way a consumer of a looked-up VPC writes
+  its ids. On a cache miss, synthesis refuses with the command to run. The
+  CDK's origin is `StringParameter.valueFromLookup` (parameter.ts:637-661 at
+  the pinned commit), whose provider makes one call — `ssm get_parameter`
+  with the Name and no WithDecryption (toolkit-lib ssm-parameters.ts) — and
+  that is the one call the lookup command makes, through the new SSM adapter
+  beside the EC2 one. A parameter that is not there is a refusal naming what
+  is checkable (the name, the profile, the region); a SecureString is
+  refused — read without decryption, as the CDK's provider reads it, the
+  answer is a per-call KMS ciphertext, which the committed cache must not
+  carry, and the dynamic reference `{{resolve:ssm-secure:…}}` reads the
+  value at deploy time. The CDK's `defaultValue` (its
+  `dummy-value-for-…` dummy) and `additionalCacheKey` are not carried: a
+  parameter that is not there stops the synthesis, and the cache key carries
+  the whole query already. `aws-sdk-ssm` joins the runtime gems — the sixth
+  (D-012, owner-delegated), dragging nothing new (aws-sdk-core and aws-sigv4
+  only), loaded only by the lookup command like the EC2 gem.
 - **`EC2::Vpc`, the defaults slice.** The CDK's Vpc (aws-ec2/lib/vpc.ts,
   read at the pinned commit) for its default behaviour: an
   `AWS::EC2::VPC` with `CidrBlock` 10.0.0.0/16, DNS support and DNS

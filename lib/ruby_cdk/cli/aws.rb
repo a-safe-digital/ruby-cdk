@@ -32,6 +32,15 @@ module RubyCdk
       RubyCdk::Deploy::Sdk.ec2_client(region: region, profile: profile)
     end
 
+    # The SSM client the lookup command answers a parameter query through
+    # (D-022). Loaded here, and only when the lookup command asks, so that
+    # `synth` never loads the AWS SDK and a deploy never loads the SSM gem
+    # (architecture principle 10).
+    def self.ssm_client(profile:, region:)
+      require_relative "../deploy/ssm_adapter"
+      RubyCdk::Deploy::Sdk.ssm_client(region: region, profile: profile)
+    end
+
       # The adapters are loaded here, and only when a command needs a client,
       # so that `version` and `synth` never load the AWS SDK (architecture
       # principle 10).

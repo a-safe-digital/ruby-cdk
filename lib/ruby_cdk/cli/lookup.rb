@@ -68,8 +68,9 @@ module RubyCdk
       end
 
       # One query, answered: the environment is checked against the
-      # credentials and the command line before anything is asked, the EC2
-      # adapter reads the answer, and it is written into the cache at once.
+      # credentials and the command line before anything is asked, the
+      # query's adapter reads the answer, and it is written into the cache at
+      # once.
       def self.answer_one(session, miss, cache)
         query = miss.query
         refuse_region(session, query)
@@ -77,8 +78,8 @@ module RubyCdk
         io.say("Looking up #{query.describe.empty? ? "every VPC" : query.describe} " \
           "for account #{query.account} in #{query.region} (#{miss.where})...") unless silent?(session)
 
-        ec2 = session.aws.ec2_client(profile: session.options.profile, region: query.region)
-        account = ec2.account
+        client = client_for(session, query)
+        account = client.account
         if account != query.account
           raise PreconditionError, "The credentials are for account #{account}, but the query is for " \
             "#{query.account}, the stack's env: the answer would not be valid where the stack deploys. " \
@@ -90,11 +91,39 @@ module RubyCdk
             "or without --account."
         end
 
-        answer = ec2.lookup_vpc(vpc_id: query.args["vpc-id"], tags: query_tags(query))
+        answer = answer_query(client, query)
         entries = RubyCdk::Context.read(cache)
         entries[miss.key] = answer
         RubyCdk::Context.write(cache, entries)
         answer
+      end
+
+      # The client of one query, through the command line's one client seam:
+      # the EC2 one answers a "vpc" query, the SSM one an "ssm" query. Each
+      # kind names its client and its arguments here; the environment checks,
+      # the cache write and the re-synthesis are one flow for every kind.
+      def self.client_for(session, query)
+        case query.provider
+        when "vpc" then session.aws.ec2_client(profile: session.options.profile, region: query.region)
+        when "ssm" then session.aws.ssm_client(profile: session.options.profile, region: query.region)
+        else raise PreconditionError, unknown_provider(query)
+        end
+      end
+
+      # The one call of a query, as the adapter takes the arguments: the
+      # "vpc-id" and the tags of a VPC query, the bare name of a parameter.
+      def self.answer_query(client, query)
+        case query.provider
+        when "vpc" then client.lookup_vpc(vpc_id: query.args["vpc-id"], tags: query_tags(query))
+        when "ssm" then client.lookup_parameter(name: query.args["name"])
+        else raise PreconditionError, unknown_provider(query)
+        end
+      end
+
+      # No construct makes a query of another kind; this is a bug and not a
+      # state a person can fix.
+      def self.unknown_provider(query)
+        "No adapter answers a #{query.provider} lookup (the key #{query.key} names it). Report it as a bug in ruby-cdk."
       end
 
       # --region names the region every client of the run is built for; a
@@ -134,7 +163,7 @@ module RubyCdk
         else
           answered.each do |key, entry|
             io.say("Answered #{key}")
-            io.say("  #{entry[:where]}: #{describe_answer(entry[:answer])}")
+            io.say("  #{entry[:where]}: #{describe_answer(entry)}")
           end
           io.say("Wrote #{answered.length} #{answered.length == 1 ? "answer" : "answers"} into #{cache}. " \
             "The file is part of the app: commit it, so two machines synthesize the same template.")
@@ -142,14 +171,28 @@ module RubyCdk
         io.say("Successfully synthesized to #{File.expand_path(manifest.out_dir)}.")
       end
 
-      # One line about what an answer holds.
-      def self.describe_answer(answer)
+      # One line about what an answer holds. The value of a parameter is
+      # deliberately not on the terminal: a String parameter may carry a
+      # secret, and the cache file already holds the value for whoever may
+      # read it.
+      def self.describe_answer(entry)
+        case entry[:query].provider
+        when "vpc" then describe_vpc(entry[:answer])
+        when "ssm" then describe_parameter(entry[:answer])
+        end
+      end
+
+      def self.describe_vpc(answer)
         zones = answer["availability_zones"].length
         counts = answer["subnet_groups"].map do |group|
           "#{group["subnets"].length} #{group["type"]}"
         end.join(", ")
         details = [ "#{zones} #{zones == 1 ? "zone" : "zones"}", counts ].reject(&:empty?).join(", ")
         "#{answer["vpc_id"]} (#{answer["cidr"]}) in #{answer["region"]}: #{details}"
+      end
+
+      def self.describe_parameter(answer)
+        "#{answer["name"]} (#{answer["type"]}) in #{answer["region"]}; its value is only in the cache file"
       end
 
       def self.silent?(session)

@@ -28,6 +28,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "aws-sdk-cloudformation", "~> 1.0"
   spec.add_dependency "aws-sdk-s3", "~> 1.0"
   spec.add_dependency "aws-sdk-ec2", "~> 1.0"
+  spec.add_dependency "aws-sdk-ssm", "~> 1.0"
   spec.add_dependency "thor", "~> 1.4"
   spec.add_dependency "rubyzip", "~> 3.0"
 

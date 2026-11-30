@@ -36,19 +36,51 @@ class CliLookupTest < CliHelpers::TestCase
     end
   end
 
+  # The SSM client of the same seam, answering one parameter per name.
+  class FakeSsm
+    attr_reader :calls
+
+    def initialize(account: ACCOUNT, answers: {})
+      @account = account
+      @answers = answers
+      @calls = []
+    end
+
+    def account
+      @account
+    end
+
+    def lookup_parameter(name:)
+      @calls << { name: name }
+      raise ArgumentError, "nothing stubbed for #{name.inspect}" unless @answers.key?(name)
+
+      @answers[name]
+    end
+  end
+
   # The client seam with an EC2 client, refusing everything else: the lookup
   # command touches no CloudFormation client and resolves no region itself.
+  # A test hands it the SSM client too when the app asks for one.
   class LookupAws
-    attr_reader :ec2, :client_calls
+    attr_reader :ec2, :ssm, :client_calls, :ssm_calls
 
-    def initialize(ec2)
+    def initialize(ec2, ssm: nil)
       @ec2 = ec2
+      @ssm = ssm
       @client_calls = []
+      @ssm_calls = []
     end
 
     def ec2_client(profile:, region:)
       @client_calls << [ profile, region ]
       @ec2
+    end
+
+    def ssm_client(profile:, region:)
+      raise ArgumentError, "no SSM client was stubbed" unless @ssm
+
+      @ssm_calls << [ profile, region ]
+      @ssm
     end
   end
 
@@ -70,6 +102,39 @@ class CliLookupTest < CliHelpers::TestCase
 
   def key_for(vpc_id, region: REGION)
     "vpc:account=#{ACCOUNT}:region=#{region}:vpc-id=#{vpc_id}"
+  end
+
+  # The answer the SSM adapter shapes for one parameter, as the contract has it.
+  def parameter_answer_for(name, type: "String")
+    {
+      "name" => name,
+      "value" => "hunter2",
+      "type" => type,
+      "owner_account_id" => ACCOUNT,
+      "region" => REGION
+    }
+  end
+
+  def parameter_key_for(name, region: REGION)
+    "ssm:account=#{ACCOUNT}:name=#{name}:region=#{region}"
+  end
+
+  # An app of one stack per parameter name, each consuming the looked-up value.
+  def write_parameter_app(names)
+    stacks = names.each_with_index.map do |name, index|
+      <<~RUBY
+        RubyCdk::Stack.new(app, "app#{index}", env: RubyCdk::Env.new(account: "#{ACCOUNT}", region: "#{REGION}")) do
+          parameter = RubyCdk::SSM::Parameter.from_lookup(self, "Pwd", name: "#{name}")
+          resource("Use", "AWS::SNS::Topic", properties: { "TopicName" => parameter.value })
+        end
+      RUBY
+    end
+    write_app(<<~RUBY)
+      require "ruby-cdk"
+      RubyCdk::App.new do |app|
+        #{stacks.join}
+      end
+    RUBY
   end
 
   # An app of one stack per VPC id, each consuming the looked-up id.
@@ -261,5 +326,74 @@ class CliLookupTest < CliHelpers::TestCase
     assert_includes result.err.string, "Run `ruby-cdk lookup`"
     assert_includes result.err.string, "Nothing was synthesized"
     refute File.exist?(File.join(dir, "cdk.out", "net0.template.json"))
+  end
+
+  # --- the parameter queries of the same command
+
+  def test_a_parameter_query_is_answered_through_the_ssm_client_and_cached
+    write_parameter_app([ "/app/db-password" ])
+    ssm = FakeSsm.new(answers: { "/app/db-password" => parameter_answer_for("/app/db-password") })
+    aws = LookupAws.new(FakeEc2.new, ssm: ssm)
+
+    result = cli("lookup", aws: aws)
+
+    assert_equal 0, result.code
+    entries = JSON.parse(File.read(cache_file))
+    assert_equal parameter_answer_for("/app/db-password"), entries.fetch(parameter_key_for("/app/db-password"))
+    assert_equal [ "/app/db-password" ], ssm.calls.map { |call| call[:name] }
+    assert_equal [ [ nil, REGION ] ], aws.ssm_calls
+    assert_empty aws.client_calls, "the EC2 client is not asked for a parameter query"
+    template = JSON.parse(File.read(File.join(dir, "cdk.out", "app0.template.json")))
+    assert_equal "hunter2", template.fetch("Resources").fetch("Use").fetch("Properties").fetch("TopicName")
+    assert_includes result.err.string, "Answered #{parameter_key_for("/app/db-password")}"
+    assert_includes result.err.string, "Wrote 1 answer into #{cache_file}"
+  end
+
+  def test_the_parameter_report_line_names_the_parameter_and_not_the_value
+    write_parameter_app([ "/app/db-password" ])
+    ssm = FakeSsm.new(answers: { "/app/db-password" => parameter_answer_for("/app/db-password") })
+
+    result = cli("lookup", aws: LookupAws.new(FakeEc2.new, ssm: ssm))
+
+    assert_equal 0, result.code
+    assert_includes result.err.string, "/app/db-password (String) in #{REGION}"
+    assert_includes result.err.string, "its value is only in the cache file"
+    refute_includes result.err.string, "hunter2", "the value is not echoed to the terminal"
+  end
+
+  def test_a_vpc_and_a_parameter_miss_are_answered_in_one_run
+    write_app(<<~RUBY)
+      require "ruby-cdk"
+      RubyCdk::App.new do |app|
+        RubyCdk::Stack.new(app, "net", env: RubyCdk::Env.new(account: "#{ACCOUNT}", region: "#{REGION}")) do
+          vpc = RubyCdk::EC2::Vpc.from_lookup(self, "Net", vpc_id: "vpc-111")
+          parameter = RubyCdk::SSM::Parameter.from_lookup(self, "Pwd", name: "/app/db-password")
+          resource("Use", "AWS::SNS::Topic", properties: { "TopicName" => [ vpc.vpc_id, parameter.value ].join("-") })
+        end
+      end
+    RUBY
+    ec2 = FakeEc2.new(answers: { "vpc-111" => answer_for("vpc-111") })
+    ssm = FakeSsm.new(answers: { "/app/db-password" => parameter_answer_for("/app/db-password") })
+
+    result = cli("lookup", aws: LookupAws.new(ec2, ssm: ssm))
+
+    assert_equal 0, result.code
+    entries = JSON.parse(File.read(cache_file))
+    assert_equal [ parameter_key_for("/app/db-password"), key_for("vpc-111") ], entries.keys.sort
+    assert_equal 1, ec2.calls.length
+    assert_equal 1, ssm.calls.length
+    assert_includes result.err.string, "Wrote 2 answers into #{cache_file}"
+  end
+
+  def test_credentials_of_another_account_refuse_a_parameter_query_and_nothing_is_cached
+    write_parameter_app([ "/app/db-password" ])
+    ssm = FakeSsm.new(account: "999999999999", answers: { "/app/db-password" => parameter_answer_for("/app/db-password") })
+
+    result = cli("lookup", aws: LookupAws.new(FakeEc2.new, ssm: ssm))
+
+    assert_equal 1, result.code
+    assert_includes result.err.string, "The credentials are for account 999999999999"
+    assert_empty ssm.calls, "no parameter was read with the wrong credentials"
+    refute File.exist?(cache_file), "nothing was cached"
   end
 end
