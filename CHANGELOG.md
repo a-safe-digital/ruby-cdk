@@ -31,6 +31,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   construction, as is a description over 256. Until now only the String type
   was checked.
 
+### Added
+
+- **`EC2::Vpc`, the defaults slice.** The CDK's Vpc (aws-ec2/lib/vpc.ts,
+  read at the pinned commit) for its default behaviour: an
+  `AWS::EC2::VPC` with `CidrBlock` 10.0.0.0/16, DNS support and DNS
+  hostnames on; an `AWS::EC2::InternetGateway` and its
+  `AWS::EC2::VPCGatewayAttachment` when any subnet can reach the internet;
+  one public and one private subnet per availability zone (one public and
+  one isolated when `nat_gateways: 0`), each with its `AWS::EC2::RouteTable`
+  and `AWS::EC2::SubnetRouteTableAssociation`; a public subnet's
+  `0.0.0.0/0` route to the gateway, dependent on the attachment; and an
+  `AWS::EC2::NatGateway` with its `AWS::EC2::EIP` in every public subnet —
+  one per zone unless `nat_gateways:` lowers the count — with every private
+  subnet routed to the gateway of its own zone, falling back round-robin.
+  Options: `cidr:`, `max_azs:`, `availability_zones:`, `dns_support:`,
+  `dns_hostnames:`, `default_instance_tenancy:`, `subnet_configuration:`
+  (the CDK's SubnetConfiguration: `name`, `subnet_type`, `cidr_mask`,
+  `reserved`, `map_public_ip_on_launch`), `nat_gateways:` and
+  `nat_gateway_subnets:`. The zone names, when none are given, are the
+  three the CDK's synthesis writes when its context cache is empty
+  (`dummy1a`, `dummy1b`, `dummy1c`); this tool has no context providers, so
+  `availability_zones:` is the way to write real ones. The CIDR carving is
+  the CDK's network-util port: configurations with a `cidr_mask` carve in
+  order, the rest share what is left (a /19 each for the default). Accessors:
+  `vpc_id`, `vpc_arn`, `vpc_cidr_block`, `vpc_default_network_acl`,
+  `vpc_default_security_group`, `internet_gateway_id`,
+  `public_subnet_ids`, `private_subnet_ids`, `isolated_subnet_ids`,
+  `azs`, `dns_support_enabled`, `dns_hostnames_enabled`.
+  `restrict_default_security_group: true` is refused — the CDK writes a
+  Lambda-backed custom resource for it, and this tool has no custom
+  resources; `false` is accepted and is the behaviour here. The CDK's own
+  defaults-and-subnetting cases are ported
+  (`test/cdk/constructs/vpc_test.rb`: 199 cases at the pinned commit,
+  45 ported).
+
 ## [0.2.0] - 2026-11-30
 
 ### Added

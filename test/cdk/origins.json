@@ -158,6 +158,13 @@
       "cases": 60,
       "counted": "2026-11-30"
     },
+    "test/cdk/constructs/vpc_test.rb": {
+      "repository": "aws/aws-cdk",
+      "path": "packages/aws-cdk-lib/aws-ec2/test/vpc.test.ts",
+      "commit": "c070afb54b9e4dbddd52a85a21077fe970354985",
+      "cases": 199,
+      "counted": "2026-11-30"
+    },
     "test/cdk/core/fn_test.rb": {
       "repository": "aws/aws-cdk",
       "path": "packages/aws-cdk-lib/core/test/fn.test.ts",
