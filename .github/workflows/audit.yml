@@ -33,6 +33,11 @@ jobs:
       contents: write
       pull-requests: write
       actions: write
+    env:
+      # gh reads it; without it the first weekly run pushed both branches and
+      # then failed on `gh pr create` (exit 4), and the fallback `gh pr view`
+      # failed for the same reason, with the pull request never opened.
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
@@ -74,6 +79,8 @@ jobs:
       contents: write
       pull-requests: write
       actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
