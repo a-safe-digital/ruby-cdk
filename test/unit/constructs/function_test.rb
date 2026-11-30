@@ -23,6 +23,56 @@ class ConstructsFunctionTest < CoreHelpers::TestCase
     })
   end
 
+  # The CDK's two name validations and the description check
+  # (function.ts:1009-1022 at the pinned commit), which the origin's own test
+  # file does not exercise: 64 characters and the name's alphabet, 256 for the
+  # description. The origin has no cases for them, so the parity header does
+  # not move.
+  def test_a_name_over_64_characters_is_refused_with_the_cdk_s_words
+    error = assert_raises(RubyCdk::UsageError) do
+      build_stack do
+        RubyCdk::Lambda::Function.new(self, "Fn", code: INLINE_CODE, handler: "app.handler",
+          function_name: "a" * 65)
+      end
+    end
+
+    assert_match(/Function name can not be longer than 64 characters but has 65/, error.message)
+  end
+
+  def test_a_name_with_characters_outside_the_cdk_s_alphabet_is_refused
+    error = assert_raises(RubyCdk::UsageError) do
+      build_stack do
+        RubyCdk::Lambda::Function.new(self, "Fn", code: INLINE_CODE, handler: "app.handler",
+          function_name: "has space")
+      end
+    end
+
+    assert_match(/Function name has space can contain only letters, numbers, hyphens, or underscores/, error.message)
+  end
+
+  def test_a_description_over_256_characters_is_refused
+    error = assert_raises(RubyCdk::UsageError) do
+      build_stack do
+        RubyCdk::Lambda::Function.new(self, "Fn", code: INLINE_CODE, handler: "app.handler",
+          description: "d" * 257)
+      end
+    end
+
+    assert_match(/Function description can not be longer than 256 characters but has 257/, error.message)
+  end
+
+  def test_a_valid_name_and_description_are_written
+    built, = build_stack do
+      RubyCdk::Lambda::Function.new(self, "Fn", code: INLINE_CODE, handler: "app.handler",
+        function_name: "valid-name_1", description: "kept")
+    end
+
+    template(built).has_resource_properties("AWS::Lambda::Function", {
+      "FunctionName" => "valid-name_1",
+      "Description" => "kept"
+    })
+  end
+
   def test_a_function_used_twice_carries_two_roles_two_log_groups_and_two_functions
     app = build_app(env: TEST_ENV)
     stack = RubyCdk::Stack.new(app, "stack") do

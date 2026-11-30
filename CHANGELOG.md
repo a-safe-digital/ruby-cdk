@@ -25,6 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   change that is not a broadening, as there. The CDK's broadening and
   security-group cases are ported (test/cdk/diff/diff_template_test.rb, three
   origins now: 41 cases, 36 ported).
+- **The function construct validates the name and the description as the CDK
+  does** (`function.ts:1009-1022`): a literal name over 64 characters or with
+  characters outside letters, numbers, hyphens and underscores is refused at
+  construction, as is a description over 256. Until now only the String type
+  was checked.
 
 ## [0.2.0] - 2026-11-30
 

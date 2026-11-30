@@ -72,6 +72,7 @@ module RubyCdk
         @handler = valid_handler(handler)
         @code = valid_code(code)
         @function_name = valid_function_name(function_name)
+        @description = valid_description(description)
         @role = role || IAM::Role.new(self, "ServiceRole",
           assumed_by: "lambda.amazonaws.com",
           managed_policy_arns: [ BASIC_EXECUTION_POLICY_ARN ])
@@ -87,7 +88,7 @@ module RubyCdk
 
         @resource = resource("Resource", "AWS::Lambda::Function",
           FunctionName: @function_name,
-          Description: description,
+          Description: @description,
           Code: code_location,
           Handler: @handler,
           Runtime: @runtime,
@@ -199,11 +200,31 @@ module RubyCdk
           "CloudFormation's Code shape, got #{code.inspect}"
       end
 
+      # The CDK's two validations of a literal function name (function.ts:1009-1016
+      # at the pinned commit): at most 64 characters, only letters, numbers,
+      # hyphens and underscores. An intrinsic name is the CDK's unresolved token
+      # and is not checked, here as there.
+      MAX_NAME_LENGTH = 64
+      NAME_PATTERN = /\A[a-zA-Z0-9_-]+\z/
+
+      # The CDK's description check (function.ts:1018-1022): at most 256 characters.
+      MAX_DESCRIPTION_LENGTH = 256
+
       def valid_function_name(name)
         return nil if name.nil?
-        return name if name.is_a?(String) && !name.empty?
+        raise UsageError, "#{path}: the function name must be a non-empty String, got #{name.inspect}" unless name.is_a?(String) && !name.empty?
+        raise UsageError, "#{path}: Function name can not be longer than #{MAX_NAME_LENGTH} characters but has #{name.length} characters." if name.length > MAX_NAME_LENGTH
+        return name if name.match?(NAME_PATTERN)
 
-        raise UsageError, "#{path}: the function name must be a non-empty String, got #{name.inspect}"
+        raise UsageError, "#{path}: Function name #{name} can contain only letters, numbers, hyphens, or underscores with no spaces."
+      end
+
+      def valid_description(description)
+        return nil if description.nil?
+        raise UsageError, "#{path}: the description must be a String, got #{description.inspect}" unless description.is_a?(String)
+        return description if description.length <= MAX_DESCRIPTION_LENGTH
+
+        raise UsageError, "#{path}: Function description can not be longer than #{MAX_DESCRIPTION_LENGTH} characters but has #{description.length} characters."
       end
 
       def code_location
