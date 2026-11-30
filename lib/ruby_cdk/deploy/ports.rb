@@ -218,6 +218,15 @@ module RubyCdk
       def put(bucket, key, body:, expected_owner:)
         Kernel.raise NotImplementedError
       end
+
+      # The address the store would serve the object back from: the URL a
+      # change set carries as TemplateURL (architecture §8). Derived from the
+      # client's own region and endpoint configuration, so a partition shows
+      # in the host and an overridden endpoint (AWS_ENDPOINT_URL, the
+      # emulator) names itself.
+      def object_url(bucket, key)
+        Kernel.raise NotImplementedError
+      end
     end
   end
 end

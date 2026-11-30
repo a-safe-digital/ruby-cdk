@@ -377,7 +377,10 @@ module RubyCdk
         # { [ bucket, key ] => body }
         attr_reader :objects
 
-        def initialize
+        # base_url is where object_url places the bucket: the origin of the
+        # endpoint a real client would have been built with.
+        def initialize(base_url: "https://s3.#{CfnClient::REGION}.amazonaws.com")
+          @base_url = base_url
           @owners = {}
           @objects = {}
           @calls = []
@@ -407,6 +410,11 @@ module RubyCdk
           record(:put, bucket, key, expected_owner)
           check_owner(bucket, expected_owner)
           @objects[[ bucket, key ]] = body
+        end
+
+        def object_url(bucket, key)
+          @calls << Call.new(operation: :object_url, args: [ bucket, key ], kwargs: {})
+          "#{@base_url}/#{bucket}/#{key}"
         end
 
         # The operations, in the order they were called.

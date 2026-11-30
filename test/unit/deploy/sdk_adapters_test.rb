@@ -689,6 +689,23 @@ class SdkAdaptersTest < Minitest::Test
     assert_match(/Nothing was uploaded/, refused.message)
   end
 
+  # --- the address the store would serve an object back from
+
+  # The URL the change set carries as TemplateURL: the origin of the endpoint
+  # the client was built with, then bucket and key, the CDK's shape
+  # (template-body-parameter.ts, restUrlFromManifest).
+  def test_the_object_url_is_the_clients_own_endpoint_with_the_object_on_the_path
+    assert_equal "https://s3.eu-west-1.amazonaws.com/assets/templates/blog/123.json", store.object_url("assets", "templates/blog/123.json")
+  end
+
+  def test_an_endpoint_overridden_client_names_the_override_in_the_url
+    with_env("AWS_ENDPOINT_URL_S3" => "http://localhost:4566", "AWS_ENDPOINT_URL" => nil) do
+      emulated = S.object_store(region: "eu-west-1", credentials: STUB, stub_responses: true)
+
+      assert_equal "http://localhost:4566/assets/abc.zip", emulated.object_url("assets", "abc.zip")
+    end
+  end
+
   # --- when AWS cannot be reached, or the credentials cannot be found
 
   def test_a_client_is_never_built_without_a_region

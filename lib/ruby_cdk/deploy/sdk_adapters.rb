@@ -602,6 +602,21 @@ module RubyCdk
           raise
         end
 
+        # The REST URL of the object: the origin of the endpoint this client
+        # was built with, then the bucket and the key on the path. That is the
+        # shape CloudFormation takes a TemplateURL in, and the shape the CDK
+        # sends (template-body-parameter.ts, restUrlFromManifest at
+        # f7c9dca95f440a076c2abd61b66b984624b8548e: the endpoint origin the
+        # SDK resolved, then bucket and key). The endpoint is the client's
+        # own: the region's, or the override that built the client
+        # (AWS_ENDPOINT_URL_S3, AWS_ENDPOINT_URL) -- the emulator scenario
+        # names itself, and CloudFormation there reads from the same place.
+        # No form on the key is escaped: a template key is
+        # templates/<stack name>/<sha256>.json, an asset key is <sha256>.zip.
+        def object_url(bucket, key)
+          "#{@raw.config.endpoint.to_s.chomp("/")}/#{bucket}/#{key}"
+        end
+
         private
 
         CONTENT_TYPES = { ".zip" => "application/zip", ".json" => "application/json" }.freeze

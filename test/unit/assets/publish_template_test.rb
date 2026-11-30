@@ -28,13 +28,19 @@ class AssetsPublishTemplateTest < Minitest::Test
     FileUtils.remove_entry(@dir)
   end
 
+  # The store of this file's region: the endpoint origin a real client for
+  # REGION would have been built with.
+  def regional_store
+    AssetsFakeObjectStore.new(base_url: "https://s3.#{REGION}.amazonaws.com")
+  end
+
   def test_a_template_is_put_under_its_hash_and_its_address_is_answered
-    store = AssetsFakeObjectStore.new.add_bucket(BUCKET)
+    store = regional_store.add_bucket(BUCKET)
 
     url = RubyCdk::Assets.publish_template(stack, TEMPLATE, store:, owner: ACCOUNT)
 
     key = "templates/blog/#{Digest::SHA256.hexdigest(TEMPLATE)}.json"
-    assert_equal "https://#{BUCKET}.s3.#{REGION}.amazonaws.com/#{key}", url
+    assert_equal "https://s3.#{REGION}.amazonaws.com/#{BUCKET}/#{key}", url
     puts_of(store).tap do |uploads|
       assert_equal 1, uploads.size
       assert_equal [ BUCKET, key, ACCOUNT ], [ uploads.first.bucket, uploads.first.key, uploads.first.expected_owner ]
@@ -43,25 +49,36 @@ class AssetsPublishTemplateTest < Minitest::Test
   end
 
   def test_another_template_lands_on_another_key
-    store = AssetsFakeObjectStore.new.add_bucket(BUCKET)
+    store = regional_store.add_bucket(BUCKET)
     other = JSON.generate({ "Resources" => { "Table" => { "Type" => "AWS::DynamoDB::Table" } } })
 
     RubyCdk::Assets.publish_template(stack, TEMPLATE, store:, owner: ACCOUNT)
     url = RubyCdk::Assets.publish_template(stack, other, store:, owner: ACCOUNT)
 
-    assert_equal "https://#{BUCKET}.s3.#{REGION}.amazonaws.com/templates/blog/#{Digest::SHA256.hexdigest(other)}.json", url
+    assert_equal "https://s3.#{REGION}.amazonaws.com/#{BUCKET}/templates/blog/#{Digest::SHA256.hexdigest(other)}.json", url
     assert_equal 2, puts_of(store).size, "one put per distinct template"
   end
 
   def test_what_is_already_there_is_left_alone_and_its_address_is_answered_all_the_same
     key = "templates/blog/#{Digest::SHA256.hexdigest(TEMPLATE)}.json"
-    store = AssetsFakeObjectStore.new.add_object(BUCKET, key, "the bytes of an earlier deploy")
+    store = regional_store.add_object(BUCKET, key, "the bytes of an earlier deploy")
 
     url = RubyCdk::Assets.publish_template(stack, TEMPLATE, store:, owner: ACCOUNT)
 
-    assert_equal "https://#{BUCKET}.s3.#{REGION}.amazonaws.com/#{key}", url
+    assert_equal "https://s3.#{REGION}.amazonaws.com/#{BUCKET}/#{key}", url
     assert_empty puts_of(store), "the key is the hash of the body, so what is there is already these bytes"
     assert_equal "the bytes of an earlier deploy", store.body(BUCKET, key)
+  end
+
+  # The address is the store's answer, not a shape written here: an endpoint
+  # overridden at the client (AWS_ENDPOINT_URL, the emulator) names itself.
+  def test_an_endpoint_overridden_store_names_itself_in_the_address
+    key = "templates/blog/#{Digest::SHA256.hexdigest(TEMPLATE)}.json"
+    store = AssetsFakeObjectStore.new(base_url: "http://localhost:4566").add_bucket(BUCKET)
+
+    url = RubyCdk::Assets.publish_template(stack, TEMPLATE, store:, owner: ACCOUNT)
+
+    assert_equal "http://localhost:4566/#{BUCKET}/#{key}", url
   end
 
   def test_an_owner_other_than_the_stack_env_account_is_refused_before_anything_is_checked

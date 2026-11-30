@@ -11,9 +11,12 @@ class AssetsFakeObjectStore
 
   attr_reader :owner, :buckets, :objects, :calls
 
-  # owner: the account that owns the buckets added afterwards.
-  def initialize(owner: "111122223333")
+  # owner: the account that owns the buckets added afterwards. base_url: where
+  # object_url places the bucket, the origin of the endpoint a real client
+  # would have been built with.
+  def initialize(owner: "111122223333", base_url: "https://s3.eu-west-1.amazonaws.com")
     @owner = owner
+    @base_url = base_url
     @buckets = {} # "bucket" => the account that owns it
     @objects = {} # [ "bucket", "key" ] => body
     @calls = []
@@ -49,6 +52,11 @@ class AssetsFakeObjectStore
     log(:put, bucket, key, expected_owner, body)
     refuse!(bucket, expected_owner)
     @objects[[ bucket, key ]] = body
+  end
+
+  def object_url(bucket, key)
+    log(:object_url, bucket, key, nil)
+    "#{@base_url}/#{bucket}/#{key}"
   end
 
   # Every call to one of the three methods.

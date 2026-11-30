@@ -63,13 +63,9 @@ module RubyCdk
     # of the template. The key is templates/<stack name>/<sha256>.json, the
     # SHA-256 of the body, so the same template lands on the same key and the
     # uploader leaves a key that is already there alone — the second deploy of
-    # the same template puts nothing. Answers the address of the object,
-    # https://<bucket>.s3.<region>.amazonaws.com/<key>, the one the change set
-    # carries as TemplateURL. That address is the commercial partition's shape,
-    # written from the bucket's name and region, not read from the SDK: under
-    # another partition, or with the endpoint overridden (the emulator
-    # scenario), CloudFormation would not resolve it — the assumption is
-    # recorded in architecture section 8.
+    # the same template puts nothing. Answers the address the store would
+    # serve the object back from, the port's object_url, which the change set
+    # carries as TemplateURL.
     #
     # The bucket is the stack's own, named for its env as an asset bucket is,
     # and owner must be the stack's env account, as publish requires. The
@@ -94,7 +90,7 @@ module RubyCdk
       bucket = bucket_name(account, env.region)
       key = "templates/#{stack.stack_name}/#{Digest::SHA256.hexdigest(template)}.json"
       Uploader.new(store:, owner: account).upload_body(key, body: template, bucket: bucket)
-      "https://#{bucket}.s3.#{env.region}.amazonaws.com/#{key}"
+      store.object_url(bucket, key)
     end
   end
 
