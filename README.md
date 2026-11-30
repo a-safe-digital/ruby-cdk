@@ -153,6 +153,7 @@ Yes executes the change set and follows the operation, printing each event as it
 - `--no-execute` — create the change set and leave it for the console.
 - `--on-failure DELETE|ROLLBACK|DO_NOTHING` — what CloudFormation does when a first deploy fails (default `DELETE`, so a failed creation cleans up after itself).
 - `--notification-arns ARN[,ARN]` — SNS topics CloudFormation notifies with the stack's events (the CDK's flag). Not given, whatever the stack carries is left alone; an ARN that is not an SNS topic's is refused before anything is asked of AWS.
+- `--rollback-trigger-alarm-arns ARN[,ARN]` and `--monitoring-time-minutes N` — the CloudWatch alarms CloudFormation monitors during the deployment, rolling it back when one goes ALARM (the CDK's rollback triggers: at most five alarms, zero to 180 whole monitoring minutes, and the minutes need the alarms). `--rollback-trigger-alarm-arns none` clears what the stack has; not given, nothing is managed and whatever the stack carries stays.
 - `--force` — deploy even when the deployed template, parameters and tags are unchanged (unchanged means the deploy is skipped).
 - `--all`, `-e/--exclusively` — every stack of the app in dependency order, or only the ones named.
 - `--hotswap` / `--hotswap-fallback` — the development-loop fast path; see below.

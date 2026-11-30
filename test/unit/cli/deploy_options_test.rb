@@ -6,6 +6,8 @@ require "support/cli_helpers"
 # The options of `deploy`: what reaches the change set, what is refused before
 # any client is built, the region of a stack, and the assets.
 class CliDeployOptionsTest < CliHelpers::TestCase
+  D = RubyCdk::Deploy
+
   WITH_ENV = <<~RUBY
     require "ruby-cdk"
     RubyCdk::App.new(env: RubyCdk::Env.new(account: "#{CliHelpers::ACCOUNT}", region: "#{CliHelpers::REGION}")) do |app|
@@ -84,6 +86,50 @@ class CliDeployOptionsTest < CliHelpers::TestCase
     assert_equal 0, deployed(aws).code
 
     assert_nil first_change_set(aws).kwargs[:notification_arns], "whatever the stack carries is left alone"
+  end
+
+  # --- the rollback triggers: what CloudFormation monitors during the deployment
+
+  ALARM = "arn:aws:cloudwatch:#{CliHelpers::REGION}:#{CliHelpers::ACCOUNT}:alarm:High"
+  OTHER_ALARM = "arn:aws:cloudwatch:#{CliHelpers::REGION}:#{CliHelpers::ACCOUNT}:alarm:Low"
+
+  def test_rollback_trigger_alarm_arns_reach_the_change_set
+    write_app(ONE_STACK)
+    aws = CliHelpers::FakeAws.new
+
+    assert_equal 0, deployed(aws, "--rollback-trigger-alarm-arns", "#{ALARM},#{OTHER_ALARM}").code
+
+    assert_equal D::RollbackConfiguration.new(triggers: [ ALARM, OTHER_ALARM ], monitoring_time_in_minutes: nil),
+      first_change_set(aws).kwargs[:rollback_configuration]
+  end
+
+  def test_monitoring_time_minutes_joins_the_alarm_arns
+    write_app(ONE_STACK)
+    aws = CliHelpers::FakeAws.new
+
+    assert_equal 0, deployed(aws, "--rollback-trigger-alarm-arns", ALARM, "--monitoring-time-minutes", "10").code
+
+    assert_equal D::RollbackConfiguration.new(triggers: [ ALARM ], monitoring_time_in_minutes: 10),
+      first_change_set(aws).kwargs[:rollback_configuration]
+  end
+
+  def test_none_clears_the_rollback_triggers_the_stack_has
+    write_app(ONE_STACK)
+    aws = CliHelpers::FakeAws.new
+
+    assert_equal 0, deployed(aws, "--rollback-trigger-alarm-arns", "none").code
+
+    assert_equal D::RollbackConfiguration.new(triggers: [], monitoring_time_in_minutes: nil),
+      first_change_set(aws).kwargs[:rollback_configuration]
+  end
+
+  def test_rollback_triggers_not_given_manage_nothing
+    write_app(ONE_STACK)
+    aws = CliHelpers::FakeAws.new
+
+    assert_equal 0, deployed(aws).code
+
+    assert_nil first_change_set(aws).kwargs[:rollback_configuration], "the triggers the stack has are left alone"
   end
 
   # --- --previous-parameters: the CDK's flag, on by default
@@ -169,6 +215,15 @@ class CliDeployOptionsTest < CliHelpers::TestCase
       [ "--parameters", "A=1,A=2" ] => /--parameters names "A" twice/,
       [ "--tags", "team" ] => /--tags takes KEY=VALUE pairs/,
       [ "--notification-arns", "arn:aws:sqs:eu-west-1:111122223333:Queue" ] => /is not a valid arn for an SNS topic/,
+      [ "--rollback-trigger-alarm-arns", "arn:aws:sns:eu-west-1:111122223333:Topic" ] => /is not a valid CloudWatch alarm arn/,
+      [ "--rollback-trigger-alarm-arns",
+        "arn:aws:cloudwatch:eu-west-1:111122223333:alarm:One,arn:aws:cloudwatch:eu-west-1:111122223333:alarm:Two," \
+        "arn:aws:cloudwatch:eu-west-1:111122223333:alarm:Three,arn:aws:cloudwatch:eu-west-1:111122223333:alarm:Four," \
+        "arn:aws:cloudwatch:eu-west-1:111122223333:alarm:Five,arn:aws:cloudwatch:eu-west-1:111122223333:alarm:Six" ] =>
+        /a maximum of 5 rollback triggers can be specified, got 6/,
+      [ "--monitoring-time-minutes", "10" ] => /--monitoring-time-minutes requires --rollback-trigger-alarm-arns/,
+      [ "--monitoring-time-minutes", "181", "--rollback-trigger-alarm-arns", "arn:aws:cloudwatch:eu-west-1:111122223333:alarm:High" ] =>
+        /monitoring time must be a whole number between 0 and 180 minutes, got 181/,
       [ "--outputs-file", "nowhere/outputs.json" ] => %r{The directory of --outputs-file does not exist: .*/nowhere},
       [ "--profile=" ] => /--profile must not be empty/,
       [ "--account=" ] => /--account must not be empty/,

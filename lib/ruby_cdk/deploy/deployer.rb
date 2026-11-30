@@ -26,6 +26,14 @@ module RubyCdk
       SNS_ACCOUNT = /\A[0-9]+\z/
       SNS_RESOURCE = /\A[a-z0-9_-]+\z/i
 
+      # validateCloudWatchAlarmArn: metric and composite alarms, in any case.
+      ALARM_ARN = /\Aarn:[a-z0-9-]+:cloudwatch:[a-z0-9-]+:[0-9]+:alarm:.+\z/i
+
+      # The most CloudFormation takes of each kind
+      # (util/cloudformation.ts:24-31).
+      MAX_ROLLBACK_TRIGGERS = 5
+      MAX_MONITORING_TIME_IN_MINUTES = 180
+
       module_function
 
       # The ARNs of the SNS topics CloudFormation notifies, as they were
@@ -45,12 +53,46 @@ module RubyCdk
         end
         arns
       end
+
+      # The rollback configuration as it was given, validated as the CDK
+      # validates it (util/cloudformation.ts, toCloudFormationRollbackConfiguration):
+      # at most five triggers, each a CloudWatch alarm ARN, and a monitoring
+      # time that is a whole number of minutes between 0 and 180. nil is not
+      # given: the request carries no RollbackConfiguration, and the triggers
+      # the stack has are left alone.
+      def rollback_configuration(config)
+        return nil if config.nil?
+
+        triggers = config.triggers || []
+        if triggers.length > MAX_ROLLBACK_TRIGGERS
+          Kernel.raise RubyCdk::UsageError, "a maximum of #{MAX_ROLLBACK_TRIGGERS} rollback triggers can be specified, " \
+            "got #{triggers.length}. Nothing was deployed.\n" \
+            "Run the command again with at most #{MAX_ROLLBACK_TRIGGERS} alarm ARNs."
+        end
+
+        triggers.each do |arn|
+          next if ALARM_ARN.match?(arn.to_s)
+
+          Kernel.raise RubyCdk::UsageError, "rollback trigger arn #{arn.inspect} is not a valid CloudWatch alarm arn. " \
+            "Nothing was deployed.\n" \
+            "Run the command again with ARNs of the form arn:PARTITION:cloudwatch:REGION:ACCOUNT:alarm/NAME."
+        end
+
+        monitoring = config.monitoring_time_in_minutes
+        if !monitoring.nil? && (!monitoring.is_a?(Integer) || monitoring.negative? || monitoring > MAX_MONITORING_TIME_IN_MINUTES)
+          Kernel.raise RubyCdk::UsageError, "monitoring time must be a whole number between 0 and #{MAX_MONITORING_TIME_IN_MINUTES} minutes, " \
+            "got #{monitoring.inspect}. Nothing was deployed.\n" \
+            "Run the command again with a whole number of minutes."
+        end
+
+        config
+      end
     end
 
     # What a deploy or a destroy may do.
     class DeployOptions
       attr_reader :parameters, :tags, :yes, :no_execute, :on_failure, :no_rollback, :outputs_file, :account, :force, :profile,
-        :hotswap, :hotswap_fallback, :use_previous_parameters, :notification_arns
+        :hotswap, :hotswap_fallback, :use_previous_parameters, :notification_arns, :rollback_configuration
 
       # force deploys even when the template and the parameters are unchanged.
       # profile is the name of the credential profile; it is shown on the target
@@ -75,8 +117,18 @@ module RubyCdk
       # nil is the flag not given: the field is not sent, and whatever the
       # stack carries is left alone (cdk-toolkit.ts:2462-2466). What is given
       # is validated as the CDK validates it (Checks).
+      #
+      # rollback_configuration is the CDK's rollback-configuration option
+      # (deployments.ts:74), built at its command line from
+      # --rollback-trigger-alarm-arns and --monitoring-time-minutes: the
+      # CloudWatch alarms CloudFormation monitors while the operation runs,
+      # and the minutes it keeps watching after. nil is the flags not given:
+      # the field is not sent, and the triggers the stack has are left alone
+      # (deploy-stack.ts:1012-1019). What is given is validated as the CDK
+      # validates it (Checks).
       def initialize(parameters: {}, tags: {}, yes: false, no_execute: false, on_failure: :delete, no_rollback: false, outputs_file: nil, account: nil,
-        force: false, profile: nil, hotswap: false, hotswap_fallback: false, use_previous_parameters: true, notification_arns: nil)
+        force: false, profile: nil, hotswap: false, hotswap_fallback: false, use_previous_parameters: true, notification_arns: nil,
+        rollback_configuration: nil)
         @parameters = parameters
         @tags = tags
         @yes = yes
@@ -91,6 +143,7 @@ module RubyCdk
         @hotswap_fallback = hotswap_fallback
         @use_previous_parameters = use_previous_parameters
         @notification_arns = Checks.notification_arns(notification_arns)
+        @rollback_configuration = Checks.rollback_configuration(rollback_configuration)
       end
     end
 
@@ -316,7 +369,8 @@ module RubyCdk
         template_url = place_template(stack, template)
         begin
           client.update_stack(name, template: template_url ? nil : template, template_url: template_url,
-            parameters: parameters.api, tags: tags, capabilities: capabilities, notification_arns: options.notification_arns)
+            parameters: parameters.api, tags: tags, capabilities: capabilities, notification_arns: options.notification_arns,
+            rollback_configuration: options.rollback_configuration)
         rescue RubyCdk::PreconditionError => e
           raise unless /No updates are to be performed\./.match?(e.message)
 
@@ -424,7 +478,8 @@ module RubyCdk
         change_set = change_set_with_rejection(name, nil, creating) do
           client.create_change_set(name, CHANGE_SET_NAME, template: template_url ? nil : template,
             change_set_type: creating ? :create : :update, parameters: parameters.api, tags: tags, capabilities: capabilities,
-            on_stack_failure: creating ? on_failure : nil, template_url: template_url, notification_arns: options.notification_arns)
+            on_stack_failure: creating ? on_failure : nil, template_url: template_url, notification_arns: options.notification_arns,
+            rollback_configuration: options.rollback_configuration)
         end
         change_set = wait_for_change_set(name, change_set.id)
 
@@ -689,6 +744,7 @@ module RubyCdk
         return false unless deployed == body
         return false if parameters.changes?(deployed_parameters)
         return false unless same_notification_arns?(info, options)
+        return false unless same_rollback_configuration?(info, options)
 
         tag_pairs(client.stack_tags(info.id || name)) == tag_pairs(tags)
       rescue JSON::ParserError, TypeError
@@ -704,6 +760,28 @@ module RubyCdk
         deployed = info&.notification_arns || []
         asked = options.notification_arns || []
         deployed.all? { |arn| asked.include?(arn) } && asked.all? { |arn| deployed.include?(arn) }
+      end
+
+      # The deployed rollback configuration against the desired one, as the
+      # CDK compares them (deploy-stack.ts:1079-1089,
+      # rollbackConfigurationEquals): the triggers order-independently, by
+      # their ARN and their type, and a monitoring time not given a zero. A
+      # deploy that does not manage the configuration is never compared:
+      # nil, the option, leaves whatever the stack has alone
+      # (deploy-stack.ts:1012-1019).
+      def same_rollback_configuration?(info, options)
+        desired = options.rollback_configuration
+        return true if desired.nil?
+
+        deployed = info&.rollback_configuration
+        return false if (deployed&.monitoring_time_in_minutes || 0) != (desired.monitoring_time_in_minutes || 0)
+
+        deployed_triggers = deployed&.triggers || []
+        desired_triggers = desired.triggers || []
+        return false if deployed_triggers.length != desired_triggers.length
+
+        keys = deployed_triggers.map { |trigger| "#{trigger.arn}|#{trigger.type}" }
+        desired_triggers.all? { |arn| keys.include?("#{arn}|#{RollbackTrigger::ALARM}") }
       end
 
       # --- change sets

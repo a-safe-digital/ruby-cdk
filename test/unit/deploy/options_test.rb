@@ -38,4 +38,72 @@ class DeployOptionsTest < Minitest::Test
       assert_match(/Notification arn #{Regexp.escape(arn.inspect)} is not a valid arn for an SNS topic/, error.message, why)
     end
   end
+
+  # --- the rollback configuration of the rollback-trigger flags
+
+  def an_alarm_config(triggers:, monitoring_time_in_minutes: nil)
+    D::RollbackConfiguration.new(triggers: triggers, monitoring_time_in_minutes: monitoring_time_in_minutes)
+  end
+
+  def test_a_rollback_configuration_is_taken_as_it_is_given
+    config = an_alarm_config(
+      triggers: [ "arn:aws:cloudwatch:eu-west-1:111122223333:alarm:High", "arn:aws:cloudwatch:eu-west-1:111122223333:alarm:Low" ],
+      monitoring_time_in_minutes: 10
+    )
+
+    assert_equal config, D::DeployOptions.new(rollback_configuration: config).rollback_configuration
+  end
+
+  def test_a_rollback_configuration_that_clears_the_triggers_is_taken_as_it_is_given
+    config = an_alarm_config(triggers: [])
+
+    assert_equal config, D::DeployOptions.new(rollback_configuration: config).rollback_configuration
+  end
+
+  def test_no_rollback_configuration_manages_nothing
+    assert_nil D::DeployOptions.new.rollback_configuration
+  end
+
+  def test_more_than_five_rollback_triggers_are_refused
+    arns = Array.new(6) { |i| "arn:aws:cloudwatch:eu-west-1:111122223333:alarm:Alarm#{i}" }
+
+    error = assert_raises(RubyCdk::UsageError) { D::DeployOptions.new(rollback_configuration: an_alarm_config(triggers: arns)) }
+
+    assert_match(/a maximum of 5 rollback triggers can be specified, got 6/, error.message)
+  end
+
+  def test_a_rollback_trigger_that_is_not_a_cloudwatch_alarm_arn_is_refused
+    [ "arn:aws:sns:eu-west-1:111122223333:Topic", "not an arn",
+      "arn:aws:cloudwatch:eu-west-1:111122223333:metric:NotAnAlarm" ].each do |arn|
+      error = assert_raises(RubyCdk::UsageError, arn) do
+        D::DeployOptions.new(rollback_configuration: an_alarm_config(triggers: [ arn ]))
+      end
+
+      assert_match(/rollback trigger arn #{Regexp.escape(arn.inspect)} is not a valid CloudWatch alarm arn/, error.message, arn)
+    end
+  end
+
+  def test_a_monitoring_time_that_is_not_a_whole_number_between_0_and_180_is_refused
+    refused = {
+      181 => "one minute too many",
+      -1 => "a minute before the deployment",
+      1.5 => "half a minute",
+      "10" => "a word where a number belongs"
+    }
+
+    refused.each do |minutes, why|
+      error = assert_raises(RubyCdk::UsageError, why) do
+        D::DeployOptions.new(rollback_configuration: an_alarm_config(triggers: [], monitoring_time_in_minutes: minutes))
+      end
+
+      assert_match(/monitoring time must be a whole number between 0 and 180 minutes, got #{Regexp.escape(minutes.inspect)}/,
+        error.message, why)
+    end
+  end
+
+  def test_a_monitoring_time_of_zero_is_taken
+    config = an_alarm_config(triggers: [], monitoring_time_in_minutes: 0)
+
+    assert_equal config, D::DeployOptions.new(rollback_configuration: config).rollback_configuration
+  end
 end

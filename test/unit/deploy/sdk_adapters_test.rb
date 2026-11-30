@@ -10,6 +10,7 @@ require "ruby_cdk/deploy/sdk_adapters"
 # metadata endpoint off, and every request is answered by a stub.
 class SdkAdaptersTest < Minitest::Test
   S = RubyCdk::Deploy::Sdk
+  D = RubyCdk::Deploy
   ACCOUNT = "111122223333"
   STUB = Aws::Credentials.new("stub", "stub")
   STACK_ID = "arn:aws:cloudformation:eu-west-1:#{ACCOUNT}:stack/blog/id-1"
@@ -392,10 +393,62 @@ class SdkAdaptersTest < Minitest::Test
     assert_equal arns, sent(cfn, :update_stack)[:notification_arns]
   end
 
+  # The rollback configuration of the request, as the CDK's conversion names
+  # it: every trigger a metric alarm (RollbackTriggerType.ALARM is the
+  # default its command line leaves everything at).
+  def test_a_rollback_configuration_goes_on_the_change_set_with_its_triggers_typed
+    cfn.raw.stub_responses(:create_change_set, { id: CHANGE_SET_ID, stack_id: STACK_ID })
+    config = D::RollbackConfiguration.new(
+      triggers: [ "arn:aws:cloudwatch:eu-west-1:#{ACCOUNT}:alarm:High", "arn:aws:cloudwatch:eu-west-1:#{ACCOUNT}:alarm:Low" ],
+      monitoring_time_in_minutes: 10
+    )
+
+    cfn.create_change_set("blog", "cs", template: "{}", change_set_type: :update, parameters: [], tags: [], capabilities: [],
+      rollback_configuration: config)
+
+    assert_equal(
+      { rollback_triggers: [
+        { arn: "arn:aws:cloudwatch:eu-west-1:#{ACCOUNT}:alarm:High", type: "AWS::CloudWatch::Alarm" },
+        { arn: "arn:aws:cloudwatch:eu-west-1:#{ACCOUNT}:alarm:Low", type: "AWS::CloudWatch::Alarm" }
+      ], monitoring_time_in_minutes: 10 },
+      sent(cfn, :create_change_set)[:rollback_configuration]
+    )
+  end
+
+  def test_a_rollback_configuration_goes_on_the_direct_update_too
+    cfn.raw.stub_responses(:update_stack, { stack_id: STACK_ID })
+    config = D::RollbackConfiguration.new(triggers: [], monitoring_time_in_minutes: nil)
+
+    cfn.update_stack("blog", template: "{}", parameters: [], tags: [], capabilities: [], rollback_configuration: config)
+
+    assert_equal({ rollback_triggers: [], monitoring_time_in_minutes: nil }, sent(cfn, :update_stack)[:rollback_configuration])
+  end
+
+  def test_no_rollback_configuration_is_no_field_on_the_request
+    cfn.raw.stub_responses(:create_change_set, { id: CHANGE_SET_ID, stack_id: STACK_ID })
+
+    cfn.create_change_set("blog", "cs", template: "{}", change_set_type: :create, parameters: [], tags: [], capabilities: [],
+      rollback_configuration: nil)
+
+    refute sent(cfn, :create_change_set).key?(:rollback_configuration), "the triggers the stack has are left alone"
+  end
+
   def test_a_stack_s_description_carries_its_notification_arns
     stub_stack(notification_arns: [ "arn:aws:sns:eu-west-1:#{ACCOUNT}:Topic" ])
 
     assert_equal [ "arn:aws:sns:eu-west-1:#{ACCOUNT}:Topic" ], cfn.stack_info("blog").notification_arns
+  end
+
+  def test_a_stack_s_description_carries_its_rollback_configuration
+    stub_stack(rollback_configuration: {
+      rollback_triggers: [ { arn: "arn:aws:cloudwatch:eu-west-1:#{ACCOUNT}:alarm:High", type: "AWS::CloudWatch::Alarm" } ],
+      monitoring_time_in_minutes: 10
+    })
+
+    assert_equal D::RollbackConfiguration.new(
+      triggers: [ D::RollbackTrigger.new(arn: "arn:aws:cloudwatch:eu-west-1:#{ACCOUNT}:alarm:High", type: "AWS::CloudWatch::Alarm") ],
+      monitoring_time_in_minutes: 10
+    ), cfn.stack_info("blog").rollback_configuration
   end
 
   # --- the direct update of --hotswap

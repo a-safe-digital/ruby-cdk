@@ -129,6 +129,14 @@ module RubyCdk
     method_option :notification_arns, type: :array,
       desc: "ARNs of SNS topics that CloudFormation will notify with stack related events. " \
         "These will be added to ARNs specified with the 'notificationArns' stack property"
+    method_option :rollback_trigger_alarm_arns, type: :array,
+      desc: "ARNs of CloudWatch alarms that CloudFormation monitors during the deployment. If any alarm goes to ALARM state " \
+        "the deployment is rolled back. A maximum of 5 can be specified. Alarms are treated as metric alarms " \
+        "(AWS::CloudWatch::Alarm). Pass the single value 'none' to clear any rollback triggers previously configured on the stack"
+    method_option :monitoring_time_minutes, type: :numeric,
+      desc: "The number of minutes CloudFormation continues to monitor the rollback trigger alarms after the deployment " \
+        "completes, before cleaning up old resources. Must be a whole number between 0 and 180. " \
+        "Must be used together with --rollback-trigger-alarm-arns"
     method_option :outputs_file, type: :string, aliases: "-O",
       desc: "File the outputs of each stack are written to, as JSON"
     method_option :previous_parameters, type: :boolean, default: true,

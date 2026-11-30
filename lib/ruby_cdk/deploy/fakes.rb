@@ -38,12 +38,12 @@ module RubyCdk
 
       # A stack as the fake keeps it.
       Record = Struct.new(:name, :id, :status, :template, :parameters, :tags, :outputs, :termination_protection, :events,
-        :resources, :notification_arns, keyword_init: true)
+        :resources, :notification_arns, :rollback_configuration, keyword_init: true)
 
       # A change set as the fake keeps it. empty marks one CloudFormation would
       # refuse: created for a stack whose template is already the new one.
       ChangeSetRecord = Struct.new(:id, :type, :template, :template_url, :parameters, :tags, :capabilities, :on_stack_failure,
-        :notification_arns, :empty, keyword_init: true)
+        :notification_arns, :rollback_configuration, :empty, keyword_init: true)
 
       # The CloudFormation port, scripted.
       class CfnClient
@@ -83,13 +83,13 @@ module RubyCdk
         # Registers a stack as CloudFormation describes it. Registering a name
         # again keeps its ID and its events.
         def stack(name, status: "CREATE_COMPLETE", template: nil, parameters: {}, tags: [], outputs: {}, termination_protection: false,
-          resources: [], notification_arns: [], id: nil)
+          resources: [], notification_arns: [], rollback_configuration: nil, id: nil)
           old = lookup(name)
           @stacks[name] = Record.new(
             name: name, id: id || old&.id || "arn:aws:cloudformation:#{REGION}:#{ACCOUNT}:stack/#{name}/id-#{next_number}",
             status: status, template: template, parameters: parameters, tags: tags, outputs: outputs,
             termination_protection: termination_protection, events: old&.events || [], resources: resources,
-            notification_arns: notification_arns
+            notification_arns: notification_arns, rollback_configuration: kept_rollback_configuration(rollback_configuration)
           )
           self
         end
@@ -165,10 +165,10 @@ module RubyCdk
         end
 
         def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:,
-          on_stack_failure: nil, template_url: nil, notification_arns: nil)
+          on_stack_failure: nil, template_url: nil, notification_arns: nil, rollback_configuration: nil)
           scripted(:create_change_set, name, change_set_name, template: template, change_set_type: change_set_type,
             parameters: parameters, tags: tags, capabilities: capabilities, on_stack_failure: on_stack_failure,
-            template_url: template_url, notification_arns: notification_arns) do
+            template_url: template_url, notification_arns: notification_arns, rollback_configuration: rollback_configuration) do
             id = "arn:aws:cloudformation:#{REGION}:#{ACCOUNT}:changeSet/#{change_set_name}/#{next_number}"
             record = lookup(name)
             # CloudFormation refuses a change set that would change nothing: the
@@ -184,7 +184,7 @@ module RubyCdk
               same_notification_arns?(record, notification_arns)
             @change_sets[id] = ChangeSetRecord.new(id: id, type: change_set_type, template: template, template_url: template_url,
               parameters: new_parameters, tags: tags, capabilities: capabilities, on_stack_failure: on_stack_failure,
-              notification_arns: notification_arns, empty: unchanged)
+              notification_arns: notification_arns, rollback_configuration: rollback_configuration, empty: unchanged)
             bring_into_review(name, template, parameters, tags, notification_arns) if change_set_type == :create
             ChangeSet.new(id: id)
           end
@@ -195,9 +195,11 @@ module RubyCdk
         # of the refusal), so the fake refuses one whose template and
         # parameters and tags are already the stack's. A test that wants
         # another answer scripts it.
-        def update_stack(name, template:, parameters:, tags:, capabilities:, template_url: nil, notification_arns: nil)
+        def update_stack(name, template:, parameters:, tags:, capabilities:, template_url: nil, notification_arns: nil,
+          rollback_configuration: nil)
           scripted(:update_stack, name, template: template, template_url: template_url, parameters: parameters,
-            tags: tags, capabilities: capabilities, notification_arns: notification_arns) do
+            tags: tags, capabilities: capabilities, notification_arns: notification_arns,
+            rollback_configuration: rollback_configuration) do
             record = lookup(name)
             new_parameters = pairs_of(parameters, record)
             if template_url.nil? && record && record.template == template &&
@@ -209,6 +211,7 @@ module RubyCdk
             record.parameters = new_parameters
             record.tags = tags
             record.notification_arns = notification_arns || record.notification_arns
+            record.rollback_configuration = kept_rollback_configuration(rollback_configuration) || record.rollback_configuration
             record.status = "UPDATE_COMPLETE"
             nil
           end
@@ -249,6 +252,7 @@ module RubyCdk
               record.parameters = change_set.parameters
               record.tags = change_set.tags
               record.notification_arns = change_set.notification_arns || record.notification_arns
+              record.rollback_configuration = kept_rollback_configuration(change_set.rollback_configuration) || record.rollback_configuration
               record.status = @execute_result || (change_set.type == :create ? "CREATE_COMPLETE" : "UPDATE_COMPLETE")
             end
           end
@@ -339,7 +343,8 @@ module RubyCdk
 
         def info_of(record)
           StackInfo.new(name: record.name, id: record.id, status: record.status, outputs: record.outputs,
-            termination_protection: record.termination_protection, notification_arns: record.notification_arns || [])
+            termination_protection: record.termination_protection, notification_arns: record.notification_arns || [],
+            rollback_configuration: record.rollback_configuration)
         end
 
         # The parameters of a change set as the stack keeps them: { key => value }.
@@ -364,6 +369,21 @@ module RubyCdk
           deployed = record&.notification_arns || []
           asked = asked || []
           deployed.all? { |arn| asked.include?(arn) } && asked.all? { |arn| deployed.include?(arn) }
+        end
+
+        # A rollback configuration as the stack keeps it: every trigger with
+        # its type, the way CloudFormation stores what a request named (the
+        # CDK's request conversion names the metric alarm for every trigger
+        # its command line gives it).
+        def kept_rollback_configuration(config)
+          return nil if config.nil?
+
+          RollbackConfiguration.new(
+            triggers: (config.triggers || []).map do |trigger|
+              trigger.is_a?(RollbackTrigger) ? trigger : RollbackTrigger.new(arn: trigger, type: RollbackTrigger::ALARM)
+            end,
+            monitoring_time_in_minutes: config.monitoring_time_in_minutes
+          )
         end
 
         def refuse_protected(record)

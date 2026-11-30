@@ -19,7 +19,8 @@ module RubyCdk
       # command does not take, or that was not given, is nil; a boolean that
       # was given is true.
       Options = Data.define(:app, :out, :profile, :region, :account, :yes, :force, :quiet, :verbose, :json, :color,
-        :long, :all, :exclusively, :execute, :on_failure, :parameters, :tags, :notification_arns, :outputs_file,
+        :long, :all, :exclusively, :execute, :on_failure, :parameters, :tags, :notification_arns,
+        :rollback_trigger_alarm_arns, :monitoring_time_minutes, :outputs_file,
         :previous_parameters, :no_validate, :strict_types, :deployer, :fail, :fail_on, :security_only, :hotswap,
         :hotswap_fallback)
 
@@ -192,6 +193,7 @@ module RubyCdk
           parameters: Pairs.parse(options.parameters, option: "--parameters", command:),
           tags: Pairs.parse(options.tags, option: "--tags", command:),
           notification_arns: split_arn_list(options.notification_arns),
+          rollback_configuration: rollback_configuration,
           yes: !!options.yes,
           no_execute: options.execute == false,
           on_failure: on_failure,
@@ -256,6 +258,26 @@ module RubyCdk
         return nil if words.nil?
 
         words.flat_map { |word| word.split(",") }
+      end
+
+      # The rollback configuration of the deploy, built as the CDK builds it
+      # at its command line (cli.ts:463-479 at f7c9dca95f440a076c2abd61b66b984624b8548e):
+      # --monitoring-time-minutes requires the alarm ARNs, and a single
+      # literal 'none' asks for the triggers the stack has to be cleared.
+      # The ARNs are the configuration's triggers as they were given; every
+      # one is treated as a metric alarm, the CDK's default type. The flags
+      # not given manage nothing: nil, and the triggers the stack has are
+      # left alone.
+      def rollback_configuration
+        arns = split_arn_list(options.rollback_trigger_alarm_arns)
+        if options.monitoring_time_minutes && arns.nil?
+          raise Usage.new("--monitoring-time-minutes requires --rollback-trigger-alarm-arns",
+            next_step: "Run `ruby-cdk #{command}` again with --rollback-trigger-alarm-arns, or without --monitoring-time-minutes.")
+        end
+        return nil if arns.nil?
+
+        triggers = arns.length == 1 && arns.first.downcase == "none" ? [] : arns
+        Deploy::RollbackConfiguration.new(triggers: triggers, monitoring_time_in_minutes: options.monitoring_time_minutes)
       end
 
       # True when the pipeline's synth takes the validate keyword.

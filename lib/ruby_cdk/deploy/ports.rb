@@ -8,9 +8,28 @@ module RubyCdk
     StackResource = Struct.new(:logical_id, :status, :physical_id, keyword_init: true)
     Identity = Struct.new(:account, :region, :arn, keyword_init: true)
     # notification_arns is what the stack carries as its NotificationARNs; []
-    # when it carries none.
-    StackInfo = Struct.new(:name, :id, :status, :outputs, :termination_protection, :notification_arns, keyword_init: true)
+    # when it carries none. rollback_configuration is the stack's
+    # RollbackConfiguration, or nil when it has none.
+    StackInfo = Struct.new(:name, :id, :status, :outputs, :termination_protection, :notification_arns, :rollback_configuration,
+      keyword_init: true)
     ListedStack = Struct.new(:name, :id, :status, keyword_init: true)
+
+    # One rollback trigger of a stack, as CloudFormation describes it and as a
+    # request names it. type is the type the alarm field carries; the command
+    # line's ARNs are all metric alarms, the CDK's default
+    # (RollbackTriggerType.ALARM, actions/deploy/index.ts:230-235 in
+    # aws/aws-cdk-cli).
+    RollbackTrigger = Struct.new(:arn, :type, keyword_init: true)
+
+    # The type the command line's triggers are sent with.
+    RollbackTrigger::ALARM = "AWS::CloudWatch::Alarm"
+
+    # The rollback configuration of a stack operation: the ARNs of the
+    # CloudWatch alarms CloudFormation monitors while the operation runs, at
+    # most five of them, and the minutes it keeps watching after it. triggers
+    # may be empty, which asks for the triggers on the stack to be cleared;
+    # monitoring_time_in_minutes may be nil, which is the field not given.
+    RollbackConfiguration = Struct.new(:triggers, :monitoring_time_in_minutes, keyword_init: true)
 
     # What stack_state answers.
     #
@@ -136,9 +155,11 @@ module RubyCdk
       # template is nil then: CloudFormation takes one or the other, never
       # both (architecture §8). notification_arns, when given, is the SNS
       # topic ARNs of the request's NotificationARNs; nil leaves the field
-      # out, and whatever the stack carries stays.
+      # out, and whatever the stack carries stays. rollback_configuration,
+      # when given, is the RollbackConfiguration of the request; nil is the
+      # field not given, and the triggers the stack has are left alone.
       def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:, on_stack_failure: nil,
-        template_url: nil, notification_arns: nil)
+        template_url: nil, notification_arns: nil, rollback_configuration: nil)
         Kernel.raise NotImplementedError
       end
 
@@ -147,12 +168,12 @@ module RubyCdk
       # JSON text of the template, sent inline; template_url, when given, is
       # the URL of the template placed in the bucket, and template is nil
       # then: CloudFormation takes one or the other, never both (architecture
-      # §8) -- the same contract create_change_set carries, notification_arns
-      # included, which the CDK puts on its UpdateStack too
-      # (deploy-stack.ts, commonPrepareOptions). The template is the whole new
-      # one: CloudFormation updates what differs and needs the rest to know
-      # what to keep.
-      def update_stack(name, template:, parameters:, tags:, capabilities:, template_url: nil, notification_arns: nil)
+      # §8) -- the same contract create_change_set carries,
+      # notification_arns and rollback_configuration included, which the CDK
+      # puts on its UpdateStack too (deploy-stack.ts, commonPrepareOptions).
+      # The template is the whole new one: CloudFormation updates what
+      # differs and needs the rest to know what to keep.
+      def update_stack(name, template:, parameters:, tags:, capabilities:, template_url: nil, notification_arns: nil, rollback_configuration: nil)
         Kernel.raise NotImplementedError
       end
 

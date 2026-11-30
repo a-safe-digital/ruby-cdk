@@ -275,7 +275,8 @@ module RubyCdk
             status: stack.stack_status,
             outputs: (stack.outputs || []).to_h { |output| [ output.output_key, output.output_value ] },
             termination_protection: !!stack.enable_termination_protection,
-            notification_arns: stack.notification_arns || []
+            notification_arns: stack.notification_arns || [],
+            rollback_configuration: rollback_configuration_of(stack.rollback_configuration)
           )
         end
 
@@ -308,7 +309,7 @@ module RubyCdk
         # the bucket, and the request carries its URL instead of its body: the
         # two never go together, as the port promises.
         def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:,
-          on_stack_failure: nil, template_url: nil, notification_arns: nil)
+          on_stack_failure: nil, template_url: nil, notification_arns: nil, rollback_configuration: nil)
           params = {
             stack_name: name,
             change_set_name: change_set_name,
@@ -321,16 +322,18 @@ module RubyCdk
           params[:template_url] = template_url if template_url
           params[:on_stack_failure] = on_stack_failure.to_s.upcase if on_stack_failure
           params[:notification_arns] = notification_arns if notification_arns
+          params[:rollback_configuration] = requested_rollback_configuration(rollback_configuration) if rollback_configuration
           response = Sdk.request(rejects: true) { @raw.create_change_set(params) }
           ChangeSet.new(id: response.id || change_set_name)
         end
 
         # The direct update --hotswap takes. TemplateBody and TemplateURL
         # never go together, as the port promises; the parameters go as
-        # values, the way the change set carries them. NotificationARNs goes
-        # on both, as the CDK's commonPrepareOptions puts it on its
-        # UpdateStack as well.
-        def update_stack(name, template:, parameters:, tags:, capabilities:, template_url: nil, notification_arns: nil)
+        # values, the way the change set carries them. NotificationARNs and
+        # RollbackConfiguration go on both, as the CDK's commonPrepareOptions
+        # puts them on its UpdateStack as well.
+        def update_stack(name, template:, parameters:, tags:, capabilities:, template_url: nil, notification_arns: nil,
+          rollback_configuration: nil)
           params = {
             stack_name: name,
             parameters: parameter_pairs(parameters),
@@ -340,6 +343,7 @@ module RubyCdk
           params[:template_body] = template if template
           params[:template_url] = template_url if template_url
           params[:notification_arns] = notification_arns if notification_arns
+          params[:rollback_configuration] = requested_rollback_configuration(rollback_configuration) if rollback_configuration
           Sdk.request { @raw.update_stack(params) }
           nil
         end
@@ -509,6 +513,29 @@ module RubyCdk
               { parameter_key: key, parameter_value: pair[:parameter_value] || pair["parameter_value"] }
             end
           end
+        end
+
+        # The desired rollback configuration of a deploy as the request
+        # carries it (RollbackConfiguration): every trigger a metric alarm,
+        # the type the CDK's conversion always names (util/cloudformation.ts,
+        # toCloudFormationRollbackConfiguration: `Type: trigger.type ??
+        # RollbackTriggerType.ALARM`).
+        def requested_rollback_configuration(config)
+          {
+            rollback_triggers: (config.triggers || []).map { |arn| { arn: arn, type: RollbackTrigger::ALARM } },
+            monitoring_time_in_minutes: config.monitoring_time_in_minutes
+          }
+        end
+
+        # The stack's rollback configuration as the port describes it. The SDK
+        # answers its own structure; nil is a stack that carries none.
+        def rollback_configuration_of(deployed)
+          return nil if deployed.nil?
+
+          RollbackConfiguration.new(
+            triggers: (deployed.rollback_triggers || []).map { |trigger| RollbackTrigger.new(arn: trigger.arn, type: trigger.type) },
+            monitoring_time_in_minutes: deployed.monitoring_time_in_minutes
+          )
         end
 
         # A structure of the SDK as a plain Hash, all the way down.

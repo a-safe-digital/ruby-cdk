@@ -131,11 +131,6 @@
 #     change set if the caller will execute it afterwards.
 #   - userAgentMetadata as User-Agent tokens: the engine's port carries no
 #     user agent.
-#   - rollbackConfiguration (rollback triggers and monitoring time), which
-#     neither DeployOptions nor the port carries: rollback configuration is
-#     passed through to CloudFormation; deploy is skipped if rollback
-#     configuration is the same; deploy is not skipped if rollback
-#     configuration is different. Not in section 21; reported.
 #   - the #2036 re-describe without property values (the engine describes the
 #     change set once): describes the change set again without property values
 #     when it would hide a template difference (#2036). Not in section 21;
@@ -160,7 +155,7 @@
 #     (deploy-stack.ts:705), which the engine does not print when it
 #     reconciles the protection, and the direct row has no method here.
 #
-# Parity: 120 cases in the origin; 44 ported; 76 not ported; 40 tests.
+# Parity: 120 cases in the origin; 47 ported; 73 not ported; 43 tests.
 
 require "test_helper"
 require "support/deploy_fixtures"
@@ -484,6 +479,42 @@ class CdkCliDeployStackTest < Minitest::Test
 
     assert_equal :deployed, result.outcome
     assert_equal [ OTHER_NOTIFICATION_ARN ], client.kwargs_of(:create_change_set).first[:notification_arns]
+  end
+
+  # test('rollback configuration is passed through to CloudFormation')
+  ROLLBACK_TRIGGERS = -> { D::RollbackConfiguration.new(
+    triggers: [ "arn:aws:cloudwatch:bermuda-triangle-1337:123456789012:alarm:MyAlarm" ], monitoring_time_in_minutes: 10) }
+
+  def test_rollback_configuration_is_passed_through_to_cloud_formation
+    given_stack_exists(client)
+
+    deploy(client, body: target_template, options: unattended(rollback_configuration: ROLLBACK_TRIGGERS.call))
+
+    assert_equal ROLLBACK_TRIGGERS.call, client.kwargs_of(:create_change_set).first[:rollback_configuration]
+  end
+
+  # test('deploy is skipped if rollback configuration is the same')
+  def test_deploy_is_skipped_if_rollback_configuration_is_the_same
+    client.stack(STACK_NAME, template: target_template, rollback_configuration: ROLLBACK_TRIGGERS.call)
+
+    result = deploy(client, body: target_template, options: unattended(rollback_configuration: ROLLBACK_TRIGGERS.call))
+
+    assert_equal :no_changes, result.outcome
+    assert_empty client.calls_to(:create_change_set)
+    assert_empty client.calls_to(:execute_change_set)
+  end
+
+  # test('deploy is not skipped if rollback configuration is different')
+  def test_deploy_is_not_skipped_if_rollback_configuration_is_different
+    client.stack(STACK_NAME, template: target_template, rollback_configuration: ROLLBACK_TRIGGERS.call)
+    longer = D::RollbackConfiguration.new(
+      triggers: [ "arn:aws:cloudwatch:bermuda-triangle-1337:123456789012:alarm:MyAlarm" ], monitoring_time_in_minutes: 30
+    )
+
+    deploy(client, body: target_template, options: unattended(rollback_configuration: longer))
+
+    assert_equal 1, client.calls_to(:create_change_set).length
+    assert_equal longer, client.kwargs_of(:create_change_set).first[:rollback_configuration]
   end
 
   # test('deploy is not skipped if stack is in a _FAILED state')
