@@ -286,7 +286,7 @@ That test runs:
 
 - Ruby 4.0 or newer. The gemspec refuses older (`required_ruby_version ">= 4.0.0"`).
 - AWS credentials reachable through the SDK's standard chain — environment, shared files, SSO — narrowed by `--profile`. Nothing is stored, nothing is logged, and synthesis never calls AWS.
-- The four runtime gems (`aws-sdk-cloudformation`, `aws-sdk-s3`, `thor`, `rubyzip`) install with the gem. No Node, no build tools, no native extensions.
+- The five runtime gems (`aws-sdk-cloudformation`, `aws-sdk-s3`, `aws-sdk-ec2`, `thor`, `rubyzip`) install with the gem; the EC2 one is loaded only by `ruby-cdk lookup`. No Node, no build tools, no native extensions.
 
 ## Status
 

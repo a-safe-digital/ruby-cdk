@@ -22,7 +22,7 @@ Include:
 In scope:
 
 - The tool as shipped: synthesis, validation, the deploy engine, assets and bootstrap, the command line (`lib/`, `exe/`).
-- Its four runtime dependencies and their pinned transitive list (`aws-sdk-cloudformation`, `aws-sdk-s3`, `thor`, `rubyzip`).
+- Its five runtime dependencies and their pinned transitive list (`aws-sdk-cloudformation`, `aws-sdk-s3`, `aws-sdk-ec2`, `thor`, `rubyzip`).
 - Anything in this repository's CI that touches the network or executes code.
 
 Out of scope:
