@@ -63,6 +63,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`EC2::Vpc.from_lookup` and `ruby-cdk lookup` — the context providers of
+  decision D-022.** A lookup is a command, never a side effect of synth:
+  `EC2::Vpc.from_lookup(stack, "Net", vpc_id: "vpc-…")` (optionally `tags:`,
+  String or Symbol names and values) reads its answer from
+  `cdk.context.json` beside the app file, and on a cache miss refuses with
+  the command that answers it — synthesis calls no AWS and reads nothing
+  else. `ruby-cdk lookup` synthesizes the app once with the cache as it is,
+  answers every query the cache does not hold — the VPC named by the id, or
+  a tags-only query that must match exactly one VPC, through the EC2 API
+  (`describe_vpcs`, `describe_subnets`, `describe_route_tables`) for the
+  stack's account and region, the credentials checked against the query's
+  environment as a deploy into an `env` is — writes each answer into the
+  cache as soon as it is read, and synthesizes again until the app comes
+  whole. The looked-up VPC is the CDK's `LookedUpVpc`
+  (vpc.ts:2745-2820 at the pinned commit): it synthesizes no resources, and
+  what it answers — the vpc id and CIDR, the zone names, the subnet ids
+  grouped by reachability type public/private/isolated — are literals, so
+  what consumes the VPC writes the ids directly, with no `Fn::GetAtt` and
+  no `Fn::ImportValue`. The query needs the stack's concrete `env`, as the
+  CDK needs a concrete account and region for a context lookup
+  (context-provider.ts:167-172). The cache file is one JSON object whose
+  keys carry the provider, the account and the region the answer is valid
+  for and the query's arguments (sorted, colons quoted as the CDK's keys
+  are), so the same query always hits, a wrong-environment read is
+  impossible, and two machines with the same answers hold the same bytes;
+  it carries no timestamp, and it is committed. `aws-sdk-ec2` joins the
+  runtime gems — the fifth (D-012, owner-delegated), loaded only by the
+  lookup command, so `synth` never loads the AWS SDK and a deploy never
+  loads the EC2 gem.
 - **`EC2::Vpc`, the defaults slice.** The CDK's Vpc (aws-ec2/lib/vpc.ts,
   read at the pinned commit) for its default behaviour: an
   `AWS::EC2::VPC` with `CidrBlock` 10.0.0.0/16, DNS support and DNS
@@ -81,8 +110,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `reserved`, `map_public_ip_on_launch`), `nat_gateways:` and
   `nat_gateway_subnets:`. The zone names, when none are given, are the
   three the CDK's synthesis writes when its context cache is empty
-  (`dummy1a`, `dummy1b`, `dummy1c`); this tool has no context providers, so
-  `availability_zones:` is the way to write real ones. The CIDR carving is
+  (`dummy1a`, `dummy1b`, `dummy1c`); the created path reads no context, so
+  `availability_zones:` is the way to write real ones, and `from_lookup`
+  (below) is the way to take an existing VPC's. The CIDR carving is
   the CDK's network-util port: configurations with a `cidr_mask` carve in
   order, the rest share what is left (a /19 each for the default). Accessors:
   `vpc_id`, `vpc_arn`, `vpc_cidr_block`, `vpc_default_network_acl`,

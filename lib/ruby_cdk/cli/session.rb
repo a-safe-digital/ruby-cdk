@@ -289,6 +289,12 @@ module RubyCdk
       # The app file, or the error placed where it happened.
       def load_app(path)
         App.build!(app_file: path, out_dir: options.out)
+      rescue RubyCdk::Context::Miss
+        # A context lookup the cache does not answer (D-022): the tool's own
+        # refusal, written for a user and carrying the query the lookup
+        # command answers, so it passes through unwrapped. Any other command
+        # reports it as it is, message and command to run.
+        raise
       rescue RubyCdk::Error => e
         # One of this gem's errors raised by the app file: it is already written
         # for a user, and it is still placed at the file's line.

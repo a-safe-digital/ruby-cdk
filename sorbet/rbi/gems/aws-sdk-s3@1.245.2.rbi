@@ -3709,10 +3709,10 @@ class Aws::S3::DirectoryUploader::FileProducer
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:207
   def find_recursively; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:240
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:238
   def get_file_stat(full_path); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:249
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:247
   def handle_directory(dir_path, dir_name, key_prefix, ancestors); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:217
@@ -3728,15 +3728,15 @@ Aws::S3::DirectoryUploader::FileProducer::DEFAULT_QUEUE_SIZE = T.let(T.unsafe(ni
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:122
 Aws::S3::DirectoryUploader::FileProducer::DONE_MARKER = T.let(T.unsafe(nil), Symbol)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:263
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:261
 class Aws::S3::DirectoryUploader::FileProducer::UploadEntry
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:264
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:262
   def initialize(opts = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:269
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:267
   def params; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:269
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:267
   def path; end
 end
 

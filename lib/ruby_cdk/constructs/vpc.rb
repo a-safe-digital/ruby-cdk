@@ -3,6 +3,7 @@
 require "json"
 require_relative "../errors"
 require_relative "../fn"
+require_relative "../core/context"
 require_relative "vpc_network"
 
 module RubyCdk
@@ -44,13 +45,13 @@ module RubyCdk
     # The availability zones are the ones given in availability_zones:, or
     # the first max_azs of the three names the CDK's synthesis resolves to
     # when its context cache is empty - "dummy1a", "dummy1b", "dummy1c"
-    # (core/lib/stack.ts:937-950, availabilityZones' dummyValue). This tool
-    # has no context providers (D-022), so that cache is always empty here:
-    # pass availability_zones: with real zone names to write them into the
-    # subnets. max_azs defaults to 3 (vpc.ts:1665); both options together are
-    # refused, as the CDK refuses them (vpc.ts:1600-1601). A negative
-    # max_azs or nat_gateways is refused: the CDK's slice would read it as a
-    # count from the end, which is the language's answer, not a rule.
+    # (core/lib/stack.ts:937-950, availabilityZones' dummyValue). The created
+    # path reads no context (D-022): pass availability_zones: with real zone
+    # names to write them into the subnets, or take the lookups of
+    # from_lookup below. max_azs defaults to 3 (vpc.ts:1665); both options
+    # together are refused, as the CDK refuses them (vpc.ts:1600-1601). A
+    # negative max_azs or nat_gateways is refused: the CDK's slice would read
+    # it as a count from the end, which is the language's answer, not a rule.
     #
     # Where this tool differs from the CDK (architecture section 7 wins; the
     # rows are in section 21):
@@ -91,7 +92,28 @@ module RubyCdk
     # providers beyond the gateway one (natGatewayProvider: instances,
     # regional gateways and given EIP allocation ids), the standalone
     # PublicSubnet/PrivateSubnet constructs, addRoute/addNatGateway on
-    # subnets, and the lookups fromLookup and fromVpcAttributes (D-022).
+    # subnets, the lookup options beyond vpc_id: and tags: (vpcName,
+    # isDefault, ownerAccountId, region, returnVpnGateways,
+    # subnetGroupNameTag), and fromVpcAttributes: an import whose values are
+    # given by hand is written as the literals they already are.
+    #
+    #   Net = RubyCdk::EC2::Vpc.from_lookup(stack, "Net", vpc_id: "vpc-0abc1234")
+    #
+    # from_lookup is the CDK's fromLookup (vpc.ts:1410-1452) as decision
+    # D-022 shapes it: the answer is read from the context cache
+    # cdk.context.json beside the app file, which `ruby-cdk lookup` writes
+    # and synth only reads. A looked-up VPC synthesizes no resources (the
+    # CDK's LookedUpVpc, vpc.ts:2745-2820): the VPC, its subnets and their
+    # route tables already exist, and creating them again would not be an
+    # import. What the construct answers are the literals the cache holds -
+    # the vpc id, its CIDR, the zone names, the subnet ids grouped by
+    # reachability type - so a consumer of the VPC synthesizes the same
+    # resources it would with a created one, with no Fn::GetAtt and no
+    # Fn::ImportValue anywhere. On a cache miss from_lookup raises the error
+    # that names `ruby-cdk lookup`; it never calls AWS. The query needs the
+    # stack's concrete env, as the CDK needs a concrete account and region
+    # for a context lookup (context-provider.ts:167-172): the cache key
+    # carries them, and an answer is never read for the wrong environment.
     class Vpc < Construct
       # The default CIDR range (vpc.ts:1344).
       DEFAULT_CIDR_RANGE = "10.0.0.0/16"
@@ -139,6 +161,11 @@ module RubyCdk
 
       # The destination of the default routes (vpc.ts:2351, 2452).
       DEFAULT_ROUTE_CIDR = "0.0.0.0/0"
+
+      # The provider name in the context cache (the CDK's VPC_PROVIDER,
+      # cxschema.ContextProvider.VPC_PROVIDER). The key of one answer is
+      # "vpc:account=...:region=...:..." (Core::Context.key).
+      PROVIDER = "vpc"
 
       attr_reader :azs, :dns_support_enabled, :dns_hostnames_enabled
 
@@ -242,6 +269,21 @@ module RubyCdk
 
       def isolated_subnet_ids
         @isolated_subnets.map { |subnet| Fn.ref(subnet[:resource]) }
+      end
+
+      # Imports an existing VPC whose answer the context cache beside the
+      # app file already holds. The query is vpc_id: (a concrete id, or nil)
+      # plus tags: (which the VPC must all carry); with neither, the account
+      # and region must hold exactly one VPC. All arguments must be
+      # concrete: the CDK refuses tokens here
+      # ("All arguments to Vpc.fromLookup() must be concrete (no Tokens)",
+      # vpc.ts:1414-1416), and this tool has no tokens to write anyway. The
+      # stack needs a concrete env: the answer is cached per account and
+      # region, so a lookup without one could not name its cache entry - the
+      # CDK's refusal at context-provider.ts:167-172. A miss raises the
+      # error that names `ruby-cdk lookup`; this path never calls AWS.
+      def self.from_lookup(scope, id, vpc_id: nil, tags: nil)
+        LookedUp.import(scope, id, vpc_id: vpc_id, tags: tags)
       end
 
       private
@@ -577,6 +619,203 @@ module RubyCdk
       # name behind the subnet's construct id.
       def group_of(subnet)
         subnet[:config][:name]
+      end
+    end
+
+    # The looked-up VPC (the CDK's LookedUpVpc, vpc.ts:2745-2820, reached
+    # through Vpc.from_lookup): a tree node that synthesizes no resources.
+    # The VPC, its subnets and their route tables already exist, and creating
+    # them again would not be an import; what the construct answers are the
+    # literals the cache holds, so a consumer synthesizes the same resources
+    # it would with a created Vpc, with no Fn::GetAtt and no Fn::ImportValue
+    # anywhere. The attributes the created Vpc reads off its own resources -
+    # the logical ID, the default network ACL and security group - are
+    # refused here: nothing of this stack carries them, and the CDK's lookup
+    # answer does not name them either. The internet gateway id is nil, as
+    # the CDK's LookedUpVpc leaves it unset, and the two dns flags are nil:
+    # the answer does not say.
+    class Vpc
+      class LookedUp < Construct
+        # The reachability types of the answer, and the group name each one
+        # answers to, the CDK's default subnet names. The adapter writes
+        # them (Deploy::Sdk::Ec2Client); they are named here and not read
+        # from there, because the constructs do not depend on the adapters.
+        LOOKUP_TYPES = {
+          "public" => "Public",
+          "private" => "Private",
+          "isolated" => "Isolated"
+        }.freeze
+
+        # The nearest Stack carries the env the query is cached under.
+        def self.import(scope, id, vpc_id: nil, tags: nil)
+          stack = lookup_stack(scope, id)
+          unless stack.env
+            raise UsageError, "#{stack.path}: Cannot retrieve value from context provider " \
+              "#{PROVIDER} since account/region are not specified at the stack level. " \
+              "Configure \"env\" with an account and region when you define your stack."
+          end
+          query = Context::Query.new(provider: PROVIDER, account: stack.env.account, region: stack.env.region,
+            args: lookup_args(id, scope, vpc_id, tags))
+          cache = stack.app.context_file
+          unless cache
+            raise UsageError, "#{stack.path}: the App has no context cache to read: an App built from an app " \
+              "file reads #{Context::FILE_NAME} from the file's directory. Run the command from the app's " \
+              "directory, or build the App with App.build!."
+          end
+
+          where = "the Vpc #{id.inspect} of the stack #{stack.stack_name.inspect}"
+          answer = validate_answer(Context.answer(cache, query, where: where), cache, query)
+          new(scope, id, answer)
+        end
+
+        # Every attribute answers the literal of the answer.
+        def initialize(scope, id, answer)
+          super(scope, id)
+          @answer = answer
+          @azs = answer.fetch("availability_zones")
+          @public_subnets = subnets_of("public")
+          @private_subnets = subnets_of("private")
+          @isolated_subnets = subnets_of("isolated")
+        end
+
+        # The zones of the VPC's subnets, as the answer holds them: sorted,
+        # without duplicates, as the lookup provider writes them.
+        attr_reader :azs
+
+        def vpc_id
+          @answer.fetch("vpc_id")
+        end
+
+        # Over the pseudo parameters, as the created Vpc answers it: the id
+        # is literal, and the environment CloudFormation resolves is the one
+        # the cache entry was written for.
+        def vpc_arn
+          Fn.sub("arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:vpc/${VpcId}",
+            "VpcId" => vpc_id)
+        end
+
+        def vpc_cidr_block
+          @answer.fetch("cidr")
+        end
+
+        # nil: the answer names the subnets' routes, not the gateway, as the
+        # CDK's LookedUpVpc leaves the attribute unset.
+        def internet_gateway_id
+          nil
+        end
+
+        # nil both: the answer does not say. Reading them takes
+        # DescribeVpcAttribute, one call per flag, which the CDK's lookup
+        # provider does not make either.
+        def dns_support_enabled
+          nil
+        end
+
+        def dns_hostnames_enabled
+          nil
+        end
+
+        def vpc_default_network_acl
+          raise_lookup_has_no_resource("vpc_default_network_acl")
+        end
+
+        def vpc_default_security_group
+          raise_lookup_has_no_resource("vpc_default_security_group")
+        end
+
+        # No resource to name: where a Ref of the VPC was meant, vpc_id is
+        # what a consumer writes.
+        def logical_id
+          raise_lookup_has_no_resource("logical_id")
+        end
+
+        def public_subnet_ids
+          @public_subnets
+        end
+
+        def private_subnet_ids
+          @private_subnets
+        end
+
+        def isolated_subnet_ids
+          @isolated_subnets
+        end
+
+        private
+
+        # The answer this construct reads, as the lookup provider wrote it:
+        # "vpc_id", "cidr", "owner_account_id", "region",
+        # "availability_zones" and one "subnet_groups" entry per non-empty
+        # reachability type. An entry of another shape is refused, not
+        # partly read: a cache this tool did not write is a hand edit.
+        def self.validate_answer(answer, cache, query)
+          groups = answer["subnet_groups"]
+          zones = answer["availability_zones"]
+          subnets_ok = groups.is_a?(Array) && groups.all? do |group|
+            group.is_a?(Hash) && LOOKUP_TYPES.key?(group["type"]) && group["name"].is_a?(String) &&
+              group["subnets"].is_a?(Array) && group["subnets"].all? do |subnet|
+                subnet.is_a?(Hash) && subnet["subnet_id"].is_a?(String) && subnet["route_table_id"].is_a?(String) &&
+                  subnet["cidr"].is_a?(String) && subnet["availability_zone"].is_a?(String)
+              end
+          end
+          return answer if answer["vpc_id"].is_a?(String) && !answer["vpc_id"].empty? &&
+            answer["cidr"].is_a?(String) && !answer["cidr"].empty? &&
+            zones.is_a?(Array) && zones.all?(String) && subnets_ok
+
+          raise PreconditionError, "The cache #{cache} answers #{query.key} with an entry this tool did not write: " \
+            "a VPC answer carries vpc_id, cidr, owner_account_id, region, availability_zones and subnet_groups, " \
+            "each subnet with its subnet_id, route_table_id, cidr and availability_zone. " \
+            "Remove the entry and run `ruby-cdk lookup` again."
+        end
+
+        def self.lookup_stack(scope, id)
+          stack = scope.is_a?(Construct) ? scope.stack : nil
+          return stack if stack
+
+          raise UsageError, "Vpc.from_lookup is made in a Stack: Vpc.from_lookup(stack, #{id.inspect}), " \
+            "got #{scope.inspect} as its scope"
+        end
+
+        # The query's arguments as flat pairs for the cache key
+        # (Core::Context): "vpc-id" and one "tag.<Name>" per tag. The tags
+        # travel as the tags of a Stack do (Stack#tag_hash): String or
+        # Symbol, turned into strings.
+        def self.lookup_args(id, scope, vpc_id, tags)
+          where = "#{scope.path}: the Vpc #{id.inspect}"
+          unless vpc_id.nil? || (vpc_id.is_a?(String) && !vpc_id.empty?)
+            raise UsageError, "#{where}: all arguments to from_lookup must be concrete: vpc_id takes a VPC id " \
+              "String, got #{vpc_id.inspect}"
+          end
+          unless tags.nil? || tags.is_a?(Hash)
+            raise UsageError, "#{where}: tags takes a Hash, got #{tags.inspect}"
+          end
+
+          args = {}
+          args["vpc-id"] = vpc_id if vpc_id
+          (tags || {}).each do |name, value|
+            name = name.is_a?(String) ? name : (name.is_a?(Symbol) ? name.name : nil)
+            value = value.is_a?(String) ? value : (value.is_a?(Symbol) ? value.name : nil)
+            unless name && !name.empty? && value
+              raise UsageError, "#{where}: each tag takes a String or Symbol name and value, got " \
+                "#{name.inspect} => #{value.inspect}"
+            end
+
+            args["tag.#{name}"] = value
+          end
+          args.freeze
+        end
+
+        def raise_lookup_has_no_resource(what)
+          raise UsageError, "#{path}: a looked-up VPC synthesizes no resources, so it answers no #{what}; " \
+            "the VPC, its subnets and their route tables already exist. Use #{path}.vpc_id where a Ref was meant."
+        end
+
+        # The subnet ids of one group, in the order the answer holds them
+        # (the lookup provider sorts by zone and id).
+        def subnets_of(type)
+          group = @answer["subnet_groups"].find { |entry| entry["type"] == type }
+          group ? group["subnets"].map { |subnet| subnet.fetch("subnet_id") } : []
+        end
       end
     end
   end

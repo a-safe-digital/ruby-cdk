@@ -17,11 +17,20 @@ module RubyCdk
         RubyCdk::Deploy::Sdk.resolve_region(profile: profile, region: region)
       end
 
-      # The CloudFormation client and the object store of a region.
-      def self.clients(profile:, region:)
-        adapters
-        RubyCdk::Deploy::Sdk.clients(profile: profile, region: region)
-      end
+    # The CloudFormation client and the object store of a region.
+    def self.clients(profile:, region:)
+      adapters
+      RubyCdk::Deploy::Sdk.clients(profile: profile, region: region)
+    end
+
+    # The EC2 client the lookup command reads its answers through (D-022).
+    # Loaded here, and only when the lookup command asks, so that `synth`
+    # never loads the AWS SDK and a deploy never loads the EC2 gem
+    # (architecture principle 10).
+    def self.ec2_client(profile:, region:)
+      require_relative "../deploy/ec2_adapter"
+      RubyCdk::Deploy::Sdk.ec2_client(region: region, profile: profile)
+    end
 
       # The adapters are loaded here, and only when a command needs a client,
       # so that `version` and `synth` never load the AWS SDK (architecture

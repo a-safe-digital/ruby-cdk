@@ -9,7 +9,7 @@ module RubyCdk
     # Where synthesis writes when neither the app file nor the command says.
     DEFAULT_OUT_DIR = "cdk.out"
 
-    attr_reader :env, :out_dir, :stack_name_prefix, :stateful_default
+    attr_reader :env, :out_dir, :stack_name_prefix, :stateful_default, :context_file
 
     class << self
       # The App the command line runs: the one build! returned, or when there
@@ -43,7 +43,11 @@ module RubyCdk
           raise UsageError, "App.build!: out_dir must be the path of a directory or nil, got #{out_dir.inspect}"
         end
 
-        created = with_out_dir_of_command(out_dir) { newly_created { evaluate_app_file(path) } }
+        created = with_out_dir_of_command(out_dir) do
+          with_context_file_of_command(File.expand_path(Context::FILE_NAME, File.dirname(path))) do
+            newly_created { evaluate_app_file(path) }
+          end
+        end
         case created.length
         when 1
           @current = created.first
@@ -65,6 +69,14 @@ module RubyCdk
       # never written: build! sets it for the duration of the app file only.
       def out_dir_of_command
         @out_dir_of_command
+      end
+
+      # The context cache beside the app file while the app file runs, the
+      # same window as out_dir_of_command: build! names it, an App records it
+      # at construction, and the lookups of D-022 read it. nil the rest of
+      # the time, so an App created outside a command has no cache to read.
+      def context_file_of_command
+        @context_file_of_command
       end
 
       # Every App created in this process, in creation order.
@@ -105,6 +117,17 @@ module RubyCdk
       ensure
         @out_dir_of_command = before
       end
+
+      # The same window for the context cache file beside the app file
+      # (decision D-022): the lookups the app file makes read it, and a
+      # lookup that misses names it.
+      def with_context_file_of_command(path)
+        before = @context_file_of_command
+        @context_file_of_command = path
+        yield
+      ensure
+        @context_file_of_command = before
+      end
     end
 
     def initialize(env: nil, out_dir: nil, stack_name_prefix: nil, stateful_default: :retain_except_on_create, &block)
@@ -122,6 +145,7 @@ module RubyCdk
       super(nil, "App")
       @env = env
       @out_dir = directory
+      @context_file = App.context_file_of_command
       @stack_name_prefix = stack_name_prefix
       @stateful_default = Core::Stateful.validate_default!(stateful_default)
       App.register(self)

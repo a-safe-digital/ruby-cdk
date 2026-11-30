@@ -59,8 +59,8 @@ module Architecture
       purpose: "The change preview of two templates: sections, per-resource changes with replacement from the schema model, and the security view (architecture section 10). It reads the deployed template through the port's get_template and never reaches the SDK. Moved to layer 2 on 2026-11-28: it never reaches the SDK, its dependencies are layers 0 and 1, and the engine's hotswap evaluation reads it."),
 
     # Layer 3: the only place that knows the AWS SDK.
-    Component.new(name: :adapters, layer: 3, entry: "ruby_cdk/deploy/sdk_adapters", paths: %w[ruby_cdk/deploy/sdk_adapters.rb], depends_on: %i[errors ports], gems: %w[aws-sdk-cloudformation aws-sdk-s3 aws-sdk-core],
-      purpose: "The AWS SDK behind the two ports."),
+    Component.new(name: :adapters, layer: 3, entry: "ruby_cdk/deploy/sdk_adapters", paths: %w[ruby_cdk/deploy/sdk_adapters.rb ruby_cdk/deploy/ec2_adapter.rb], depends_on: %i[errors ports], gems: %w[aws-sdk-cloudformation aws-sdk-s3 aws-sdk-ec2 aws-sdk-core],
+      purpose: "The AWS SDK behind the ports: the CloudFormation and object-store clients the engine talks to, and the EC2 client the lookup command reads its answers through (D-022, since 2026-11-30). aws-sdk-ec2 sits in its own file, which only the lookup command loads, so a deploy never loads the EC2 gem."),
     Component.new(name: :bootstrap, layer: 3, entry: "ruby_cdk/bootstrap", paths: %w[ruby_cdk/bootstrap.rb], depends_on: %i[errors values cfn core synth deploy adapters], gems: [],
       purpose: "The asset bucket as a stack of this tool's own, deployed with the engine and the adapters: ruby-cdk-assets-<account>-<region>, encrypted, versioned, public access blocked, and its owner checked before anything is created. It builds its resources through cfn, like any stack does. A command builds it and hands it to the command line."),
 

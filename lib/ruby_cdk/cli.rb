@@ -20,6 +20,7 @@ require_relative "cli/synth"
 require_relative "cli/list"
 require_relative "cli/validate"
 require_relative "cli/diff"
+require_relative "cli/lookup"
 require_relative "cli/new"
 require_relative "cli/operation"
 require_relative "cli/bootstrap"
@@ -183,6 +184,12 @@ module RubyCdk
     desc "new PROJECT", "Create the directory PROJECT with the app scaffold: cdk.rb, one stack, the Gemfile and the git files"
     def new(project = nil)
       Cli::New.run(session, project)
+    end
+
+    desc "lookup", "Answer the context lookups the app reads (D-022) against AWS, and write them into cdk.context.json " \
+      "beside the app file"
+    def lookup(*names)
+      Cli::Lookup.run(session, names)
     end
 
     desc "bootstrap", "Deploy the tool's asset bucket as the ruby-cdk-bootstrap stack"

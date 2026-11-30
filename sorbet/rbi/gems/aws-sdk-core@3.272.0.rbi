@@ -14,8 +14,11 @@ module Aws
     # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:98
     def config=(config); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:157
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:186
     def eager_autoload!(*args); end
+
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:172
+    def eager_load!; end
 
     # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:150
     def empty_connection_pools!; end
@@ -316,103 +319,109 @@ class Aws::Cbor::Decoder
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:7
   def initialize(bytes); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:13
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:14
   def decode; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:34
+  def decode_item; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:327
+  def each_array_element; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:311
+  def each_map_key; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:89
+  def peek_type; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:33
-  def decode_item; end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:302
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:303
   def peek(n_bytes); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:88
-  def peek_type; end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:146
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:147
   def read_array; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:264
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:265
   def read_big_decimal; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:245
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:246
   def read_bignum(tag_value); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:135
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:136
   def read_binary_string; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:185
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:186
   def read_boolean; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:118
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:119
   def read_break_stop_code; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:280
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:281
   def read_count(add_info); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:239
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:240
   def read_double; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:164
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:165
   def read_end_indefinite_collection; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:234
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:235
   def read_float; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:211
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:212
   def read_half; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:275
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:276
   def read_info; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:123
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:124
   def read_integer; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:169
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:170
   def read_map; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:195
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:196
   def read_nil; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:180
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:181
   def read_reserved_undefined; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:153
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:154
   def read_start_indefinite_array; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:159
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:160
   def read_start_indefinite_map; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:140
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:141
   def read_string; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:175
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:176
   def read_tag; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:200
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:201
   def read_undefined; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:293
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:294
   def take(n_bytes); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:24
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:25
 Aws::Cbor::Decoder::FIVE_BIT_MASK = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:29
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:30
 Aws::Cbor::Decoder::MAX_DEPTH = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:28
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:29
 Aws::Cbor::Decoder::TAG_TYPE_BIGDEC = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:26
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:27
 Aws::Cbor::Decoder::TAG_TYPE_BIGNUM = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:25
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:26
 Aws::Cbor::Decoder::TAG_TYPE_EPOCH = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:27
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/decoder.rb:28
 Aws::Cbor::Decoder::TAG_TYPE_NEG_BIGNUM = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:8
@@ -423,70 +432,76 @@ class Aws::Cbor::Encoder
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:19
   def add(value); end
 
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:170
+  def add_auto_float(value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:143
+  def add_auto_integer(value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:187
+  def add_boolean(value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:192
+  def add_byte_string(value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:268
+  def add_counted_map; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:280
+  def add_encoded(bytes); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:197
+  def add_string(value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:251
+  def add_time(value); end
+
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:14
   def bytes; end
 
-  private
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:167
-  def add_auto_float(value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:140
-  def add_auto_integer(value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:123
-  def add_big_decimal(value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:104
-  def add_bignum(value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:184
-  def add_boolean(value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:189
-  def add_byte_string(value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:163
-  def add_double(value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:159
-  def add_float(value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:93
-  def add_integer(value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:180
-  def add_nil; end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:194
-  def add_string(value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:223
-  def add_tag(tag); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:227
-  def add_time(value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:233
-  def bignum_to_bytes(value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:218
-  def end_indefinite_collection; end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:74
-  def head(major_type, value); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:201
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:208
   def start_array(length); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:205
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:217
+  def start_map(length); end
+
+  private
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:126
+  def add_big_decimal(value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:107
+  def add_bignum(value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:166
+  def add_double(value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:162
+  def add_float(value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:96
+  def add_integer(value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:183
+  def add_nil; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:230
+  def add_tag(tag); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:257
+  def bignum_to_bytes(value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:225
+  def end_indefinite_collection; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:75
+  def head(major_type, value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:212
   def start_indefinite_array; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:214
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:221
   def start_indefinite_map; end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:210
-  def start_map(length); end
 end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:65
@@ -1016,6 +1031,33 @@ module Aws::Deprecations
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/deprecations.rb:50
   def deprecated(method, options = T.unsafe(nil)); end
 end
+
+module Aws::EC2; end
+class Aws::EC2::ClassicAddress; end
+class Aws::EC2::DhcpOptions; end
+class Aws::EC2::Image; end
+class Aws::EC2::Instance; end
+class Aws::EC2::Instance::Collection < ::Aws::Resources::Collection; end
+class Aws::EC2::InternetGateway; end
+class Aws::EC2::KeyPair; end
+class Aws::EC2::KeyPairInfo; end
+class Aws::EC2::NatGateway; end
+class Aws::EC2::NetworkAcl; end
+class Aws::EC2::NetworkInterface; end
+class Aws::EC2::NetworkInterfaceAssociation; end
+class Aws::EC2::PlacementGroup; end
+class Aws::EC2::Route; end
+class Aws::EC2::RouteTable; end
+class Aws::EC2::RouteTableAssociation; end
+class Aws::EC2::SecurityGroup; end
+class Aws::EC2::Snapshot; end
+class Aws::EC2::Subnet; end
+class Aws::EC2::Tag; end
+class Aws::EC2::Tag::Collection < ::Aws::Resources::Collection; end
+class Aws::EC2::Volume; end
+class Aws::EC2::Vpc; end
+class Aws::EC2::VpcAddress; end
+class Aws::EC2::VpcPeeringConnection; end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ec2_metadata.rb:8
 class Aws::EC2Metadata
@@ -3228,6 +3270,9 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/protocols/query.rb:5
 module Aws::Plugins::Protocols; end
 
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/protocols/ec2.rb:6
+class Aws::Plugins::Protocols::EC2 < ::Seahorse::Client::Plugin; end
+
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/protocols/json_rpc.rb:6
 class Aws::Plugins::Protocols::JsonRpc < ::Seahorse::Client::Plugin; end
 
@@ -4720,33 +4765,60 @@ module Aws::RpcV2
   end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:7
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:10
 class Aws::RpcV2::Builder
   include ::Seahorse::Model::Shapes
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:10
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:13
   def initialize(rules, _options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:14
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:17
   def serialize(params); end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:47
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:183
   def blob(value); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:51
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:147
+  def build_member_table(shape); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:155
+  def container_plan(shape, part); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:187
   def format(ref, value); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:35
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:77
+  def kind_of(shape); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:171
   def list(ref, values); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:40
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:176
   def map(ref, values); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:24
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:142
+  def member_table(shape); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:160
   def structure(ref, values); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:46
+  def write(encoder, kind, ref, value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:119
+  def write_list(encoder, ref, values); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:125
+  def write_map(encoder, ref, values); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:94
+  def write_structure(encoder, ref, values); end
 end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/builder.rb:42
+class Aws::RpcV2::Builder::Fallback < ::StandardError; end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/cbor_engine.rb:8
 module Aws::RpcV2::CborEngine
@@ -4834,34 +4906,67 @@ class Aws::RpcV2::Handler < ::Seahorse::Client::Handler
   def with_metric(&block); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:7
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:9
 class Aws::RpcV2::Parser
   include ::Seahorse::Model::Shapes
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:11
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:13
   def initialize(rules, query_compatible: T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:16
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:18
   def parse(cbor, target = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:89
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:165
+  def apply_query_compatible(shape, target); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:131
+  def build_members_by_wire_name(shape); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:98
+  def build_union(shape, member, value); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:206
   def flattened_list?(shape); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:93
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:210
   def flattened_map?(shape); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:60
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:177
   def list(ref, values, target = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:68
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:185
   def map(ref, values, target = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:76
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:126
+  def members_by_wire_name(shape); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:193
   def parse_ref(ref, value, target = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:24
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:94
+  def query_compatible_defaults?(shape); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:32
+  def read(decoder, ref, target = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:52
+  def read_fallback(decoder, ref, target); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:104
+  def read_list(decoder, ref); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:112
+  def read_map(decoder, ref); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:56
+  def read_structure(decoder, ref, target); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:73
+  def read_union(decoder, ref, target); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/rpc_v2/parser.rb:139
   def structure(ref, values, target = T.unsafe(nil)); end
 end
 

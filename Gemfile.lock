@@ -3,6 +3,7 @@ PATH
   specs:
     ruby-cdk (0.2.0)
       aws-sdk-cloudformation (~> 1.0)
+      aws-sdk-ec2 (~> 1.0)
       aws-sdk-s3 (~> 1.0)
       rubyzip (~> 3.0)
       thor (~> 1.4)
@@ -38,6 +39,9 @@ GEM
       jmespath (~> 1, >= 1.6.1)
       logger
       rexml (~> 3.4, >= 3.4.2)
+    aws-sdk-ec2 (1.675.0)
+      aws-sdk-core (~> 3, >= 3.270.0)
+      aws-sigv4 (~> 1.5)
     aws-sdk-kms (1.145.0)
       aws-sdk-core (~> 3, >= 3.270.0)
       aws-sigv4 (~> 1.5)
@@ -188,6 +192,7 @@ CHECKSUMS
   aws-partitions (1.1311.0) sha256=de5d8bb04d3f184317e7c02bbf1ee4ee5f5095fe1461b8fbd618ebba607a6f93
   aws-sdk-cloudformation (1.174.0) sha256=3af3f2f963ce702f979b2969b67582466e56e7cc8c84ac284684dc573efed9de
   aws-sdk-core (3.272.0) sha256=decc1b6385865ea0756bb3d5926e7cef4628d8ec2b76d6748fd71df50997590d
+  aws-sdk-ec2 (1.675.0) sha256=951bd82dbf58e4409db90023f0b2a9415256d798347c224c7c83733bd222b4b5
   aws-sdk-kms (1.145.0) sha256=ddbe86fca434f9a28bd0480b68fc0ce8bae555b6fd41b370bb00caa2dcf58853
   aws-sdk-s3 (1.245.2) sha256=df02d9a5d969728c8c6f3b48e783646a839215dca6c5242cea45eb14144fad7a
   aws-sigv4 (1.12.1) sha256=6973ff95cb0fd0dc58ba26e90e9510a2219525d07620c8babeb70ef831826c00
