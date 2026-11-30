@@ -131,9 +131,6 @@
 #     change set if the caller will execute it afterwards.
 #   - userAgentMetadata as User-Agent tokens: the engine's port carries no
 #     user agent.
-#   - notificationArns, which neither DeployOptions nor the port carries:
-#     deploy is skipped if notificationArns are the same; deploy is not
-#     skipped if notificationArns are different. Not in section 21; reported.
 #   - rollbackConfiguration (rollback triggers and monitoring time), which
 #     neither DeployOptions nor the port carries: rollback configuration is
 #     passed through to CloudFormation; deploy is skipped if rollback
@@ -163,7 +160,7 @@
 #     (deploy-stack.ts:705), which the engine does not print when it
 #     reconciles the protection, and the direct row has no method here.
 #
-# Parity: 120 cases in the origin; 42 ported; 78 not ported; 38 tests.
+# Parity: 120 cases in the origin; 44 ported; 76 not ported; 40 tests.
 
 require "test_helper"
 require "support/deploy_fixtures"
@@ -463,6 +460,30 @@ class CdkCliDeployStackTest < Minitest::Test
 
     assert_equal :deployed, result.outcome
     assert_equal 1, client.calls_to(:execute_change_set).length
+  end
+
+  # test('deploy is skipped if notificationArns are the same')
+  NOTIFICATION_ARN = "arn:aws:sns:bermuda-triangle-1337:123456789012:TestTopic"
+  OTHER_NOTIFICATION_ARN = "arn:aws:sns:bermuda-triangle-1337:123456789012:MagicTopic"
+
+  def test_deploy_is_skipped_if_notification_arns_are_the_same
+    client.stack(STACK_NAME, template: target_template, notification_arns: [ NOTIFICATION_ARN ])
+
+    result = deploy(client, body: target_template, options: unattended(notification_arns: [ NOTIFICATION_ARN ]))
+
+    assert_equal :no_changes, result.outcome
+    assert_empty client.calls_to(:create_change_set)
+    assert_empty client.calls_to(:execute_change_set)
+  end
+
+  # test('deploy is not skipped if notificationArns are different')
+  def test_deploy_is_not_skipped_if_notification_arns_are_different
+    client.stack(STACK_NAME, template: target_template, notification_arns: [ NOTIFICATION_ARN ])
+
+    result = deploy(client, body: target_template, options: unattended(notification_arns: [ OTHER_NOTIFICATION_ARN ]))
+
+    assert_equal :deployed, result.outcome
+    assert_equal [ OTHER_NOTIFICATION_ARN ], client.kwargs_of(:create_change_set).first[:notification_arns]
   end
 
   # test('deploy is not skipped if stack is in a _FAILED state')

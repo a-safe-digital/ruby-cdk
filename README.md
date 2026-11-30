@@ -152,6 +152,7 @@ Yes executes the change set and follows the operation, printing each event as it
 - `--outputs-file PATH` — the outputs of each stack as JSON.
 - `--no-execute` — create the change set and leave it for the console.
 - `--on-failure DELETE|ROLLBACK|DO_NOTHING` — what CloudFormation does when a first deploy fails (default `DELETE`, so a failed creation cleans up after itself).
+- `--notification-arns ARN[,ARN]` — SNS topics CloudFormation notifies with the stack's events (the CDK's flag). Not given, whatever the stack carries is left alone; an ARN that is not an SNS topic's is refused before anything is asked of AWS.
 - `--force` — deploy even when the deployed template, parameters and tags are unchanged (unchanged means the deploy is skipped).
 - `--all`, `-e/--exclusively` — every stack of the app in dependency order, or only the ones named.
 - `--hotswap` / `--hotswap-fallback` — the development-loop fast path; see below.

@@ -274,7 +274,8 @@ module RubyCdk
             id: stack.stack_id,
             status: stack.stack_status,
             outputs: (stack.outputs || []).to_h { |output| [ output.output_key, output.output_value ] },
-            termination_protection: !!stack.enable_termination_protection
+            termination_protection: !!stack.enable_termination_protection,
+            notification_arns: stack.notification_arns || []
           )
         end
 
@@ -307,7 +308,7 @@ module RubyCdk
         # the bucket, and the request carries its URL instead of its body: the
         # two never go together, as the port promises.
         def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:,
-          on_stack_failure: nil, template_url: nil)
+          on_stack_failure: nil, template_url: nil, notification_arns: nil)
           params = {
             stack_name: name,
             change_set_name: change_set_name,
@@ -319,14 +320,17 @@ module RubyCdk
           params[:template_body] = template if template
           params[:template_url] = template_url if template_url
           params[:on_stack_failure] = on_stack_failure.to_s.upcase if on_stack_failure
+          params[:notification_arns] = notification_arns if notification_arns
           response = Sdk.request(rejects: true) { @raw.create_change_set(params) }
           ChangeSet.new(id: response.id || change_set_name)
         end
 
         # The direct update --hotswap takes. TemplateBody and TemplateURL
         # never go together, as the port promises; the parameters go as
-        # values, the way the change set carries them.
-        def update_stack(name, template:, parameters:, tags:, capabilities:, template_url: nil)
+        # values, the way the change set carries them. NotificationARNs goes
+        # on both, as the CDK's commonPrepareOptions puts it on its
+        # UpdateStack as well.
+        def update_stack(name, template:, parameters:, tags:, capabilities:, template_url: nil, notification_arns: nil)
           params = {
             stack_name: name,
             parameters: parameter_pairs(parameters),
@@ -335,6 +339,7 @@ module RubyCdk
           }
           params[:template_body] = template if template
           params[:template_url] = template_url if template_url
+          params[:notification_arns] = notification_arns if notification_arns
           Sdk.request { @raw.update_stack(params) }
           nil
         end

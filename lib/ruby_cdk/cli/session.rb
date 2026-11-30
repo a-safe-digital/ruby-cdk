@@ -19,8 +19,9 @@ module RubyCdk
       # command does not take, or that was not given, is nil; a boolean that
       # was given is true.
       Options = Data.define(:app, :out, :profile, :region, :account, :yes, :force, :quiet, :verbose, :json, :color,
-        :long, :all, :exclusively, :execute, :on_failure, :parameters, :tags, :outputs_file, :previous_parameters,
-        :no_validate, :strict_types, :deployer, :fail, :fail_on, :security_only, :hotswap, :hotswap_fallback)
+        :long, :all, :exclusively, :execute, :on_failure, :parameters, :tags, :notification_arns, :outputs_file,
+        :previous_parameters, :no_validate, :strict_types, :deployer, :fail, :fail_on, :security_only, :hotswap,
+        :hotswap_fallback)
 
       # Thor's options as Options.
       def self.options_from(given)
@@ -190,6 +191,7 @@ module RubyCdk
         @deploy_options ||= Deploy::DeployOptions.new(
           parameters: Pairs.parse(options.parameters, option: "--parameters", command:),
           tags: Pairs.parse(options.tags, option: "--tags", command:),
+          notification_arns: split_arn_list(options.notification_arns),
           yes: !!options.yes,
           no_execute: options.execute == false,
           on_failure: on_failure,
@@ -243,6 +245,17 @@ module RubyCdk
 
       def clock
         Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      end
+
+      # The ARN lists of the command line: each word split on commas, the way
+      # the CDK's parser splits the words of its array flags
+      # (--notification-arns ARN[,ARN]). nil stays nil: the flag not given is
+      # not the empty list, which for the notification ARNs would be a deploy
+      # that manages them.
+      def split_arn_list(words)
+        return nil if words.nil?
+
+        words.flat_map { |word| word.split(",") }
       end
 
       # True when the pipeline's synth takes the validate keyword.

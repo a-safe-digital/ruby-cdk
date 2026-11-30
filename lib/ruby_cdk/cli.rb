@@ -126,6 +126,9 @@ module RubyCdk
     method_option :parameters, type: :string,
       desc: "Template parameters for the deploy, as KEY=VALUE pairs separated by commas"
     method_option :tags, type: :string, desc: "Tags for the stacks, as KEY=VALUE pairs separated by commas"
+    method_option :notification_arns, type: :array,
+      desc: "ARNs of SNS topics that CloudFormation will notify with stack related events. " \
+        "These will be added to ARNs specified with the 'notificationArns' stack property"
     method_option :outputs_file, type: :string, aliases: "-O",
       desc: "File the outputs of each stack are written to, as JSON"
     method_option :previous_parameters, type: :boolean, default: true,

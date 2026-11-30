@@ -64,6 +64,28 @@ class CliDeployOptionsTest < CliHelpers::TestCase
     assert_equal "DO_NOTHING", first_change_set(do_nothing).kwargs[:on_stack_failure]
   end
 
+  # --- --notification-arns: the SNS topics CloudFormation notifies
+
+  def test_notification_arns_reach_the_change_set
+    write_app(ONE_STACK)
+    aws = CliHelpers::FakeAws.new
+    topic = "arn:aws:sns:#{CliHelpers::REGION}:#{CliHelpers::ACCOUNT}:Topic"
+    other = "arn:aws:sns:#{CliHelpers::REGION}:#{CliHelpers::ACCOUNT}:Other"
+
+    assert_equal 0, deployed(aws, "--notification-arns", "#{topic},#{other}").code
+
+    assert_equal [ topic, other ], first_change_set(aws).kwargs[:notification_arns]
+  end
+
+  def test_notification_arns_not_given_is_no_field_on_the_change_set
+    write_app(ONE_STACK)
+    aws = CliHelpers::FakeAws.new
+
+    assert_equal 0, deployed(aws).code
+
+    assert_nil first_change_set(aws).kwargs[:notification_arns], "whatever the stack carries is left alone"
+  end
+
   # --- --previous-parameters: the CDK's flag, on by default
 
   WITH_PARAMETER = <<~RUBY
@@ -146,6 +168,7 @@ class CliDeployOptionsTest < CliHelpers::TestCase
       [ "--parameters", "DelaySeconds" ] => /--parameters takes KEY=VALUE pairs separated by commas, and "DelaySeconds" is not one/,
       [ "--parameters", "A=1,A=2" ] => /--parameters names "A" twice/,
       [ "--tags", "team" ] => /--tags takes KEY=VALUE pairs/,
+      [ "--notification-arns", "arn:aws:sqs:eu-west-1:111122223333:Queue" ] => /is not a valid arn for an SNS topic/,
       [ "--outputs-file", "nowhere/outputs.json" ] => %r{The directory of --outputs-file does not exist: .*/nowhere},
       [ "--profile=" ] => /--profile must not be empty/,
       [ "--account=" ] => /--account must not be empty/,

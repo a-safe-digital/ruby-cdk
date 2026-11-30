@@ -7,7 +7,9 @@ module RubyCdk
     Event = Struct.new(:resource_status, :logical_id, :resource_type, :status_reason, :timestamp, keyword_init: true)
     StackResource = Struct.new(:logical_id, :status, :physical_id, keyword_init: true)
     Identity = Struct.new(:account, :region, :arn, keyword_init: true)
-    StackInfo = Struct.new(:name, :id, :status, :outputs, :termination_protection, keyword_init: true)
+    # notification_arns is what the stack carries as its NotificationARNs; []
+    # when it carries none.
+    StackInfo = Struct.new(:name, :id, :status, :outputs, :termination_protection, :notification_arns, keyword_init: true)
     ListedStack = Struct.new(:name, :id, :status, keyword_init: true)
 
     # What stack_state answers.
@@ -132,9 +134,11 @@ module RubyCdk
       # template is the JSON text of the template, sent inline; template_url,
       # when given, is the URL of the template placed in the bucket, and
       # template is nil then: CloudFormation takes one or the other, never
-      # both (architecture §8).
+      # both (architecture §8). notification_arns, when given, is the SNS
+      # topic ARNs of the request's NotificationARNs; nil leaves the field
+      # out, and whatever the stack carries stays.
       def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:, on_stack_failure: nil,
-        template_url: nil)
+        template_url: nil, notification_arns: nil)
         Kernel.raise NotImplementedError
       end
 
@@ -143,10 +147,12 @@ module RubyCdk
       # JSON text of the template, sent inline; template_url, when given, is
       # the URL of the template placed in the bucket, and template is nil
       # then: CloudFormation takes one or the other, never both (architecture
-      # §8) -- the same contract create_change_set carries. The template is
-      # the whole new one: CloudFormation updates what differs and needs the
-      # rest to know what to keep.
-      def update_stack(name, template:, parameters:, tags:, capabilities:, template_url: nil)
+      # §8) -- the same contract create_change_set carries, notification_arns
+      # included, which the CDK puts on its UpdateStack too
+      # (deploy-stack.ts, commonPrepareOptions). The template is the whole new
+      # one: CloudFormation updates what differs and needs the rest to know
+      # what to keep.
+      def update_stack(name, template:, parameters:, tags:, capabilities:, template_url: nil, notification_arns: nil)
         Kernel.raise NotImplementedError
       end
 

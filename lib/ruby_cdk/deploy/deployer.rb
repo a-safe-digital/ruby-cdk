@@ -11,10 +11,46 @@ require_relative "hotswap"
 
 module RubyCdk
   module Deploy
+    # The option checks the CDK makes when a deploy starts, before it asks
+    # CloudFormation for anything (cdk-toolkit.ts:2469-2475 and
+    # util/cloudformation.ts, in aws/aws-cdk-cli at
+    # f7c9dca95f440a076c2abd61b66b984624b8548e). The engine runs them where
+    # its options are built, and the command line builds its options before
+    # it builds a client: a bad value is a usage error and never a request.
+    module Checks
+      # validateSnsTopicArn: the five segments, the service, and one resource
+      # segment of letters, numbers, hyphens and underscores, in any case.
+      # Topics in every partition are taken.
+      SNS_PARTITION = /\Aaws(-[a-z]+)*\z/
+      SNS_REGION = /\A[a-z0-9-]+\z/
+      SNS_ACCOUNT = /\A[0-9]+\z/
+      SNS_RESOURCE = /\A[a-z0-9_-]+\z/i
+
+      module_function
+
+      # The ARNs of the SNS topics CloudFormation notifies, as they were
+      # given. nil is not given: the request carries no NotificationARNs, and
+      # whatever the stack has is left alone.
+      def notification_arns(arns)
+        return nil if arns.nil?
+
+        arns.each do |arn|
+          prefix, partition, service, region, account, *resource = arn.to_s.split(":")
+          valid = prefix == "arn" && SNS_PARTITION.match?(partition) && service == "sns" && SNS_REGION.match?(region) &&
+            SNS_ACCOUNT.match?(account) && resource.length == 1 && SNS_RESOURCE.match?(resource.first)
+          next if valid
+
+          Kernel.raise RubyCdk::UsageError, "Notification arn #{arn.inspect} is not a valid arn for an SNS topic. Nothing was deployed.\n" \
+            "Run the command again with ARNs of the form arn:PARTITION:sns:REGION:ACCOUNT:TOPIC."
+        end
+        arns
+      end
+    end
+
     # What a deploy or a destroy may do.
     class DeployOptions
       attr_reader :parameters, :tags, :yes, :no_execute, :on_failure, :no_rollback, :outputs_file, :account, :force, :profile,
-        :hotswap, :hotswap_fallback, :use_previous_parameters
+        :hotswap, :hotswap_fallback, :use_previous_parameters, :notification_arns
 
       # force deploys even when the template and the parameters are unchanged.
       # profile is the name of the credential profile; it is shown on the target
@@ -32,8 +68,15 @@ module RubyCdk
       # f7c9dca95f440a076c2abd61b66b984624b8548e); only the CDK's deployStack
       # call itself documents false (deploy-stack.ts:170-177), and every
       # caller passes the flag through.
+      #
+      # notification_arns is the CDK's --notification-arns: the SNS topics
+      # CloudFormation notifies, sent as NotificationARNs on the change set
+      # and on the direct update alike (deploy-stack.ts, commonPrepareOptions).
+      # nil is the flag not given: the field is not sent, and whatever the
+      # stack carries is left alone (cdk-toolkit.ts:2462-2466). What is given
+      # is validated as the CDK validates it (Checks).
       def initialize(parameters: {}, tags: {}, yes: false, no_execute: false, on_failure: :delete, no_rollback: false, outputs_file: nil, account: nil,
-        force: false, profile: nil, hotswap: false, hotswap_fallback: false, use_previous_parameters: true)
+        force: false, profile: nil, hotswap: false, hotswap_fallback: false, use_previous_parameters: true, notification_arns: nil)
         @parameters = parameters
         @tags = tags
         @yes = yes
@@ -47,6 +90,7 @@ module RubyCdk
         @hotswap = hotswap
         @hotswap_fallback = hotswap_fallback
         @use_previous_parameters = use_previous_parameters
+        @notification_arns = Checks.notification_arns(notification_arns)
       end
     end
 
@@ -272,7 +316,7 @@ module RubyCdk
         template_url = place_template(stack, template)
         begin
           client.update_stack(name, template: template_url ? nil : template, template_url: template_url,
-            parameters: parameters.api, tags: tags, capabilities: capabilities)
+            parameters: parameters.api, tags: tags, capabilities: capabilities, notification_arns: options.notification_arns)
         rescue RubyCdk::PreconditionError => e
           raise unless /No updates are to be performed\./.match?(e.message)
 
@@ -380,7 +424,7 @@ module RubyCdk
         change_set = change_set_with_rejection(name, nil, creating) do
           client.create_change_set(name, CHANGE_SET_NAME, template: template_url ? nil : template,
             change_set_type: creating ? :create : :update, parameters: parameters.api, tags: tags, capabilities: capabilities,
-            on_stack_failure: creating ? on_failure : nil, template_url: template_url)
+            on_stack_failure: creating ? on_failure : nil, template_url: template_url, notification_arns: options.notification_arns)
         end
         change_set = wait_for_change_set(name, change_set.id)
 
@@ -644,10 +688,22 @@ module RubyCdk
         deployed = JSON.parse(client.get_template(info.id || name).to_s)
         return false unless deployed == body
         return false if parameters.changes?(deployed_parameters)
+        return false unless same_notification_arns?(info, options)
 
         tag_pairs(client.stack_tags(info.id || name)) == tag_pairs(tags)
       rescue JSON::ParserError, TypeError
         false
+      end
+
+      # The stack's notification ARNs against the ones asked for, as sets, as
+      # the CDK compares them (deploy-stack.ts:992-994 at
+      # f7c9dca95f440a076c2abd61b66b984624b8548e, arrayEquals): a deploy
+      # without the flag against a stack that has ARNs is a difference, and
+      # the change set is created.
+      def same_notification_arns?(info, options)
+        deployed = info&.notification_arns || []
+        asked = options.notification_arns || []
+        deployed.all? { |arn| asked.include?(arn) } && asked.all? { |arn| deployed.include?(arn) }
       end
 
       # --- change sets

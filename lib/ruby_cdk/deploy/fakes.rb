@@ -38,12 +38,12 @@ module RubyCdk
 
       # A stack as the fake keeps it.
       Record = Struct.new(:name, :id, :status, :template, :parameters, :tags, :outputs, :termination_protection, :events,
-        :resources, keyword_init: true)
+        :resources, :notification_arns, keyword_init: true)
 
       # A change set as the fake keeps it. empty marks one CloudFormation would
       # refuse: created for a stack whose template is already the new one.
       ChangeSetRecord = Struct.new(:id, :type, :template, :template_url, :parameters, :tags, :capabilities, :on_stack_failure,
-        :empty, keyword_init: true)
+        :notification_arns, :empty, keyword_init: true)
 
       # The CloudFormation port, scripted.
       class CfnClient
@@ -83,12 +83,13 @@ module RubyCdk
         # Registers a stack as CloudFormation describes it. Registering a name
         # again keeps its ID and its events.
         def stack(name, status: "CREATE_COMPLETE", template: nil, parameters: {}, tags: [], outputs: {}, termination_protection: false,
-          resources: [], id: nil)
+          resources: [], notification_arns: [], id: nil)
           old = lookup(name)
           @stacks[name] = Record.new(
             name: name, id: id || old&.id || "arn:aws:cloudformation:#{REGION}:#{ACCOUNT}:stack/#{name}/id-#{next_number}",
             status: status, template: template, parameters: parameters, tags: tags, outputs: outputs,
-            termination_protection: termination_protection, events: old&.events || [], resources: resources
+            termination_protection: termination_protection, events: old&.events || [], resources: resources,
+            notification_arns: notification_arns
           )
           self
         end
@@ -164,10 +165,10 @@ module RubyCdk
         end
 
         def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:,
-          on_stack_failure: nil, template_url: nil)
+          on_stack_failure: nil, template_url: nil, notification_arns: nil)
           scripted(:create_change_set, name, change_set_name, template: template, change_set_type: change_set_type,
             parameters: parameters, tags: tags, capabilities: capabilities, on_stack_failure: on_stack_failure,
-            template_url: template_url) do
+            template_url: template_url, notification_arns: notification_arns) do
             id = "arn:aws:cloudformation:#{REGION}:#{ACCOUNT}:changeSet/#{change_set_name}/#{next_number}"
             record = lookup(name)
             # CloudFormation refuses a change set that would change nothing: the
@@ -179,11 +180,12 @@ module RubyCdk
             # answer scripts it.
             new_parameters = pairs_of(parameters, record)
             unchanged = template_url.nil? && change_set_type == :update && record && record.template == template &&
-              new_parameters == (record.parameters || {}) && tags == (record.tags || [])
+              new_parameters == (record.parameters || {}) && tags == (record.tags || []) &&
+              same_notification_arns?(record, notification_arns)
             @change_sets[id] = ChangeSetRecord.new(id: id, type: change_set_type, template: template, template_url: template_url,
-              parameters: new_parameters, tags: tags, capabilities: capabilities,
-              on_stack_failure: on_stack_failure, empty: unchanged)
-            bring_into_review(name, template, parameters, tags) if change_set_type == :create
+              parameters: new_parameters, tags: tags, capabilities: capabilities, on_stack_failure: on_stack_failure,
+              notification_arns: notification_arns, empty: unchanged)
+            bring_into_review(name, template, parameters, tags, notification_arns) if change_set_type == :create
             ChangeSet.new(id: id)
           end
         end
@@ -193,9 +195,9 @@ module RubyCdk
         # of the refusal), so the fake refuses one whose template and
         # parameters and tags are already the stack's. A test that wants
         # another answer scripts it.
-        def update_stack(name, template:, parameters:, tags:, capabilities:, template_url: nil)
+        def update_stack(name, template:, parameters:, tags:, capabilities:, template_url: nil, notification_arns: nil)
           scripted(:update_stack, name, template: template, template_url: template_url, parameters: parameters,
-            tags: tags, capabilities: capabilities) do
+            tags: tags, capabilities: capabilities, notification_arns: notification_arns) do
             record = lookup(name)
             new_parameters = pairs_of(parameters, record)
             if template_url.nil? && record && record.template == template &&
@@ -206,6 +208,7 @@ module RubyCdk
             record.template = template if template
             record.parameters = new_parameters
             record.tags = tags
+            record.notification_arns = notification_arns || record.notification_arns
             record.status = "UPDATE_COMPLETE"
             nil
           end
@@ -245,6 +248,7 @@ module RubyCdk
               record.template = change_set.template
               record.parameters = change_set.parameters
               record.tags = change_set.tags
+              record.notification_arns = change_set.notification_arns || record.notification_arns
               record.status = @execute_result || (change_set.type == :create ? "CREATE_COMPLETE" : "UPDATE_COMPLETE")
             end
           end
@@ -324,18 +328,18 @@ module RubyCdk
         # in it yet, as in CloudFormation. A stack that does not exist, or was
         # deleted, comes into being with an ID of its own; one that is already
         # waiting in REVIEW_IN_PROGRESS keeps its ID and takes the new template.
-        def bring_into_review(name, template, parameters, tags)
+        def bring_into_review(name, template, parameters, tags, notification_arns)
           record = lookup(name)
           fresh = record.nil? || record.status == StackStatus::DELETED
           stack(name, status: "REVIEW_IN_PROGRESS", template: template, parameters: pairs_of(parameters, fresh ? nil : record),
-            tags: tags,
+            tags: tags, notification_arns: notification_arns || record&.notification_arns || [],
             id: fresh ? "arn:aws:cloudformation:#{REGION}:#{ACCOUNT}:stack/#{name}/id-#{next_number}" : nil,
             outputs: record&.outputs || {}, resources: record&.resources || [])
         end
 
         def info_of(record)
           StackInfo.new(name: record.name, id: record.id, status: record.status, outputs: record.outputs,
-            termination_protection: record.termination_protection)
+            termination_protection: record.termination_protection, notification_arns: record.notification_arns || [])
         end
 
         # The parameters of a change set as the stack keeps them: { key => value }.
@@ -350,6 +354,16 @@ module RubyCdk
               [ key, pair[:parameter_value] || pair["parameter_value"] ]
             end
           end.to_h
+        end
+
+        # Whether the change set's NotificationARNs are the stack's, as sets,
+        # the way the CDK's engine compares them before it skips a deploy
+        # (deploy-stack.ts, arrayEquals). A difference is a change CloudFormation
+        # would carry.
+        def same_notification_arns?(record, asked)
+          deployed = record&.notification_arns || []
+          asked = asked || []
+          deployed.all? { |arn| asked.include?(arn) } && asked.all? { |arn| deployed.include?(arn) }
         end
 
         def refuse_protected(record)

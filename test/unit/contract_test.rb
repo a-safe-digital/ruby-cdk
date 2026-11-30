@@ -101,7 +101,7 @@ class ContractTest < Minitest::Test
     assert_equal %i[resource_status logical_id resource_type status_reason timestamp], RubyCdk::Deploy::Event.members
     assert_equal %i[logical_id status physical_id], RubyCdk::Deploy::StackResource.members
     assert_equal %i[account region arn], RubyCdk::Deploy::Identity.members
-    assert_equal %i[name id status outputs termination_protection], RubyCdk::Deploy::StackInfo.members
+    assert_equal %i[name id status outputs termination_protection notification_arns], RubyCdk::Deploy::StackInfo.members
     assert_equal %i[name id status], RubyCdk::Deploy::ListedStack.members
     assert_equal %i[absent review stable rollback_complete rollback_failed busy], RubyCdk::Deploy::STACK_STATES
   end

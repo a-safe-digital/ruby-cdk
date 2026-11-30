@@ -46,7 +46,8 @@ class DeployFakesTest < Minitest::Test
 
     assert_equal :stable, client.stack_state("blog")
     assert_equal D::StackInfo.new(name: "blog", id: STACK_ID, status: "UPDATE_ROLLBACK_COMPLETE",
-      outputs: { "Url" => "https://example.invalid" }, termination_protection: true), client.stack_info("blog")
+      outputs: { "Url" => "https://example.invalid" }, termination_protection: true, notification_arns: []),
+      client.stack_info("blog")
     assert_equal TEMPLATE, client.get_template("blog")
     assert_equal({ "Env" => "prod" }, client.stack_parameters("blog"))
     assert_equal [ { key: "Team", value: "a" } ], client.stack_tags("blog")

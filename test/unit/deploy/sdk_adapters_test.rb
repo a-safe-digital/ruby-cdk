@@ -246,7 +246,7 @@ class SdkAdaptersTest < Minitest::Test
 
     assert_equal :stable, cfn.stack_state("blog")
     assert_equal RubyCdk::Deploy::StackInfo.new(name: "blog", id: STACK_ID, status: "CREATE_COMPLETE",
-      outputs: { "Url" => "https://example.invalid" }, termination_protection: true), cfn.stack_info("blog")
+      outputs: { "Url" => "https://example.invalid" }, termination_protection: true, notification_arns: []), cfn.stack_info("blog")
     assert_equal({ "Env" => "prod" }, cfn.stack_parameters("blog"))
     assert_equal [ { key: "Team", value: "a" } ], cfn.stack_tags("blog")
   end
@@ -368,6 +368,34 @@ class SdkAdaptersTest < Minitest::Test
     request = sent(cfn, :create_change_set)
     assert_equal url, request[:template_url]
     refute request.key?(:template_body), "CloudFormation takes one of the two, never both"
+  end
+
+  def test_notification_arns_go_on_the_change_set_and_are_left_out_when_not_given
+    cfn.raw.stub_responses(:create_change_set, { id: CHANGE_SET_ID, stack_id: STACK_ID })
+    arns = [ "arn:aws:sns:eu-west-1:#{ACCOUNT}:Topic" ]
+
+    cfn.create_change_set("blog", "cs", template: "{}", change_set_type: :create, parameters: [], tags: [], capabilities: [],
+      notification_arns: arns)
+    assert_equal arns, sent(cfn, :create_change_set)[:notification_arns]
+
+    cfn.create_change_set("blog", "cs", template: "{}", change_set_type: :create, parameters: [], tags: [], capabilities: [],
+      notification_arns: nil)
+    refute sent(cfn, :create_change_set).key?(:notification_arns), "nil is the field not given: the stack's own stay"
+  end
+
+  def test_notification_arns_go_on_the_direct_update_too
+    cfn.raw.stub_responses(:update_stack, { stack_id: STACK_ID })
+    arns = [ "arn:aws:sns:eu-west-1:#{ACCOUNT}:Topic" ]
+
+    cfn.update_stack("blog", template: "{}", parameters: [], tags: [], capabilities: [], notification_arns: arns)
+
+    assert_equal arns, sent(cfn, :update_stack)[:notification_arns]
+  end
+
+  def test_a_stack_s_description_carries_its_notification_arns
+    stub_stack(notification_arns: [ "arn:aws:sns:eu-west-1:#{ACCOUNT}:Topic" ])
+
+    assert_equal [ "arn:aws:sns:eu-west-1:#{ACCOUNT}:Topic" ], cfn.stack_info("blog").notification_arns
   end
 
   # --- the direct update of --hotswap
