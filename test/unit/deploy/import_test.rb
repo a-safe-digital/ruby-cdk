@@ -33,6 +33,19 @@ class DeployImportTest < Minitest::Test
 
   # --- what the change set carries
 
+  # The CLI passes its --change-set-name through nil when the flag is not
+  # given; the import holds its own default then, instead of sending the nil
+  # to CloudFormation (2026-12-01: the nil reached create_change_set's
+  # params and the real stack refused the request for the missing name).
+  def test_a_nil_change_set_name_takes_the_import_default
+    client.stack("import-me", status: "UPDATE_COMPLETE", template: START)
+    result = run_import(change_set_name: nil)
+
+    assert_equal :deployed, result.outcome
+    assert_equal D::Deployer::IMPORT_CHANGE_SET_NAME, client.calls_to(:create_change_set).first.args[1],
+      "the default name reached the change set"
+  end
+
   def test_the_change_set_is_an_import_carrying_the_resources
     client.stack("import-me", status: "UPDATE_COMPLETE", template: START)
     result = run_import

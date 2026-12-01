@@ -593,6 +593,11 @@ module RubyCdk
       # (importer.ts:451); a logical id the template does not hold is
       # refused before any request.
       def import(stack:, template:, resources:, identity:, options:, change_set_name: IMPORT_CHANGE_SET_NAME)
+        # The CLI passes its --change-set-name option through, nil included;
+        # the import holds its own default then, as deploy's does at its call
+        # site (cli/import.rb, 2026-12-01: the nil reached create_change_set,
+        # and the SDK refused the request for the missing name).
+        change_set_name ||= IMPORT_CHANGE_SET_NAME
         name = stack.stack_name
         check_account(name, stack, identity, options)
 
