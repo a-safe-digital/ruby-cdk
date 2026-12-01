@@ -25,6 +25,7 @@ require_relative "cli/lookup"
 require_relative "cli/new"
 require_relative "cli/operation"
 require_relative "cli/bootstrap"
+require_relative "cli/watch"
 require_relative "cli/report"
 
 module RubyCdk
@@ -162,6 +163,29 @@ module RubyCdk
       desc: "Destroy only the stacks named, not the ones that depend on them"
     def destroy(*names)
       Cli::Operation.new(session, kind: :destroy).call(names)
+    end
+
+    desc "watch [STACK...]", "Watch the app's files, and synth and deploy again on each change, hotswapping by default"
+    method_option :all, type: :boolean, desc: "Watch and deploy every stack of the app, dependencies first"
+    method_option :exclusively, type: :boolean, aliases: "-e",
+      desc: "Deploy only the stacks named, not the ones they depend on"
+    method_option :parameters, type: :string,
+      desc: "Template parameters for each deploy, as KEY=VALUE pairs separated by commas"
+    method_option :tags, type: :string, desc: "Tags for the stacks, as KEY=VALUE pairs separated by commas"
+    method_option :previous_parameters, type: :boolean, default: true,
+      desc: "A parameter that is not named again keeps the value the stack was last deployed with. " \
+        "--no-previous-parameters: every parameter without a template default must be named on every deploy"
+    method_option :hotswap, type: :boolean,
+      desc: "Attempts to perform a 'hotswap' deployment on every change, but does not fall back to a full deployment " \
+        "if that is not possible. Instead, changes to any non-hotswappable properties are ignored. " \
+        "'true' by default, use --no-hotswap to turn off"
+    method_option :hotswap_fallback, type: :boolean,
+      desc: "Attempts to perform a 'hotswap' deployment on every change, which skips the change set and updates the " \
+        "stack directly, and falls back to a full deployment if that is not possible"
+    method_option :interval, type: :numeric, default: 1,
+      desc: "Seconds between two polls of the watched files"
+    def watch(*names)
+      Cli::Watch.run(session, names)
     end
 
     desc "diff [STACK...]", "Show what would change in each stack, against the template that is deployed"

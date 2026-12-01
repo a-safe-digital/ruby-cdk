@@ -22,7 +22,7 @@ module RubyCdk
         :long, :all, :exclusively, :execute, :on_failure, :parameters, :tags, :notification_arns,
         :rollback_trigger_alarm_arns, :monitoring_time_minutes, :import_existing_resources, :outputs_file,
         :previous_parameters, :no_validate, :strict_types, :deployer, :fail, :fail_on, :security_only, :hotswap,
-        :hotswap_fallback)
+        :hotswap_fallback, :interval)
 
       # Thor's options as Options.
       def self.options_from(given)
@@ -221,6 +221,43 @@ module RubyCdk
         )
       end
 
+      # What the engine is given for each deploy of the watch loop. The mode is
+      # the CDK's determineHotswapMode with watch: true (cli.ts:999-1021 in
+      # aws-cdk-cli at f7c9dca95f440a076c2abd61b66b984624b8548e): neither flag
+      # is HOTSWAP_ONLY -- the hotswap by default the watch is for; --no-hotswap
+      # is FULL_DEPLOYMENT; --hotswap-fallback is FALL_BACK; the pair is
+      # refused, as for deploy. The deploy never asks: the CDK's watch deploy is
+      # built with RequireApproval.NEVER (cdk-toolkit.ts:1535), and a loop that
+      # stops to ask is not a watch.
+      def watch_deploy_options
+        check_hotswap_flags
+        hotswap, fallback = watch_hotswap_flags
+        Deploy::DeployOptions.new(
+          parameters: Pairs.parse(options.parameters, option: "--parameters", command:),
+          tags: Pairs.parse(options.tags, option: "--tags", command:),
+          yes: true,
+          force: !!options.force,
+          account: options.account,
+          profile: options.profile,
+          hotswap: hotswap,
+          hotswap_fallback: fallback,
+          use_previous_parameters: options.previous_parameters != false
+        )
+      end
+
+      # The next synthesis of the watch loop: the app file is loaded again and
+      # the manifest answered fresh, the way the CDK's watch re-produces the
+      # assembly on every iteration but the first (toolkit.ts:1199-1207). The
+      # memoized app and manifest are replaced, so stacks, templates and the
+      # synthesis-time line read what this iteration built. An app file broken
+      # mid-edit is reported at its line, like a first load's is.
+      def reiterate
+        App.reset!
+        @app = nil
+        @manifest = nil
+        manifest
+      end
+
       # The engine's output object, on the session's streams.
       def output
         @output ||=
@@ -244,6 +281,19 @@ module RubyCdk
 
       raise Usage.new("Can not supply both --hotswap and --hotswap-fallback at the same time",
         next_step: "Run `ruby-cdk #{command}` again with only one of the two flags.")
+    end
+
+    # The hotswap pair of the watch, as determineHotswapMode sorts it with
+    # watch: true (cli.ts:999-1021 in aws-cdk-cli at
+    # f7c9dca95f440a076c2abd61b66b984624b8548e): neither flag is HOTSWAP_ONLY,
+    # a false among them is FULL_DEPLOYMENT, and of the truths the fallback
+    # wins. The pair both true was refused above.
+    def watch_hotswap_flags
+      given = [ options.hotswap, options.hotswap_fallback ]
+      return [ true, false ] if given.all?(&:nil?)
+      return [ false, false ] if given.none?
+
+      options.hotswap ? [ true, false ] : [ true, true ]
     end
 
       def clock

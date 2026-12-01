@@ -52,6 +52,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `--json` emits one structured JSON object per stack on standard output. The
   CDK's three drift test suites are ported (`test/cdk/cli/drift_test.rb`: 35
   cases in the origins, 33 ported).
+- **`ruby-cdk watch`, the CDK's development loop** (read at
+  f7c9dca95f440a076c2abd61b66b984624b8548e, cdk-toolkit.ts:828-903 and
+  toolkit-lib toolkit.ts:1283-1467). One synthesis and deploy up front —
+  reusing the startup synthesis, as the CDK reuses its startup assembly —
+  then the watched files are polled, and every change synthesizes and deploys
+  again, hotswapping by default (the CDK's `determineHotswapMode` with watch:
+  true: neither flag is HOTSWAP_ONLY, `--no-hotswap` is FULL_DEPLOYMENT,
+  `--hotswap-fallback` is FALL_BACK, the pair is refused). The inner deploy
+  goes through the same engine, clients and options as `deploy`, and never
+  asks: `yes: true`, the CDK's `RequireApproval.NEVER`
+  (cdk-toolkit.ts:1533). What is watched is the app file and every asset
+  source directory the manifest records, the synthesis out directory and
+  hidden files left out — the two exclusions the CDK always adds itself
+  (toolkit.ts:1335, 1338) — re-derived after every synthesis, so an asset an
+  edit adds joins the watched set. A failing deploy and an app file broken
+  mid-edit are reported and watched through (the CDK's `invokeSafe`,
+  toolkit.ts:1384-1396, and `invokeDeployFromWatch`'s catch,
+  cdk-toolkit.ts:1546-1549); only the startup synthesis and the option checks
+  are fatal. A change the fast path refuses is reported and ignored, and the
+  loop goes on. The lines are the CDK's own, with this tool's command named:
+  the observed files (cdk-toolkit.ts:891), the first deploy ("Triggering
+  initial 'cdk deploy'", 883), a detected change with its type — add, change,
+  unlink (893) — and the queued deploy for changes that arrived during one
+  ("Detected file changes during deployment. Invoking 'cdk deploy' again",
+  856). Two things are this tool's own, recorded here: the loop polls mtimes
+  in process, starting no watcher and no process (architecture section 8),
+  where the CDK's watcher is chokidar, event driven — so `--interval
+  SECONDS` (default 1) is a flag of ours, one the CDK does not take; and the
+  CDK's include/exclude globs from cdk.json have nothing to live in here, so
+  the file set is the derivation above. 21 tests, in process, with the sleep
+  faked and the changes scripted into temporary directories
+  (test/unit/cli/watch_test.rb).
 - **The three change-set options the architecture listed as not in this
   version, and the template URL.** `deploy --notification-arns ARN[,ARN]`
   sends the SNS topics as `NotificationARNs` on the change set and the direct

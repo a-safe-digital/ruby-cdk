@@ -166,6 +166,14 @@ Yes executes the change set and follows the operation, printing each event as it
 
 A hotswap puts the stack outside what CloudFormation last deployed (drift); the next ordinary deploy brings it back in line. Do not use either flag on a production stack.
 
+**The development loop.** `bundle exec ruby-cdk watch` is the CDK's `cdk watch`: it synthesizes and deploys once up front, then polls the app's files and, on a change, synthesizes and deploys again — hotswapping by default — until you interrupt it. It takes the stack selection `deploy` takes (`--all`, `-e/--exclusively`), the deploy flags the inner deploy uses (`--parameters`, `--tags`, `--force`, and the global `--profile`, `--region`, `--account`), and `--hotswap` / `--no-hotswap` / `--hotswap-fallback` (`--hotswap` is on by default; `--no-hotswap` deploys every change through a change set). What is watched is the app file and every asset source directory the manifest records — the synthesis output directory and hidden files are left out, as the CDK's watch leaves its own out — and a deploy that fails, like an app file broken mid-edit, is printed and watched through: the next change tries again. The inner deploy never asks (`--yes` is the watch's): the CDK's watch deploy is built with `RequireApproval.NEVER`, and a loop that stops to ask is not a watch. A change the fast path refuses is reported and ignored, and the watch goes on. The poll runs every `--interval SECONDS` (one second by default) — this flag is this tool's own: the CDK's watcher is a native file watcher, and ours polls in process, starting no watcher of its own. The loop prints the CDK's own lines:
+
+    'watch' is observing the file '/path/to/cdk.rb' for changes
+    Triggering initial 'ruby-cdk deploy'
+    Detected change to '/path/to/cdk.rb' (type: change). Triggering 'ruby-cdk deploy'
+
+
+
 **Preview a deploy.** `bundle exec ruby-cdk diff` compares each stack's synthesized template with the one CloudFormation holds: per resource and per changed property path, the properties whose change replaces the resource marked as such, and the security view — the IAM statements a deployment adds or takes away. It reads the deployed template and writes nothing. The command exits 0 whether or not there are differences; these options decide otherwise, as the CDK's do:
 
 - `--fail` — exit 1 when a stack differs.
@@ -294,7 +302,7 @@ That test runs:
 
 Works today:
 
-- `ruby-cdk synth`, `validate`, `ls`, `diff`, `drift`, `deploy`, `destroy`, `new`, `bootstrap` (`ruby-cdk help COMMAND` for each). `new PROJECT` scaffolds an app: `cdk.rb`, one stack with one private bucket, a Gemfile, `.gitattributes` and `.gitignore`.
+- `ruby-cdk synth`, `validate`, `ls`, `diff`, `drift`, `deploy`, `destroy`, `watch`, `new`, `bootstrap` (`ruby-cdk help COMMAND` for each). `new PROJECT` scaffolds an app: `cdk.rb`, one stack with one private bucket, a Gemfile, `.gitattributes` and `.gitignore`.
 - Schema-backed synthesis with the normalizer and rules V1–V23.
 - File assets with content hashing, zipping at deploy, and the bootstrap bucket; templates above 51,200 bytes deploy by URL.
 - The nag rule pack — seventeen security rules over every example's synthesized template, run with `rake nag`, suppressed per resource or in `.ruby-cdk/nag.yml`.
