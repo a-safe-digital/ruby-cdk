@@ -17,6 +17,10 @@ module RubyCdk
       # A stack operation can run for hours. This is the longest the engine follows one.
       OPERATION_LIMIT = 4 * 60 * 60
 
+      # Drift detection runs on CloudFormation's side; this is the longest the
+      # engine waits for one (the CDK's maxWaitForDrift, api/drift/drift.ts:81).
+      DRIFT_LIMIT = 300
+
       attr_reader :limit
 
       # sleep is called with a number of seconds.
@@ -36,6 +40,12 @@ module RubyCdk
 
       def self.operation
         new(interval: 2, factor: 1.5, max_interval: 10, limit: OPERATION_LIMIT)
+      end
+
+      # The CDK's drift wait: a fixed two seconds between status reads
+      # (api/drift/drift.ts:83), five minutes all told.
+      def self.drift
+        new(interval: 2, factor: 1, max_interval: 2, limit: DRIFT_LIMIT)
       end
 
       # For tests, which script every answer: it never really waits, and it still

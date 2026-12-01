@@ -882,4 +882,98 @@ class SdkAdaptersTest < Minitest::Test
       end
     end
   end
+
+  # --- drift detection
+
+  def test_detect_stack_drift_sends_stack_name_and_answers_detection_id
+    cfn.raw.stub_responses(:detect_stack_drift, { stack_drift_detection_id: "drift-id-1" })
+
+    assert_equal "drift-id-1", cfn.detect_stack_drift("blog")
+    assert_equal({ stack_name: "blog" }, sent(cfn, :detect_stack_drift))
+  end
+
+  def test_describe_stack_drift_detection_status_maps_the_response
+    cfn.raw.stub_responses(:describe_stack_drift_detection_status, {
+      stack_id: STACK_ID,
+      stack_drift_detection_id: "drift-id-1",
+      detection_status: "DETECTION_COMPLETE",
+      stack_drift_status: "DRIFTED",
+      detection_status_reason: "1 resource drifted",
+      timestamp: Time.utc(2026, 1, 1)
+    })
+
+    status = cfn.describe_stack_drift_detection_status("drift-id-1")
+
+    assert_equal({ stack_drift_detection_id: "drift-id-1" }, sent(cfn, :describe_stack_drift_detection_status))
+    assert_equal "DETECTION_COMPLETE", status.detection_status
+    assert_equal "DRIFTED", status.stack_drift_status
+    assert_equal "1 resource drifted", status.status_reason
+  end
+
+  def test_describe_stack_resource_drifts_pages_through_empty_intermediate_pages_and_maps_differences
+    now = Time.utc(2026, 1, 1)
+    cfn.raw.stub_responses(:describe_stack_resource_drifts, [
+      {
+        stack_resource_drifts: [
+          {
+            stack_id: STACK_ID,
+            logical_resource_id: "Bucket",
+            physical_resource_id: "my-bucket",
+            resource_type: "AWS::S3::Bucket",
+            stack_resource_drift_status: "MODIFIED",
+            property_differences: [
+              { property_path: "/BucketName", expected_value: "old", actual_value: "new", difference_type: "NOT_EQUAL" }
+            ],
+            timestamp: now
+          }
+        ],
+        next_token: "page-2"
+      },
+      {
+        stack_resource_drifts: [],
+        next_token: "page-3"
+      },
+      {
+        stack_resource_drifts: [
+          {
+            stack_id: STACK_ID,
+            logical_resource_id: "Role",
+            physical_resource_id: "my-role",
+            resource_type: "AWS::IAM::Role",
+            stack_resource_drift_status: "UNKNOWN",
+            drift_status_reason: "AccessDenied",
+            timestamp: now
+          }
+        ]
+      }
+    ])
+
+    drifts = cfn.describe_stack_resource_drifts("blog")
+
+    requests = cfn.raw.api_requests.select { |request| request[:operation_name] == :describe_stack_resource_drifts }
+    assert_equal [
+      { stack_name: "blog" },
+      { stack_name: "blog", next_token: "page-2" },
+      { stack_name: "blog", next_token: "page-3" }
+    ], requests.map { |request| request[:params] }
+
+    assert_equal %w[Bucket Role], drifts.map(&:logical_id)
+    assert_equal "MODIFIED", drifts.first.status
+    assert_equal "/BucketName", drifts.first.property_differences.first.property_path
+    assert_equal "old", drifts.first.property_differences.first.expected_value
+    assert_equal "new", drifts.first.property_differences.first.actual_value
+    assert_equal "NOT_EQUAL", drifts.first.property_differences.first.difference_type
+    assert_equal "UNKNOWN", drifts.last.status
+    assert_equal "AccessDenied", drifts.last.status_reason
+  end
+
+  def test_describe_stack_resource_drifts_propagates_errors_from_later_pages
+    cfn.raw.stub_responses(:describe_stack_resource_drifts, [
+      { stack_resource_drifts: [], next_token: "page-2" },
+      answered(ValidationError, "Throttling on page 2")
+    ])
+
+    error = assert_raises(RubyCdk::PreconditionError) { cfn.describe_stack_resource_drifts("blog") }
+    assert_match(/Throttling on page 2/, error.message)
+  end
 end

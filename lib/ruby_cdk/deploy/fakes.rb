@@ -65,6 +65,8 @@ module RubyCdk
           @calls = []
           @change_sets = {}
           @executions = []
+          @drifts = {}
+          @drifts_by_detection_id = {}
           @tick = 0
           @execute_result = nil
         end
@@ -109,6 +111,21 @@ module RubyCdk
         # default: CREATE_COMPLETE for a creation, UPDATE_COMPLETE for an update.
         def execute_result(status)
           @execute_result = status
+          self
+        end
+
+        # Registers a stack's drift answers. detection_id is what
+        # detect_stack_drift answers; statuses are what
+        # describe_stack_drift_detection_status answers, consumed in order with
+        # the last repeating, which is what a poll needs -- hashes of the fields
+        # of DriftDetectionStatus; resources are what
+        # describe_stack_resource_drifts answers, hashes of the fields of
+        # ResourceDrift. A stack registered without one gets the defaults: an
+        # ID of its own, a completed detection, no drift.
+        def drift(name, detection_id: "drift-detection-#{next_number}",
+          statuses: [ { detection_status: "DETECTION_COMPLETE" } ], resources: [])
+          stack(name) unless lookup(name)
+          record_drift(name, detection_id, statuses, resources)
           self
         end
 
@@ -310,6 +327,45 @@ module RubyCdk
           scripted(:operation_events, name, change_set_id) { [] }
         end
 
+        def detect_stack_drift(name_or_id)
+          scripted(:detect_stack_drift, name_or_id) do
+            record = lookup(name_or_id)
+            unless record
+              raise RubyCdk::PreconditionError, "ValidationError: Stack #{name_or_id} does not exist"
+            end
+
+            drift_entry(record).fetch(:detection_id)
+          end
+        end
+
+        def describe_stack_drift_detection_status(detection_id)
+          scripted(:describe_stack_drift_detection_status, detection_id) do
+            entry = @drifts_by_detection_id[detection_id]
+            unless entry
+              raise RubyCdk::PreconditionError, "ValidationError: There is no drift detection #{detection_id}"
+            end
+
+            answers = entry[:statuses]
+            answer = answers[entry[:taken]] || answers.last
+            entry[:taken] += 1
+            answer.is_a?(Hash) ? DriftDetectionStatus.new(**answer) : answer
+          end
+        end
+
+        def describe_stack_resource_drifts(name_or_id)
+          scripted(:describe_stack_resource_drifts, name_or_id) do
+            record = lookup(name_or_id)
+            unless record
+              raise RubyCdk::PreconditionError, "ValidationError: Stack #{name_or_id} does not exist"
+            end
+
+            entry = drift_entry(record)
+            return nil if entry[:resources].nil?
+
+            entry[:resources].map { |resource| resource_drift_of(resource) }
+          end
+        end
+
         private
 
         # Records the call, answers from the script when there is one, and
@@ -317,7 +373,7 @@ module RubyCdk
         def scripted(operation, *args, **kwargs)
           @calls << Call.new(operation: operation, args: args, kwargs: kwargs)
           queue = @scripts[operation]
-          if queue.any?
+          unless queue.empty?
             answer = queue.length > 1 ? queue.shift : queue.first
             raise answer if answer.is_a?(Exception)
             return answer.call(Call.new(operation: operation, args: args, kwargs: kwargs)) if answer.respond_to?(:call)
@@ -329,6 +385,36 @@ module RubyCdk
 
         def lookup(name_or_id)
           @stacks.each_value.find { |record| record.name == name_or_id || record.id == name_or_id }
+        end
+
+        # The drift entry of a stack's record, made when first asked for.
+        def drift_entry(record)
+          @drifts[record.name] ||= record_drift(record.name, "drift-detection-#{next_number}",
+            [ { detection_status: "DETECTION_COMPLETE" } ], [])
+        end
+
+        def record_drift(name, detection_id, statuses, resources)
+          entry = { detection_id: detection_id, statuses: statuses, taken: 0, resources: resources }
+          @drifts[name] = entry
+          @drifts_by_detection_id[detection_id] = entry
+        end
+
+        # A drift record as the port describes it: the hash a test wrote, or one
+        # already built. A record without a status is in sync, which is the
+        # answer a plain detection gives.
+        def resource_drift_of(resource)
+          return resource if resource.is_a?(ResourceDrift)
+
+          ResourceDrift.new(
+            logical_id: resource[:logical_id],
+            physical_id: resource[:physical_id],
+            resource_type: resource[:resource_type],
+            status: resource[:status] || "IN_SYNC",
+            status_reason: resource[:status_reason],
+            property_differences: (resource[:property_differences] || []).map do |difference|
+              difference.is_a?(PropertyDifference) ? difference : PropertyDifference.new(**difference)
+            end
+          )
         end
 
         # A CREATE change set is what brings a stack into existence, with nothing

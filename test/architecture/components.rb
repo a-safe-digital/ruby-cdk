@@ -50,7 +50,7 @@ module Architecture
       purpose: "File assets: the manifest hash, the deterministic zip, the record, the builder and the upload through the object-store port. It adds Stack#asset to the tree; the tree never names it."),
     Component.new(name: :deploy, layer: 2, entry: "ruby_cdk/deploy", depends_on: %i[errors ports diff], gems: [],
       paths: %w[ruby_cdk/deploy.rb ruby_cdk/deploy/errors.rb ruby_cdk/deploy/poller.rb ruby_cdk/deploy/capabilities.rb ruby_cdk/deploy/parameters.rb
-        ruby_cdk/deploy/deployer.rb ruby_cdk/deploy/hotswap.rb ruby_cdk/deploy/states.rb ruby_cdk/deploy/fakes.rb ruby_cdk/deploy/output],
+        ruby_cdk/deploy/deployer.rb ruby_cdk/deploy/hotswap.rb ruby_cdk/deploy/drift.rb ruby_cdk/deploy/states.rb ruby_cdk/deploy/fakes.rb ruby_cdk/deploy/output],
       purpose: "The engine: the six stack states, deploy and destroy through the ports, the scriptable fakes. The hotswap evaluation reads the per-path changes the diff component computes, as the CDK's hotswap module is built on its diff library."),
     Component.new(name: :validation, layer: 2, entry: "ruby_cdk/schema/validator", depends_on: %i[errors values schema], gems: [],
       paths: %w[ruby_cdk/schema/normalizer.rb ruby_cdk/schema/validator.rb ruby_cdk/schema/validator],

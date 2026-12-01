@@ -45,6 +45,10 @@ module RubyCdk
     # Exit 1. A wait reached its overall limit.
     class WaitTimedOut < RubyCdk::PreconditionError; end
 
+    # Exit 1. CloudFormation could not finish detecting a stack's drift, or the
+    # detection did not finish within the limit.
+    class DriftDetectionFailed < RubyCdk::PreconditionError; end
+
     # Exit 1. --no-rollback was given for an update whose change set replaces a
     # resource: a replaced resource cannot be recovered when there is no
     # rollback to restore it from.

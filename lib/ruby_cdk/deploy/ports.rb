@@ -31,6 +31,22 @@ module RubyCdk
     # monitoring_time_in_minutes may be nil, which is the field not given.
     RollbackConfiguration = Struct.new(:triggers, :monitoring_time_in_minutes, keyword_init: true)
 
+    # One property CloudFormation found different on a drifted resource, as
+    # DescribeStackResourceDrifts carries it. difference_type is the AWS word:
+    # ADD, REMOVE or NOT_EQUAL.
+    PropertyDifference = Struct.new(:property_path, :expected_value, :actual_value, :difference_type, keyword_init: true)
+
+    # One resource of a stack, as drift detection described it. status is the
+    # AWS word: IN_SYNC, MODIFIED, DELETED, NOT_CHECKED or UNKNOWN.
+    ResourceDrift = Struct.new(:logical_id, :physical_id, :resource_type, :status, :status_reason, :property_differences,
+      keyword_init: true)
+
+    # What drift detection answers while it runs and when it is done.
+    # detection_status is DETECTION_IN_PROGRESS, DETECTION_COMPLETE or
+    # DETECTION_FAILED; stack_drift_status is the stack's own word (IN_SYNC,
+    # DRIFTED, UNKNOWN) and is set only once the detection is complete.
+    DriftDetectionStatus = Struct.new(:detection_status, :stack_drift_status, :status_reason, keyword_init: true)
+
     # What stack_state answers.
     #
     #   :absent            no such stack, or DELETE_COMPLETE: create it
@@ -229,6 +245,27 @@ module RubyCdk
       # set that failed to be created. NotImplementedError, or any error, means
       # they cannot be read; the engine then reports the reason alone.
       def operation_events(name, change_set_id)
+        Kernel.raise NotImplementedError
+      end
+
+      # Asks CloudFormation to start detecting the drift of a stack, and
+      # answers the ID the detection runs under. The detection runs on
+      # CloudFormation's side; describe_stack_drift_detection_status follows it.
+      def detect_stack_drift(name_or_id)
+        Kernel.raise NotImplementedError
+      end
+
+      # Where the detection that detection_id names has got to. Called until it
+      # answers DETECTION_COMPLETE, or DETECTION_FAILED, which is the end of it.
+      def describe_stack_drift_detection_status(detection_id)
+        Kernel.raise NotImplementedError
+      end
+
+      # The drift of every resource of the stack, from the last completed
+      # detection. Every page, so the list is never truncated: a truncated one
+      # would read as resources unchecked, not as resources drifted. nil when
+      # CloudFormation holds no drift results for the stack.
+      def describe_stack_resource_drifts(name_or_id)
         Kernel.raise NotImplementedError
       end
     end

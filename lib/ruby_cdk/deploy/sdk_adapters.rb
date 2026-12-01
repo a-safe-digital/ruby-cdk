@@ -479,6 +479,58 @@ module RubyCdk
           end
         end
 
+        # Starts the drift detection of a stack and answers its ID
+        # (DetectStackDrift, as the CDK's detectStackDrift calls it,
+        # api/drift/drift.ts:22).
+        def detect_stack_drift(name_or_id)
+          Sdk.request { @raw.detect_stack_drift(stack_name: name_or_id) }.stack_drift_detection_id
+        end
+
+        # Where a drift detection has got to (DescribeStackDriftDetectionStatus,
+        # api/drift/drift.ts:88-90).
+        def describe_stack_drift_detection_status(detection_id)
+          response = Sdk.request { @raw.describe_stack_drift_detection_status(stack_drift_detection_id: detection_id) }
+          DriftDetectionStatus.new(
+            detection_status: response.detection_status,
+            stack_drift_status: response.stack_drift_status,
+            status_reason: response.detection_status_reason
+          )
+        end
+
+        # Every page of the stack's resource drifts, so that the list is never
+        # truncated (DescribeStackResourceDrifts, api/drift/drift.ts:42-54): a
+        # page cut short would read as resources unchecked, and `--fail` would
+        # pass on a drifted resource. nil when CloudFormation holds no list.
+        def describe_stack_resource_drifts(name_or_id)
+          response = Sdk.request { @raw.describe_stack_resource_drifts(stack_name: name_or_id) }
+          return nil if response.stack_resource_drifts.nil? && response.next_token.nil?
+
+          drifts = []
+          loop do
+            drifts.concat(response.stack_resource_drifts || [])
+            break unless response.next_token
+
+            response = Sdk.request { @raw.describe_stack_resource_drifts(stack_name: name_or_id, next_token: response.next_token) }
+          end
+          drifts.map do |drift|
+            ResourceDrift.new(
+              logical_id: drift.logical_resource_id,
+              physical_id: drift.physical_resource_id,
+              resource_type: drift.resource_type,
+              status: drift.stack_resource_drift_status,
+              status_reason: drift.drift_status_reason,
+              property_differences: (drift.property_differences || []).map do |difference|
+                PropertyDifference.new(
+                  property_path: difference.property_path,
+                  expected_value: difference.expected_value,
+                  actual_value: difference.actual_value,
+                  difference_type: difference.difference_type
+                )
+              end
+            )
+          end
+        end
+
         private
 
         # The options of a client for this region and profile. STS gets the same

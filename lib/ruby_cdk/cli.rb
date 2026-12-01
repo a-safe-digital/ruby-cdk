@@ -20,6 +20,7 @@ require_relative "cli/synth"
 require_relative "cli/list"
 require_relative "cli/validate"
 require_relative "cli/diff"
+require_relative "cli/drift"
 require_relative "cli/lookup"
 require_relative "cli/new"
 require_relative "cli/operation"
@@ -179,6 +180,16 @@ module RubyCdk
         "where the CDK guesses from service metadata and warns that it may miss some"
     def diff(*names)
       Cli::Diff.run(session, names)
+    end
+
+    desc "drift [STACK...]", "Detect drifts in the given CloudFormation stack(s)"
+    method_option :all, type: :boolean, desc: "Detect drift in every stack of the app, dependencies first"
+    method_option :exclusively, type: :boolean, aliases: "-e",
+      desc: "Detect drift only in the stacks named, not the ones they depend on"
+    method_option :fail, type: :boolean,
+      desc: "Fail with exit code 1 if drift is detected"
+    def drift(*names)
+      Cli::Drift.run(session, names)
     end
 
     desc "new PROJECT", "Create the directory PROJECT with the app scaffold: cdk.rb, one stack, the Gemfile and the git files"

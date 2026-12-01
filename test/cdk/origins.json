@@ -64,6 +64,17 @@
       "cases": 19,
       "counted": "2026-11-30"
     },
+    "test/cdk/cli/drift_test.rb": {
+      "repository": "aws/aws-cdk-cli",
+      "path": [
+        "packages/@aws-cdk/toolkit-lib/test/api/drift/drift.test.ts",
+        "packages/@aws-cdk/toolkit-lib/test/actions/drift.test.ts",
+        "packages/aws-cdk/test/commands/drift.test.ts"
+      ],
+      "commit": "f7c9dca95f440a076c2abd61b66b984624b8548e",
+      "cases": 35,
+      "counted": "2026-12-01"
+    },
     "test/cdk/cli/hotswap_test.rb": {
       "repository": "aws/aws-cdk-cli",
       "path": [

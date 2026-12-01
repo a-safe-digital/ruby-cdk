@@ -173,6 +173,8 @@ A hotswap puts the stack outside what CloudFormation last deployed (drift); the 
 - `--security-only` — the security view alone.
 - `--json` — one object per stack on standard output: the changes with their replacement facts, the security view, and the destructive changes.
 
+**Detect live drift.** `bundle exec ruby-cdk drift [STACK...]` runs CloudFormation drift detection on each selected stack (`DetectStackDrift`, polling `DescribeStackDriftDetectionStatus` until complete, then reading every page of `DescribeStackResourceDrifts`). It prints modified resources with their property differences, deleted resources, and the per-stack and overall drift counts on standard error; `--verbose` also shows in-sync resources, unchecked resources (template resources with no drift record or `UNKNOWN` status), and detection progress; `--quiet` omits clean stacks; `--json` writes one structured object per stack to standard output. As in the CDK, the command exits 0 even when drift is found unless `--fail` is passed, in which case any `MODIFIED` or `DELETED` resource exits 1 (`UNKNOWN` and unchecked resources do not fail it). Stack selection matches `deploy` and `diff` (`--all`, `-e/--exclusively`).
+
 `bundle exec ruby-cdk destroy` prints what the stack retains, then asks you to type the stack's name — a yes/no is not enough for an irreversible act — and deletes it. `--yes` skips the question; a termination-protected stack is refused.
 
 `examples/hello` is this same app kept by hand, with more commentary on what each line does, and the generated project's README carries the three commands with the notes a first deploy needs: where a stack without an `env` deploys, what deploy asks, and that an asset (`asset.zip`) needs a pinned env, because the bucket its zip lands in is named after the account and the region and synthesis never calls AWS to discover them.
@@ -292,7 +294,7 @@ That test runs:
 
 Works today:
 
-- `ruby-cdk synth`, `validate`, `ls`, `diff`, `deploy`, `destroy`, `new`, `bootstrap` (`ruby-cdk help COMMAND` for each). `new PROJECT` scaffolds an app: `cdk.rb`, one stack with one private bucket, a Gemfile, `.gitattributes` and `.gitignore`.
+- `ruby-cdk synth`, `validate`, `ls`, `diff`, `drift`, `deploy`, `destroy`, `new`, `bootstrap` (`ruby-cdk help COMMAND` for each). `new PROJECT` scaffolds an app: `cdk.rb`, one stack with one private bucket, a Gemfile, `.gitattributes` and `.gitignore`.
 - Schema-backed synthesis with the normalizer and rules V1–V23.
 - File assets with content hashing, zipping at deploy, and the bootstrap bucket; templates above 51,200 bytes deploy by URL.
 - The nag rule pack — seventeen security rules over every example's synthesized template, run with `rake nag`, suppressed per resource or in `.ruby-cdk/nag.yml`.

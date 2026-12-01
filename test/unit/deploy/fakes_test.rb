@@ -407,4 +407,37 @@ class DeployFakesTest < Minitest::Test
     refute out.confirm("blog")
     assert_equal false, D::Fakes::Output.new(approvals: "yes").ask("yes?"), "a string is not the boolean true"
   end
+
+  # --- drift
+
+  def test_drift_answers_scripted_statuses_and_resources_and_refuses_missing_stacks
+    client = D::Fakes::CfnClient.new
+    assert_raises(RubyCdk::PreconditionError) { client.detect_stack_drift("missing") }
+    assert_raises(RubyCdk::PreconditionError) { client.describe_stack_drift_detection_status("unknown-id") }
+    assert_raises(RubyCdk::PreconditionError) { client.describe_stack_resource_drifts("missing") }
+
+    client.drift("blog", detection_id: "det-1", statuses: [
+      { detection_status: "DETECTION_IN_PROGRESS" },
+      { detection_status: "DETECTION_COMPLETE", stack_drift_status: "DRIFTED" }
+    ], resources: [
+      {
+        logical_id: "Bucket", physical_id: "b-1", resource_type: "AWS::S3::Bucket", status: "MODIFIED",
+        property_differences: [ { property_path: "/BucketName", expected_value: "a", actual_value: "b", difference_type: "NOT_EQUAL" } ]
+      }
+    ])
+
+    id = client.detect_stack_drift("blog")
+    assert_equal "det-1", id
+    assert_equal "DETECTION_IN_PROGRESS", client.describe_stack_drift_detection_status(id).detection_status
+    assert_equal "DETECTION_COMPLETE", client.describe_stack_drift_detection_status(id).detection_status
+    assert_equal "DETECTION_COMPLETE", client.describe_stack_drift_detection_status(id).detection_status, "the last status repeats"
+
+    drifts = client.describe_stack_resource_drifts("blog")
+    assert_equal 1, drifts.length
+    assert_equal "Bucket", drifts.first.logical_id
+    assert_equal "/BucketName", drifts.first.property_differences.first.property_path
+
+    client.drift("unavailable", resources: nil)
+    assert_nil client.describe_stack_resource_drifts("unavailable")
+  end
 end

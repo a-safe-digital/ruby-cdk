@@ -35,6 +35,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the base one. 24 of the origins' 97 cases are ported
   (test/cdk/constructs/hosted_zone_test.rb: hosted-zone.test.ts,
   record-set.test.ts).
+- **`ruby-cdk drift [STACK...]` — stack drift detection against
+  CloudFormation.** Starts drift detection (`DetectStackDrift`), polls status
+  to completion (`DescribeStackDriftDetectionStatus`, 2 s interval, 5 min
+  limit), and reads every page of resource drifts
+  (`DescribeStackResourceDrifts`, never truncating across `NextToken`), matching
+  the CDK's drift action (`packages/@aws-cdk/toolkit-lib/lib/api/drift/drift.ts`,
+  `drift-formatter.ts`, `toolkit.ts:465-535`, and `packages/aws-cdk/lib/cli/cdk-toolkit.ts:654-661`,
+  read at `f7c9dca95f440a076c2abd61b66b984624b8548e`). Reports modified
+  resources with property-level diffs, deleted resources, and — under
+  `--verbose` — in-sync and unchecked resources (resources in the synthesized
+  template with no drift record or `UNKNOWN` status), ignoring
+  `AWS::CDK::Metadata`. Exits 0 unless `--fail` is passed and at least one
+  resource drifted (`MODIFIED` or `DELETED`). Uses deploy/diff stack selection
+  (`--all`, `-e/--exclusively`), prints human text on standard error, and under
+  `--json` emits one structured JSON object per stack on standard output. The
+  CDK's three drift test suites are ported (`test/cdk/cli/drift_test.rb`: 35
+  cases in the origins, 33 ported).
 - **The three change-set options the architecture listed as not in this
   version, and the template URL.** `deploy --notification-arns ARN[,ARN]`
   sends the SNS topics as `NotificationARNs` on the change set and the direct
