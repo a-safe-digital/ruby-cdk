@@ -8,7 +8,7 @@ Infrastructure as code in **pure Ruby**, in the style of the AWS CDK: define sta
 
 The AWS CDK's programming model, reimplemented in Ruby. Your app file creates one `RubyCdk::App`; stacks are classes with a `build` method that declares resources, parameters and outputs; synthesis turns the object tree into CloudFormation templates whose every byte is specified, and the `ruby-cdk` CLI deploys them through change sets. Properties are written with CloudFormation's names, or in `snake_case` — the keys are normalized against AWS's own resource schemas before anything is written.
 
-"Measured against the CDK" is a number, not a claim. The CDK's own test suites are ported and run in the default gate (`rake parity`): 2,425 cases, 785 of them ported, every ported case passing, and each of the others listed in a ported file's header with the reason it is not ported — every header's origin count held to the counted fact in `test/cdk/origins.json`, so the numbers are recountable, not remembered. The whole suite — 2,552 runs, 26,733 assertions — passes with no AWS credential reachable; the same gate keeps line coverage above 98% over a floor of 85%, and proves that every example synthesizes byte-identical output across two runs with different Ruby hash seeds.
+"Measured against the CDK" is a number, not a claim. The CDK's own test suites are ported and run in the default gate (`rake parity`): 2,445 cases, 803 of them ported, every ported case passing, and each of the others listed in a ported file's header with the reason it is not ported — every header's origin count held to the counted fact in `test/cdk/origins.json`, so the numbers are recountable, not remembered. The whole suite — 2,598 runs, 26,918 assertions — passes with no AWS credential reachable; the same gate keeps line coverage above 98% over a floor of 85%, and proves that every example synthesizes byte-identical output across two runs with different Ruby hash seeds.
 
 ## Install
 
@@ -311,7 +311,7 @@ That test runs:
 
 Works today:
 
-- `ruby-cdk synth`, `validate`, `ls`, `diff`, `drift`, `deploy`, `destroy`, `watch`, `new`, `bootstrap` (`ruby-cdk help COMMAND` for each). `new PROJECT` scaffolds an app: `cdk.rb`, one stack with one private bucket, a Gemfile, `.gitattributes` and `.gitignore`.
+- `ruby-cdk synth`, `validate`, `ls`, `diff`, `drift`, `deploy`, `destroy`, `import`, `watch`, `new`, `bootstrap`, `lookup` (`ruby-cdk help COMMAND` for each). `new PROJECT` scaffolds an app: `cdk.rb`, one stack with one private bucket, a Gemfile, `.gitattributes` and `.gitignore`.
 - Schema-backed synthesis with the normalizer and rules V1–V23.
 - File assets with content hashing, zipping at deploy, and the bootstrap bucket; templates above 51,200 bytes deploy by URL.
 - The nag rule pack — seventeen security rules over every example's synthesized template, run with `rake nag`, suppressed per resource or in `.ruby-cdk/nag.yml`.
