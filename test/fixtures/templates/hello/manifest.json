@@ -1,5 +1,5 @@
 {
-  "ruby_cdk_version": "0.2.0",
+  "ruby_cdk_version": "0.3.0",
   "schema_version": "resource specification 273.0.0, model sha256:2e26ca273097180f07a9d9a73a8873055c9ea0926edb8f001d270fcbaa9dafd8, model format 1",
   "stacks": [
     {

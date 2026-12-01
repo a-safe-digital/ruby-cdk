@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-ruby-cdk is 0.2.0, pre-release. Install the released [gem](https://rubygems.org/gems/ruby-cdk) or pin the commit you build from. Only the latest commit on `main` receives security fixes.
+ruby-cdk is 0.3.0, pre-release. Install the released [gem](https://rubygems.org/gems/ruby-cdk) or pin the commit you build from. Only the latest commit on `main` receives security fixes.
 
 ## Reporting a vulnerability
 
