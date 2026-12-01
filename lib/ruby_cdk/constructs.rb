@@ -9,7 +9,8 @@
 #   RubyCdk::DynamoDB::Table, RubyCdk::SQS::Queue, RubyCdk::SNS::Topic,
 #   RubyCdk::Logs::LogGroup, RubyCdk::SSM::Parameter,
 #   RubyCdk::SecretsManager::Secret, RubyCdk::Events::Rule,
-#   RubyCdk::ApiGateway::RestApi, RubyCdk::KMS::Key
+#   RubyCdk::ApiGateway::RestApi, RubyCdk::KMS::Key, RubyCdk::EC2::Vpc,
+#   RubyCdk::Route53::HostedZone and its record sets
 #
 # The sources behind the defaults were read in aws/aws-cdk at commit
 # c070afb54b9e4dbddd52a85a21077fe970354985 (main, read on 2026-11-25,
@@ -67,3 +68,5 @@ require_relative "constructs/schedule"
 require_relative "constructs/events_rule"
 require_relative "constructs/restapi"
 require_relative "constructs/vpc"
+require_relative "constructs/hosted_zone"
+require_relative "constructs/record_set"

@@ -9,6 +9,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **The Route 53 hosted zone and its record sets.** `Route53::HostedZone`
+  writes the `AWS::Route53::HostedZone` as the CDK's HostedZone does
+  (aws-route53/lib/hosted-zone.ts, read at
+  c070afb54b9e4dbddd52a85a21077fe970354985): the zone name validated by
+  Route 53's rules and given the trailing dot when it lacks one,
+  `comment:` in `HostedZoneConfig`, `query_logs_log_group_arn:` in
+  `QueryLoggingConfig`, and, with `vpcs:`, the `VPCs` pairs that make the
+  zone private — each entry a created or looked-up `EC2::Vpc`, a
+  `{ vpc_id:, region: }` Hash or a bare id, with the region the VPC's own
+  stack names or the stack's `AWS::Region` reference
+  (hosted-zone.ts:287-290). The record sets are the CDK's standalone
+  classes, `Route53::RecordSet` and the A, AAAA, CNAME, TXT, SRV, CAA,
+  Amazon CAA, MX and NS records, each built with the zone as its scope and
+  writing its `AWS::Route53::RecordSet` under the zone's namespace, the
+  record name qualified against the zone name (util.ts:42-55) and the CDK's
+  default ttl of 1800 seconds. `HostedZone.from_hosted_zone_attributes(
+  zone_id:, zone_name:)` is the import that answers the id, the name and
+  the ARN, synthesizes nothing, and is the shape the hosted-zone lookup
+  will one day fill on the D-022 machinery. Not carried: the delegation
+  grant and the cross-account delegation pieces (the Grant here carries no
+  conditions and this tool has no custom resources), DNSSEC and the key
+  signing key, the alias-record target classes, the record routing
+  policies, and the PublicHostedZone and PrivateHostedZone classes beside
+  the base one. 24 of the origins' 97 cases are ported
+  (test/cdk/constructs/hosted_zone_test.rb: hosted-zone.test.ts,
+  record-set.test.ts).
 - **The three change-set options the architecture listed as not in this
   version, and the template URL.** `deploy --notification-arns ARN[,ARN]`
   sends the SNS topics as `NotificationARNs` on the change set and the direct
