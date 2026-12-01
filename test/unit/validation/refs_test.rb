@@ -221,4 +221,22 @@ class ValidationRefsTest < Minitest::Test
     assert_equal({ "V22" => 1 }, rules_of(report))
     assert_equal "Conditions.IsProd.Fn::Equals[0]", report.errors.first.path
   end
+
+  def test_malformed_fn_sub_is_ignored_by_v10_and_non_string_depends_on_is_rejected_by_v11
+    template = {
+      "Resources" => {
+        "Bucket" => {
+          "Type" => "AWS::S3::Bucket",
+          "DependsOn" => [ 123 ],
+          "Properties" => { "BucketName" => { "Fn::Sub" => [ "only-one-element" ] } }
+        }
+      }
+    }
+    report = report_for(template)
+
+    assert_empty report.of_rule("V10")
+    v11 = report.of_rule("V11")
+    assert_equal 1, v11.length
+    assert_includes v11.first.message, "DependsOn names 123"
+  end
 end

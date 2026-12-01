@@ -248,6 +248,17 @@ class ConstructsQueueTopicTest < CoreHelpers::TestCase
     assert_match(/master_key: KMS key ARN must be in the format/, kind.message)
   end
 
+  def test_queue_and_topic_logical_ids_and_topic_name
+    _, pair = build_stack do
+      [ RubyCdk::SQS::Queue.new(self, "Work"), RubyCdk::SNS::Topic.new(self, "Alerts") ]
+    end
+    queue, topic = pair
+
+    assert_equal "WorkResource", queue.logical_id
+    assert_equal "AlertsResource", topic.logical_id
+    assert_equal({ "Ref" => "AlertsResource" }, topic.topic_name)
+  end
+
   private
 
   # One stack in an App with the test env, whose build is the block. Answers

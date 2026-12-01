@@ -222,6 +222,91 @@ module DiffTests
       assert_equal RubyCdk::Diff.of(old, new, stack_name: "x").to_h, RubyCdk::Diff.of(old, new, stack_name: "x").to_h
     end
 
+    def test_compare_treats_equivalent_nested_arrays_hashes_and_depends_on_as_equal
+      compare = RubyCdk::Diff::Compare
+
+      assert compare.equal?([ 1, true ], [ "1", "true" ])
+      refute compare.equal?([ 1 ], [ 1, 2 ])
+      refute compare.equal?([ 1 ], [ 2 ])
+
+      assert compare.equal?({ "a" => 1, "b" => false }, { "a" => "1", "b" => "0" })
+      refute compare.equal?({ "a" => 1 }, { "a" => 1, "b" => 2 })
+      refute compare.equal?({ "a" => 1 }, { "b" => 1 })
+      refute compare.equal?("alpha", "beta")
+      refute compare.equal?(1, 2)
+      refute compare.equal?(true, false)
+      assert compare.same_kind?(nil, nil)
+
+      assert compare.equal?({ "DependsOn" => "A" }, { "DependsOn" => [ "A" ] })
+      assert compare.equal?({ "DependsOn" => %w[A B] }, { "DependsOn" => %w[B A] })
+      refute compare.equal?({ "DependsOn" => %w[A B] }, { "DependsOn" => %w[A C] })
+      refute compare.equal?({ "DependsOn" => %w[A] }, { "DependsOn" => %w[A B] })
+      refute compare.equal?({ "DependsOn" => "A" }, { "DependsOn" => "B" })
+
+      # Regression: nested equivalent values inside template sections must not diff.
+      old = { "Parameters" => { "Count" => { "Type" => "Number", "Default" => 10 } } }
+      new = { "Parameters" => { "Count" => { "Type" => "Number", "Default" => "10" } } }
+      assert_predicate RubyCdk::Diff.of(old, new), :empty?
+    end
+
+    def test_difference_property_change_resource_change_predicates_import_and_other_section
+      old = {
+        "Parameters" => {},
+        "CustomSection" => { "v" => 1 },
+        "Resources" => {
+          "Host" => { "Type" => "AWS::EC2::Instance", "Properties" => {
+            "PrivateDnsNameOptions" => { "EnableResourceNameDnsARecord" => false }
+          } }
+        }
+      }
+      new = {
+        "Parameters" => { "Added" => { "Type" => "String" } },
+        "CustomSection" => { "v" => 2 },
+        "Resources" => {
+          "Host" => { "Type" => "AWS::EC2::Instance", "Properties" => {
+            "PrivateDnsNameOptions" => { "EnableResourceNameDnsARecord" => true },
+            "AvailabilityZone" => "us-east-1a"
+          } }
+        }
+      }
+      diff = RubyCdk::Diff.of(old, new, stack_name: "pred")
+
+      assert_predicate diff.sections["Parameters"]["Added"], :addition?
+      host = diff.changes.first
+      assert_predicate host, :update?
+
+      added_prop = host.properties.find { |p| p.name == "AvailabilityZone" }
+      assert_predicate added_prop, :addition?
+      cond_prop = host.properties.find { |p| p.name == "PrivateDnsNameOptions" }
+      assert_equal "Conditional", cond_prop.replacement_field
+
+      serialized = diff.to_h
+      assert_equal({ "old" => { "v" => 1 }, "new" => { "v" => 2 } }, serialized["other"]["CustomSection"])
+
+      imported = RubyCdk::Diff::ResourceChange.new(
+        logical_id: "Imported",
+        new_value: { "Type" => "AWS::S3::Bucket" },
+        new_type: "AWS::S3::Bucket"
+      )
+      imported.import!
+      assert_predicate imported, :import?
+      assert_equal :import, imported.impact
+      assert_equal "import", imported.word
+      assert_predicate imported.with_properties([]), :import?
+    end
+
+    def test_normalizer_rejects_non_object_json_and_non_object_yaml
+      json_error = assert_raises RubyCdk::Error do
+        RubyCdk::Diff.of("[1, 2]", { "Resources" => {} })
+      end
+      assert_match(/JSON document but not an object/, json_error.message)
+
+      yaml_error = assert_raises RubyCdk::Error do
+        RubyCdk::Diff.of("- one\n- two\n", { "Resources" => {} })
+      end
+      assert_match(/not into an object/, yaml_error.message)
+    end
+
     private
 
     def bucket_with(properties)

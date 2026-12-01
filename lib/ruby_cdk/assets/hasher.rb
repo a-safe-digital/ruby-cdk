@@ -129,7 +129,9 @@ module RubyCdk
         def readable_stat(path, relative)
           File.lstat(path)
         rescue SystemCallError => error
+          # :nocov: race condition where an entry disappears between Dir.children and File.lstat
           raise SourceNotFoundError, "Asset entry #{relative} cannot be read (#{error.message})"
+          # :nocov:
         end
 
         def readable_digest(path, relative)
@@ -161,7 +163,9 @@ module RubyCdk
           end
           return if relative.valid_encoding?
 
+          # :nocov: macOS APFS/HFS+ rejects non-UTF-8 filenames at the kernel level (EILSEQ)
           raise UnsupportedEntryError, "A file name that is not valid UTF-8 cannot be in an asset: #{relative.inspect}"
+          # :nocov:
         end
 
         # The way git stores a mode: 0755 when the owner may execute the file,

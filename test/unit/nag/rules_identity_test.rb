@@ -261,4 +261,17 @@ class NagRulesIdentityTest < Minitest::Test
     assert_empty violations(half, "RC-IAM-001")
     assert_one_violation(half, "RC-IAM-002", severity: :medium, resource_type: POLICY, path: "Properties.PolicyDocument.Statement[0].Action", says: [ "full access" ])
   end
+
+  def test_non_block_condition_and_non_document_policy_are_counted_as_undecided
+    bad_cond = check_resource("AWS::S3::BucketPolicy", {
+      "Bucket" => "b",
+      "PolicyDocument" => {
+        "Statement" => [ { "Effect" => "Allow", "Principal" => "*", "Action" => "s3:GetObject", "Resource" => "*", "Condition" => "not-a-block" } ]
+      }
+    })
+    assert_undecided(bad_cond, "RC-POLICY-001", path: "Properties.PolicyDocument.Statement[0].Condition")
+
+    bad_doc = check_resource(POLICY, { "PolicyDocument" => 42 })
+    assert_undecided(bad_doc, "RC-IAM-001", path: "Properties.PolicyDocument")
+  end
 end

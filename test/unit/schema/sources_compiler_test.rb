@@ -349,11 +349,23 @@ class SourcesCompilerTest < Minitest::Test
         "Twice" => { "oneOf" => [
           { "type" => "object", "properties" => { "Inside" => { "$ref" => "#/definitions/Base" } }, "required" => [ "Inside" ] },
           { "type" => "object", "properties" => { "Inside" => { "$ref" => "#/definitions/Other" } }, "required" => [ "Inside" ] }
-        ] }
+        ] },
+        "TwoBareObjects" => { "anyOf" => [ { "type" => "object" }, { "type" => "object" } ] },
+        "BothInside" => { "allOf" => [
+          { "type" => "object", "properties" => { "Inside" => { "$ref" => "#/definitions/Base" } } },
+          { "type" => "object", "properties" => { "Inside" => { "$ref" => "#/definitions/Other" } } }
+        ] },
+        "BothDiff" => { "allOf" => [
+          { "properties" => { "Inside" => { "$ref" => "#/definitions/Base" } }, "required" => [ "Inside" ] },
+          { "properties" => { "Inside" => { "$ref" => "#/definitions/Other" } }, "required" => [ "Inside" ] }
+        ] },
+        "RefRefs" => { "allOf" => [ { "$ref" => "#/definitions/Base" }, { "$ref" => "#/definitions/Other" } ] }
       },
       "definitions" => {
         "Base" => base,
-        "Other" => { "type" => "object", "properties" => { "Other" => { "type" => "integer" } } }
+        "Other" => { "type" => "object", "properties" => { "Other" => { "type" => "integer" } } },
+        "RefBase" => { "type" => "object", "properties" => { "Inside" => { "$ref" => "#/definitions/Base" } } },
+        "RefOther" => { "type" => "object", "properties" => { "Inside" => { "$ref" => "#/definitions/Other" } } }
       }
     )
     definitions = type(compiled, algebra)["definitions"]
@@ -407,6 +419,14 @@ class SourcesCompilerTest < Minitest::Test
     # The same definition required twice: it is that definition, unchanged.
     assert_equal [ "nested", nil, "Base", "mutable", nil ], shape(compiled, algebra, "SameRefTwice")
     assert_equal %w[Name], definitions.fetch("Base")["required"]
+    # Two bare objects stay json; intersecting two different nested definitions degrades to json.
+    assert_equal "json", shape(compiled, algebra, "TwoBareObjects")[0]
+    assert_equal [ "json", nil, nil, "mutable", nil ], shape(compiled, algebra, "Inside", "BothInside")
+    # Two allOf alternatives of two different named definitions: nothing precise can be said.
+    assert_equal [ "nested", nil, "BothDiff", "mutable", nil ], shape(compiled, algebra, "BothDiff")
+    assert_equal [ "json", nil, nil, "mutable", nil ], shape(compiled, algebra, "Inside", "BothDiff")
+    # Two refs directly in an allOf: two different nested definitions, and nothing precise inside.
+    assert_equal [ "nested", nil, "RefRefs", "mutable", nil ], shape(compiled, algebra, "RefRefs")
   end
 
   def test_a_primitive_type_this_version_does_not_know_fails_loudly

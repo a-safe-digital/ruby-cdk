@@ -381,8 +381,12 @@ module RubyCdk
       end
 
       # --on-failure, checked against the engine's own table before any request,
-      # so that a typo is a usage error and not a failed deploy.
+      # so that a typo is a usage error and not a failed deploy. Commands that do
+      # not declare --on-failure (such as `import`, which may invoke a follow-up
+      # deploy) leave it nil and take the engine's default DELETE.
       def on_failure
+        return "DELETE" if options.on_failure.nil?
+
         wanted = options.on_failure.to_s
         unless Deploy::Deployer::ON_FAILURE.key?(wanted.downcase)
           raise Usage.new("--on-failure must be one of DELETE, ROLLBACK or DO_NOTHING, not #{wanted.inspect}",

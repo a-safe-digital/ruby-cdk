@@ -440,4 +440,19 @@ class DeployFakesTest < Minitest::Test
     client.drift("unavailable", resources: nil)
     assert_nil client.describe_stack_resource_drifts("unavailable")
   end
+
+  def test_update_stack_rejects_no_op_and_object_store_builds_object_url
+    client = D::Fakes::CfnClient.new
+    template = '{"Resources":{}}'
+    client.stack("blog", status: "UPDATE_COMPLETE", template: template)
+
+    error = assert_raises(RubyCdk::PreconditionError) do
+      client.update_stack("blog", template: template, parameters: [], tags: [], capabilities: [])
+    end
+    assert_includes error.message, "No updates are to be performed."
+
+    store = D::Fakes::ObjectStore.new
+    assert_equal "https://s3.eu-west-1.amazonaws.com/my-bucket/templates/a.json", store.object_url("my-bucket", "templates/a.json")
+    assert_equal [ :object_url ], store.operations
+  end
 end

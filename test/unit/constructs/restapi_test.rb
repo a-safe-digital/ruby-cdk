@@ -132,6 +132,27 @@ class ConstructsRestApiTest < CoreHelpers::TestCase
     assert_match(/authorization takes/, error.message)
   end
 
+  def test_rest_api_id_and_name_validations
+    _, api = build_stack do
+      handler = RubyCdk::Lambda::Function.new(self, "Fn", code: { "ZipFile" => "x" }, handler: "app.handler")
+      RubyCdk::ApiGateway::RestApi.new(self, "Api", handler: handler)
+    end
+    assert_equal({ "Ref" => "ApiResource" }, api.rest_api_id)
+
+    assert_raises(RubyCdk::UsageError) do
+      build_stack do
+        handler = RubyCdk::Lambda::Function.new(self, "Fn", code: { "ZipFile" => "x" }, handler: "app.handler")
+        RubyCdk::ApiGateway::RestApi.new(self, "Api", handler: handler, rest_api_name: "")
+      end
+    end
+    assert_raises(RubyCdk::UsageError) do
+      build_stack do
+        handler = RubyCdk::Lambda::Function.new(self, "Fn", code: { "ZipFile" => "x" }, handler: "app.handler")
+        RubyCdk::ApiGateway::RestApi.new(self, "Api", handler: handler, stage_name: "")
+      end
+    end
+  end
+
   private
 
   # One stack in an App with the test env, whose build is the block. Answers

@@ -134,6 +134,18 @@ class ConstructsEventsRuleTest < CoreHelpers::TestCase
     assert_match(/Type mismatch between existing pattern/, error.message)
   end
 
+  def test_invalid_pattern_schedule_and_event_bus_name_are_refused
+    assert_raises(RubyCdk::UsageError) do
+      build_stack { RubyCdk::Events::Rule.new(self, "R", event_pattern: "not-a-hash") }
+    end
+    assert_raises(RubyCdk::UsageError) do
+      build_stack { RubyCdk::Events::Rule.new(self, "R", schedule: 123) }
+    end
+    assert_raises(RubyCdk::UsageError) do
+      build_stack { RubyCdk::Events::Rule.new(self, "R", event_pattern: { source: [ "x" ] }, event_bus_name: "") }
+    end
+  end
+
   private
 
   # One stack in an App with the test env, whose build is the block. Answers

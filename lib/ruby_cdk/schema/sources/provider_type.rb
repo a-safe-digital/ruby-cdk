@@ -350,7 +350,10 @@ module RubyCdk
 
           case left.kind
           when :nested
+            # :nocov: and_ never receives two :nested descriptors; only the property-level
+            # reduce feeds or_ them (term_of yields Shapes, and_shape returns a Shape)
             left.of == right.of ? left : ANY_VALUE
+            # :nocov:
           when :list, :map
             element = common_element(left, right)
             element ? left.with(item: element[0], of: element[1], values: shared_values(left.values, right.values), pattern: shared_pattern(left.pattern, right.pattern), unique: unique_and(left.unique, right.unique)) : ANY_VALUE

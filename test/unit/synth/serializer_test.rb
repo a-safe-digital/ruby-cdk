@@ -312,4 +312,11 @@ class SynthSerializerTest < CoreHelpers::TestCase
     assert_equal "/tmp/out/my-stack.template.json", Serializer.path("/tmp/out", "my-stack")
     assert_equal "2010-09-09", Serializer::FORMAT_VERSION
   end
+
+  def test_a_json_generator_error_is_wrapped_as_serialization_error
+    bad_utf8 = { "Description" => "\xFF".b }
+    error = assert_raises(RubyCdk::Synth::SerializationError) { Serializer.render(bad_utf8) }
+
+    assert_includes error.message, "a template holds only strings, numbers, booleans, arrays and hashes"
+  end
 end

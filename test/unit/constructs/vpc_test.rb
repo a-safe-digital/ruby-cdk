@@ -226,5 +226,35 @@ class ConstructsVpcTest < CoreHelpers::TestCase
 
     error = assert_raises(RubyCdk::UsageError) { RubyCdk::EC2::CidrBlock.new("10.0.0.256/16") }
     assert_equal "10.0.0.256 is not valid", error.message
+
+    mask_error = assert_raises(RubyCdk::UsageError) { RubyCdk::EC2::CidrBlock.new("10.0.0.0/abc") }
+    assert_match(/netmask after the slash must be a number/, mask_error.message)
+  end
+
+  def test_vpc_accessors_and_option_validations
+    vpc = nil
+    build_stack do
+      vpc = RubyCdk::EC2::Vpc.new(self, "Net", max_azs: 2)
+    end
+
+    assert_equal "NetResource", vpc.logical_id
+    assert_equal({ "Fn::GetAtt" => [ "NetResource", "DefaultNetworkAcl" ] }, vpc.vpc_default_network_acl)
+    assert_equal({ "Fn::GetAtt" => [ "NetResource", "DefaultSecurityGroup" ] }, vpc.vpc_default_security_group)
+
+    assert_raises(RubyCdk::UsageError) do
+      build_stack { RubyCdk::EC2::Vpc.new(self, "Net", dns_support: "yes") }
+    end
+    assert_raises(RubyCdk::UsageError) do
+      build_stack { RubyCdk::EC2::Vpc.new(self, "Net", subnet_configuration: [ "not-a-hash" ]) }
+    end
+    assert_raises(RubyCdk::UsageError) do
+      build_stack { RubyCdk::EC2::Vpc.new(self, "Net", nat_gateway_subnets: { name: "Public", subnet_type: :public }) }
+    end
+    assert_raises(RubyCdk::UsageError) do
+      build_stack { RubyCdk::EC2::Vpc.new(self, "Net", nat_gateway_subnets: { name: "Private" }) }
+    end
+    assert_raises(RubyCdk::UsageError) do
+      build_stack { RubyCdk::EC2::Vpc.new(self, "Net", nat_gateway_subnets: { subnet_type: :private }) }
+    end
   end
 end

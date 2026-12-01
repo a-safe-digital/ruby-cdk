@@ -422,4 +422,32 @@ class CliWatchTest < CliHelpers::TestCase
     assert_includes result.err.string, "Run `ruby-cdk watch` again with only one of the two flags."
     assert_empty aws.client_calls
   end
+
+  def test_watch_recurses_into_nested_asset_subdirectories
+    FileUtils.mkdir_p(File.join(dir, "lambda", "nested"))
+    nested = File.join(dir, "lambda", "nested", "helper.rb")
+    change_file(nested, "def helper; 1; end", LATER)
+    aws = given_deployed(ASSET_APP)
+
+    on_sleep = ->(poll) { change_file(nested, "def helper; 2; end", LATER_STILL) if poll == 1 }
+    result, = watch_run(aws, stop_after: 1, on_sleep:)
+
+    assert_equal 0, result.code
+    assert_match(%r{Detected change to '.*lambda/nested/helper\.rb' \(type: change\)}, result.err.string)
+  end
+
+  def test_watch_explicit_hotswap_and_hotswap_fallback_flags
+    aws = given_deployed(FUNCTION_APP)
+    change_file(File.join(dir, "cdk.rb"), ROLE_CHANGED, LATER)
+
+    hotswap_only, = watch_run(aws, hotswap: true)
+    assert_equal 0, hotswap_only.code
+    assert_empty aws.cfn.calls_to(:create_change_set), "explicit --hotswap does not fall back to a change set"
+
+    fallback_aws = given_deployed(FUNCTION_APP)
+    change_file(File.join(dir, "cdk.rb"), ROLE_CHANGED, LATER)
+    fallback, = watch_run(fallback_aws, hotswap_fallback: true)
+    assert_equal 0, fallback.code
+    assert_equal 1, fallback_aws.cfn.calls_to(:create_change_set).size, "--hotswap-fallback falls back to a full deploy"
+  end
 end

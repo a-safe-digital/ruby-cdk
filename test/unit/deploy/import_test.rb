@@ -214,4 +214,14 @@ class DeployImportTest < Minitest::Test
     run_import(change_set_name: "mine")
     assert_equal "mine", client.calls_to(:create_change_set).last.args[1]
   end
+
+  def test_import_rejects_deployed_templates_that_are_not_json_objects
+    client.stack("import-me", status: "UPDATE_COMPLETE", template: "[1, 2]")
+    non_object = assert_raises(D::InvalidTemplate) { run_import }
+    assert_includes non_object.message, "is not a JSON object"
+
+    client.stack("import-me", status: "UPDATE_COMPLETE", template: "{ broken")
+    bad_json = assert_raises(D::InvalidTemplate) { run_import }
+    assert_includes bad_json.message, "is not valid JSON"
+  end
 end

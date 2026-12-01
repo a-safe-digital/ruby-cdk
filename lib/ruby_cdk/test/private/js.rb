@@ -112,8 +112,6 @@ module RubyCdk
           if exponent > 20 || exponent < -6
             fraction = digits.length > 1 ? ".#{digits[1..]}" : ""
             "#{sign}#{digits[0]}#{fraction}e#{exponent.negative? ? "-" : "+"}#{exponent.abs}"
-          elsif exponent >= digits.length - 1
-            "#{sign}#{digits}#{"0" * (exponent - digits.length + 1)}"
           elsif exponent >= 0
             "#{sign}#{digits[0..exponent]}.#{digits[(exponent + 1)..]}"
           else
@@ -123,7 +121,7 @@ module RubyCdk
 
         # The shortest digits that still round-trip, and the power of ten of the first.
         def shortest_digits(magnitude)
-          match = magnitude.to_s.match(/\A(\d)(?:\.(\d+))?(?:e([+-]\d+))?\z/)
+          match = magnitude.to_s.match(/\A(\d+)(?:\.(\d+))?(?:e([+-]\d+))?\z/)
           return [ magnitude.to_s, 0 ] unless match
 
           whole, fraction, power = match.captures

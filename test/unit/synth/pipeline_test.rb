@@ -398,6 +398,15 @@ class SynthPipelineTest < CoreHelpers::TestCase
     assert_equal template.call, Dir.chdir(dir) { template.call }
   end
 
+  def test_entry_facts_can_be_registered_and_unregistered
+    stack = build_stack { resource("Queue", "AWS::SQS::Queue") }
+    Synth.register_entry_fact("custom") { |_stack, _template| [ "fact-1" ] }
+    assert_equal [ "fact-1" ], Synth.entry_fact("custom", stack, {})
+
+    Synth.unregister_entry_fact("custom")
+    assert_nil Synth.entry_fact("custom", stack, {})
+  end
+
   private
 
   # Registers a normalizer that writes one property, a wrong one, into a

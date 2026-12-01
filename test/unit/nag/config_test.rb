@@ -253,4 +253,32 @@ class NagConfigTest < Minitest::Test
       assert_includes error.message, File.join(root, ".ruby-cdk", "nag.yml")
     end
   end
+
+  def test_disallowed_yaml_classes_bad_globs_invalid_rules_and_permission_errors_are_refused
+    disallowed = assert_raises(RubyCdk::Nag::ConfigError) { load("threshold: 2026-01-01\n") }
+    assert_includes disallowed.message, "holds what the file cannot"
+
+    bad_paths = assert_raises(RubyCdk::Nag::ConfigError) { load("paths_to_suppress: \"*-sandbox\"\n") }
+    assert_includes bad_paths.message, "must be a list of globs"
+
+    bad_glob = assert_raises(RubyCdk::Nag::ConfigError) do
+      RubyCdk::Nag::Config.coerce({ paths_to_suppress: [ "bad\0glob" ] })
+    end
+    assert_includes bad_glob.message, "which is not a glob"
+
+    bad_rules = assert_raises(RubyCdk::Nag::ConfigError) { load("rules:\n  - RC-S3-001\n") }
+    assert_includes bad_rules.message, "rules must map a rule id to true or false"
+
+    Dir.mktmpdir do |root|
+      path = File.join(root, "nag.yml")
+      File.write(path, "threshold: low\n")
+      File.chmod(0o000, path)
+      begin
+        error = assert_raises(RubyCdk::Nag::ConfigError) { RubyCdk::Nag::Config.from_file(path) }
+        assert_includes error.message, "cannot be read"
+      ensure
+        File.chmod(0o600, path)
+      end
+    end
+  end
 end

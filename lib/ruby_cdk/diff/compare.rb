@@ -121,7 +121,7 @@ module RubyCdk
       # with numbers, booleans with booleans, lists with lists, objects with
       # objects.
       def same_kind?(lvalue, rvalue)
-        case [ lvalue.class, rvalue.class ]
+        case [ lvalue, rvalue ]
         in [ String, String ] then true
         in [ TrueClass | FalseClass, TrueClass | FalseClass ] then true
         in [ Integer | Float, Integer | Float ] then true

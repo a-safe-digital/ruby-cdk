@@ -234,4 +234,28 @@ class CliSynthTest < CliHelpers::TestCase
       assert_equal 0, code, "as `ruby-cdk synth | head` ends when head is done"
     end
   end
+
+  def test_no_validate_skips_schema_validators_and_writes_template
+    write_app(ONE_STACK.sub('"hello"', '"2bad"'))
+
+    result = cli("synth", "--no-validate", "--quiet")
+
+    assert_equal 0, result.code
+    assert File.file?(File.join(dir, "cdk.out", "2bad.template.json"))
+  end
+
+  def test_session_say_warnings_prints_each_warning_unless_quiet_or_json
+    warning = RubyCdk::Issue.new(rule: "V1", path: "Resources.X.Type", message: "unknown type", hint: nil)
+    fake_manifest = Struct.new(:warnings).new([ warning ])
+    io = RubyCdk::Cli::Io.new(out: StringIO.new, err: StringIO.new, stdin: StringIO.new)
+    session = RubyCdk::Cli::Session.new(command: "synth", options: RubyCdk::Cli::Session.options_from({}), io:, aws: CliHelpers::NoAws.new)
+
+    session.say_warnings(fake_manifest)
+    assert_equal "warning V1 Resources.X.Type: unknown type\n", io.err.string
+
+    quiet_io = RubyCdk::Cli::Io.new(out: StringIO.new, err: StringIO.new, stdin: StringIO.new)
+    quiet_session = RubyCdk::Cli::Session.new(command: "synth", options: RubyCdk::Cli::Session.options_from({ quiet: true }), io: quiet_io, aws: CliHelpers::NoAws.new)
+    quiet_session.say_warnings(fake_manifest)
+    assert_equal "", quiet_io.err.string
+  end
 end

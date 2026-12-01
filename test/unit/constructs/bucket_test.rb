@@ -263,6 +263,21 @@ class ConstructsBucketTest < CoreHelpers::TestCase
     assert_match(/must not resemble an IP address/, error.message)
   end
 
+  def test_bucket_logical_id_public_access_true_and_additional_validations
+    _, bucket = build_stack do
+      RubyCdk::S3::Bucket.new(self, "Docs", public_access_block: true)
+    end
+
+    assert_equal "DocsResource", bucket.logical_id
+    assert_equal RubyCdk::S3::Bucket::PUBLIC_ACCESS_BLOCK, bucket.public_access_block
+    assert_raises(RubyCdk::UsageError) { bucket.objects_arn("") }
+
+    assert_raises(RubyCdk::UsageError) { build_stack { RubyCdk::S3::Bucket.new(self, "B", bucket_name: 123) } }
+    dot_dash = assert_raises(RubyCdk::UsageError) { build_stack { RubyCdk::S3::Bucket.new(self, "B", bucket_name: "abc.-def") } }
+    assert_match(/dash next to period/, dot_dash.message)
+    assert_raises(RubyCdk::UsageError) { build_stack { RubyCdk::S3::Bucket.new(self, "B", public_access_block: "yes") } }
+  end
+
   private
 
   # One stack in an App with the test env, whose build is the block. Answers

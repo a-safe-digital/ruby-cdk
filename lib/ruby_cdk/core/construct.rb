@@ -98,8 +98,10 @@ module RubyCdk
     #
     # Declared here because it is the tree's contract. The cfn component
     # implements it by reopening this class: core does not depend on cfn.
+    # :nocov: contract stub replaced at load time when the umbrella loads cfn
     def resource(id, type, properties: nil, depends_on: [], condition: nil, deletion_policy: nil, update_replace_policy: nil, metadata: {}, **opts)
       raise NotImplementedError, "added by the cfn component"
     end
+    # :nocov:
   end
 end

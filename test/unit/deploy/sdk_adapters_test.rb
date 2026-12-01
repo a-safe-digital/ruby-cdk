@@ -976,4 +976,34 @@ class SdkAdaptersTest < Minitest::Test
     error = assert_raises(RubyCdk::PreconditionError) { cfn.describe_stack_resource_drifts("blog") }
     assert_match(/Throttling on page 2/, error.message)
   end
+
+  def test_resource_identifier_summaries_splits_compound_identifier_sets
+    cfn.raw.stub_responses(:get_template_summary, {
+      resource_identifier_summaries: [
+        { resource_type: "AWS::SQS::Queue", resource_identifiers: [ "QueueUrl" ] },
+        { resource_type: "AWS::Route53::RecordSet", resource_identifiers: [ "HostedZoneId,Name" ] }
+      ]
+    })
+
+    summaries = cfn.resource_identifier_summaries('{"Resources":{}}')
+
+    assert_equal [ "AWS::SQS::Queue", "AWS::Route53::RecordSet" ], summaries.map(&:type)
+    assert_equal [ [ "QueueUrl" ] ], summaries.first.identifier_sets
+    assert_equal [ %w[HostedZoneId Name] ], summaries.last.identifier_sets
+  end
+
+  def test_create_change_set_passes_resources_to_import_pairs
+    cfn.raw.stub_responses(:create_change_set, { id: "arn:aws:cloudformation:eu-west-1:111122223333:changeSet/imp/1" })
+    to_import = [
+      D::ResourceToImport.new(logical_resource_id: "Queue", resource_type: "AWS::SQS::Queue",
+        resource_identifier: { "QueueName" => "my-queue" })
+    ]
+
+    cfn.create_change_set("blog", "imp", template: '{"Resources":{}}', change_set_type: :import,
+      parameters: [], tags: [], capabilities: [], resources_to_import: to_import)
+
+    sent = cfn.raw.api_requests.last[:params][:resources_to_import]
+    assert_equal [ { logical_resource_id: "Queue", resource_type: "AWS::SQS::Queue",
+      resource_identifier: { "QueueName" => "my-queue" } } ], sent
+  end
 end

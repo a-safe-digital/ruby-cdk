@@ -163,6 +163,35 @@ class ConstructsFunctionTest < CoreHelpers::TestCase
     template(built).has_resource_properties("AWS::Logs::LogGroup", { "RetentionInDays" => 14 })
   end
 
+  def test_function_name_permission_validations_and_log_group_helpers
+    built, pair = build_stack do
+      fn = RubyCdk::Lambda::Function.new(self, "Fn", code: INLINE_CODE, handler: "app.handler")
+      role = RubyCdk::IAM::Role.new(self, "Reader", assumed_by: "lambda.amazonaws.com")
+      fn.log_group.grant_read_write(role)
+      [ fn, role ]
+    end
+    fn, = pair
+
+    assert_equal({ "Ref" => "FnResource" }, fn.function_name)
+    assert_equal({ "Ref" => "FnLogGroupResource" }, fn.log_group.log_group_name)
+    template(built).has_resource_properties("AWS::IAM::Policy", {
+      "PolicyDocument" => {
+        "Statement" => [ {
+          "Action" => RubyCdk::Logs::LogGroup::READ_ACTIONS + RubyCdk::Logs::LogGroup::WRITE_ACTIONS,
+          "Effect" => "Allow",
+          "Resource" => RubyCdk::Test.any_value
+        } ]
+      }
+    })
+
+    assert_raises(RubyCdk::UsageError) { fn.add_permission("BadAct", principal: "events.amazonaws.com", action: "") }
+    assert_raises(RubyCdk::UsageError) { fn.add_permission("BadPrin", principal: "") }
+    assert_raises(RubyCdk::UsageError) { fn.add_permission("BadArn", principal: "events.amazonaws.com", source_arn: 123) }
+    assert_raises(RubyCdk::UsageError) { fn.add_permission("BadAcct", principal: "events.amazonaws.com", source_account: 123) }
+    assert_raises(RubyCdk::UsageError) { build_stack { RubyCdk::Logs::LogGroup.new(self, "L", log_group_name: "") } }
+    assert_raises(RubyCdk::UsageError) { build_stack { RubyCdk::Logs::LogGroup.new(self, "L", retention_days: 0) } }
+  end
+
   private
 
   # One stack in an App with the test env, whose build is the block. Answers

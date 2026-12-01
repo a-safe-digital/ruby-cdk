@@ -389,4 +389,30 @@ class DeployOutputTest < Minitest::Test
       refute_includes text, "parameter-secret", name.to_s
     end
   end
+
+  def test_request_returns_nil_when_non_interactive_and_reads_stripped_line_on_tty
+    non_tty_io = StringIO.new
+    base_non_tty = D::Output::Base.new(io: non_tty_io, stdin: StringIO.new("ignored\n"))
+    assert_nil base_non_tty.request("Enter QueueName:")
+    assert_equal "", non_tty_io.string
+
+    tty_in = StringIO.new("  my-queue  \n")
+    tty_in.define_singleton_method(:tty?) { true }
+    tty_io = StringIO.new
+    base_tty = D::Output::Human.new(io: tty_io, stdin: tty_in, color: false)
+    assert_equal "my-queue", base_tty.request("Enter QueueName:")
+    assert_equal "Enter QueueName: \n", tty_io.string
+
+    json_non_tty_io = StringIO.new
+    json_non_tty = D::Output::Json.new(io: json_non_tty_io, stdin: StringIO.new("ignored\n"))
+    assert_nil json_non_tty.request("Enter QueueName:")
+    assert_equal({ "type" => "request", "question" => "Enter QueueName:" }, JSON.parse(json_non_tty_io.string))
+
+    json_tty_in = StringIO.new("  other-queue \n")
+    json_tty_in.define_singleton_method(:tty?) { true }
+    json_tty_io = StringIO.new
+    json_tty = D::Output::Json.new(io: json_tty_io, stdin: json_tty_in)
+    assert_equal "other-queue", json_tty.request("Enter QueueName:")
+    assert_equal({ "type" => "request", "question" => "Enter QueueName:" }, JSON.parse(json_tty_io.string))
+  end
 end

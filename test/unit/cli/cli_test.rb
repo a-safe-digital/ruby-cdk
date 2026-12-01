@@ -171,6 +171,43 @@ class CliTest < CliHelpers::TestCase
     refute_match(/lib\/ruby_cdk\//, plain.err.string)
 
     assert_equal 1, verbose.code
-    assert_match(/cli\/session\.rb:\d+:in/, verbose.err.string)
+    assert_match(/lib\/ruby_cdk\/cli\/session\.rb:\d+:in/, verbose.err.string)
+  end
+
+  def test_main_exits_with_130_on_interrupt
+    original = RubyCdk::CLI.method(:run)
+    RubyCdk::CLI.define_singleton_method(:run) { |*| raise Interrupt }
+    interrupted = assert_raises(SystemExit) { RubyCdk::CLI.main([ "version" ]) }
+
+    assert_equal RubyCdk::CLI::INTERRUPTED, interrupted.status
+  ensure
+    RubyCdk::CLI.define_singleton_method(:run, original)
+  end
+
+  def test_shell_routes_stderr_to_io_err
+    io = RubyCdk::Cli::Io.new(out: StringIO.new, err: StringIO.new, stdin: StringIO.new)
+    shell = RubyCdk::Cli::Shell.new(io, CliHelpers::NoAws.new)
+
+    assert_same io.err, shell.stderr
+  end
+
+  def test_cli_aws_seam_delegates_to_sdk_adapters_without_network
+    require "aws-sdk-core"
+    previous = Aws.config.dup
+    Aws.config[:stub_responses] = true
+
+    assert_equal "eu-west-1", RubyCdk::Cli::Aws.region(profile: nil, region: "eu-west-1")
+
+    clients = RubyCdk::Cli::Aws.clients(profile: nil, region: "eu-west-1")
+    assert_instance_of RubyCdk::Deploy::Sdk::CloudFormationClient, clients.cfn
+    assert_instance_of RubyCdk::Deploy::Sdk::ObjectStoreClient, clients.store
+
+    ec2 = RubyCdk::Cli::Aws.ec2_client(profile: nil, region: "eu-west-1")
+    assert_instance_of RubyCdk::Deploy::Sdk::Ec2Client, ec2
+
+    ssm = RubyCdk::Cli::Aws.ssm_client(profile: nil, region: "eu-west-1")
+    assert_instance_of RubyCdk::Deploy::Sdk::SsmClient, ssm
+  ensure
+    Aws.config.replace(previous) if previous
   end
 end

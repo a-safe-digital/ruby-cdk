@@ -56,6 +56,16 @@ class ValidationCorpusTest < Minitest::Test
     end
   end
 
+  def test_corpus_check_records_unparseable_json_files
+    Dir.mktmpdir do |dir|
+      bad = File.join(dir, "broken.template.json")
+      File.write(bad, "{ not json")
+      check = RubyCdk::Validation::CorpusCheck.new(dir, stateful_types: STATEFUL_TYPES)
+
+      assert_equal [ bad ], check.unparseable
+    end
+  end
+
   private
 
   # An exception names a file (the name under templates/), a rule and, when it names

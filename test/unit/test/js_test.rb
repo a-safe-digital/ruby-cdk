@@ -43,7 +43,8 @@ class TestKitJsTest < Minitest::Test
     numbers = {
       2.0 => "2", -2.0 => "-2", 2.5 => "2.5", 0.1 => "0.1", 1e20 => "100000000000000000000",
       1e21 => "1e+21", 1.5e21 => "1.5e+21", 0.00001 => "0.00001", 0.000001 => "0.000001",
-      1e-7 => "1e-7", 1.5e-7 => "1.5e-7", Float::NAN => "NaN", Float::INFINITY => "Infinity"
+      1e-7 => "1e-7", 1.5e-7 => "1.5e-7", Float::NAN => "NaN", Float::INFINITY => "Infinity",
+      -42.5 => "-42.5", 123.456 => "123.456", 1200.5 => "1200.5"
     }
 
     numbers.each { |value, expected| assert_equal expected, Js.number_string(value), "String(#{value})" }
@@ -236,5 +237,11 @@ class TestKitJsTest < Minitest::Test
     assert_equal "object", get_type.call(nil)
     assert_equal "undefined", get_type.call(UNDEFINED)
     assert_equal "string", get_type.call("s")
+  end
+
+  def test_typeof_handles_callables_and_string_handles_symbols
+    assert_equal "function", Js.typeof(-> { })
+    assert_equal "function", Js.typeof(method(:to_s))
+    assert_equal "example", Js.string(:example)
   end
 end

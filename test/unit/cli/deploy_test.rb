@@ -311,4 +311,36 @@ class CliDeployTest < CliHelpers::TestCase
     assert_match(%r{cdk\.rb: line 6, in }, result.err.string)
     assert_empty aws.client_calls
   end
+
+  def test_a_large_template_is_published_to_the_asset_bucket_before_change_set
+    write_app(<<~RUBY)
+      require "ruby-cdk"
+      RubyCdk::App.new do |app|
+        RubyCdk::Stack.new(app, "big", env: RubyCdk::Env.new(account: "#{CliHelpers::ACCOUNT}", region: "#{CliHelpers::REGION}")) do
+          resource("Queue", "AWS::SQS::Queue", metadata: { "Pad" => "x" * 60_000 })
+        end
+      end
+    RUBY
+    aws = CliHelpers::FakeAws.new
+    aws.store.bucket(RubyCdk::Assets.bucket_name(CliHelpers::ACCOUNT, CliHelpers::REGION))
+
+    result = cli("deploy", "--yes", aws:)
+
+    assert_equal 0, result.code
+    created_call = aws.cfn.calls_to(:create_change_set).first
+    assert_nil created_call.kwargs[:template]
+    assert_match(%r{\Ahttps://s3\.eu-west-1\.amazonaws\.com/ruby-cdk-assets-111122223333-eu-west-1/templates/big/[0-9a-f]{64}\.json\z},
+      created_call.kwargs[:template_url])
+  end
+
+  def test_an_empty_outputs_file_is_a_usage_error
+    write_app(ONE_STACK)
+    aws = CliHelpers::FakeAws.new
+
+    result = cli("deploy", "--outputs-file=", *unattended, aws:)
+
+    assert_equal 1, result.code
+    assert_includes result.err.string, "--outputs-file must not be empty"
+    assert_empty aws.client_calls
+  end
 end

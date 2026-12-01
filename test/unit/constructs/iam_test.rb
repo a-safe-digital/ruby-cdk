@@ -233,6 +233,34 @@ class ConstructsIamTest < CoreHelpers::TestCase
     RubyCdk::Test.template(built).has_resource_properties("AWS::IAM::Role", { "ManagedPolicyArns" => [ "managed1", "managed2" ] })
   end
 
+  def test_role_policy_statement_and_grant_accessors_and_validations
+    built, role = build_stack do
+      RubyCdk::IAM::Role.new(self, "Worker", assumed_by: { Service: "ec2.amazonaws.com" })
+    end
+
+    assert_equal({ "Ref" => "WorkerResource" }, role.role_name)
+    assert_same role, role.grant_principal
+    RubyCdk::Test.template(built).has_resource_properties("AWS::IAM::Role", {
+      "AssumeRolePolicyDocument" => {
+        "Statement" => [ { "Action" => "sts:AssumeRole", "Effect" => "Allow", "Principal" => { "Service" => "ec2.amazonaws.com" } } ],
+        "Version" => "2012-10-17"
+      }
+    })
+
+    assert_raises(RubyCdk::UsageError) { role.to_inline_policy([], name: "") }
+    assert_raises(RubyCdk::UsageError) { role.add_managed_policy("") }
+    assert_raises(RubyCdk::UsageError) { role.add_to_policy("not-a-statement") }
+    assert_raises(RubyCdk::UsageError) { role.grant_assume_role(123) }
+
+    assert_raises(RubyCdk::UsageError) { RubyCdk::IAM::PolicyStatement.principal_fragment(123) }
+    assert_raises(RubyCdk::UsageError) { RubyCdk::IAM::PolicyStatement.stringify("bad", "conditions") }
+    assert_raises(RubyCdk::UsageError) { RubyCdk::IAM::PolicyStatement.new(actions: [ "" ]) }
+    assert_raises(RubyCdk::UsageError) { RubyCdk::IAM::PolicyStatement.new(resources: [ 123 ]) }
+
+    grant = RubyCdk::Constructs::Grant.add_to_principal("arn:aws:iam::123456789012:user/alice", [ "s3:GetObject" ], [ "*" ])
+    assert_raises(RubyCdk::UsageError) { grant.apply_to("not-a-role") }
+  end
+
   private
 
   # One stack in an App with the test env, whose build is the block. Answers

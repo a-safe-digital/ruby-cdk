@@ -125,6 +125,18 @@ class ConstructsSSMParameterTest < CoreHelpers::TestCase
     })
   end
 
+  def test_logical_id_and_non_string_description_or_allowed_pattern
+    _, param = build_stack { RubyCdk::SSM::Parameter.new(self, "One", value: "abc") }
+    assert_equal "OneResource", param.logical_id
+
+    assert_raises(RubyCdk::UsageError) do
+      build_stack { RubyCdk::SSM::Parameter.new(self, "One", value: "abc", description: 123) }
+    end
+    assert_raises(RubyCdk::UsageError) do
+      build_stack { RubyCdk::SSM::Parameter.new(self, "One", value: "abc", allowed_pattern: 123) }
+    end
+  end
+
   private
 
   # One stack in an App with the test env, whose build is the block. Answers

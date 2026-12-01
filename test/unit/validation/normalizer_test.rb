@@ -118,6 +118,36 @@ class ValidationNormalizerTest < Minitest::Test
     assert_nil RubyCdk::Validation::Normalizer.normalize(nil)
   end
 
+  def test_map_of_list_with_definition_passes_through_and_ambiguous_keys_resolve_as_ambiguous
+    template = {
+      "Resources" => {
+        "Ext" => {
+          "Type" => "AWS::AppConfig::Extension",
+          "Properties" => {
+            "Name" => "my-ext",
+            "Actions" => { "PRE_CREATE_HOSTED_CONFIGURATION_VERSION" => [ { "Name" => "a", "RoleArn" => "r", "Uri" => "u" } ] }
+          }
+        }
+      }
+    }
+    normalized = RubyCdk::Validation::Normalizer.normalize(template)
+    assert_equal [ { "Name" => "a", "RoleArn" => "r", "Uri" => "u" } ],
+      normalized.dig("Resources", "Ext", "Properties", "Actions", "PRE_CREATE_HOSTED_CONFIGURATION_VERSION")
+
+    ambiguous_type = RubyCdk::Schema::TypeSchema.new(
+      name: "AWS::Test::Ambiguous",
+      properties: {
+        "FooBar" => RubyCdk::Schema::PropertySchema.new(name: "FooBar", kind: :string, item_kind: nil, definition: nil,
+          required: false, update_behaviour: :mutable, allowed_values: nil, pattern: nil, unique_items: nil),
+        "Foo_Bar" => RubyCdk::Schema::PropertySchema.new(name: "Foo_Bar", kind: :string, item_kind: nil, definition: nil,
+          required: false, update_behaviour: :mutable, allowed_values: nil, pattern: nil, unique_items: nil)
+      },
+      definitions: {}, required: [], create_only: [], read_only: [],
+      documentation_url: nil, source: :provider_schema, additional_properties: false
+    )
+    assert_equal [ :ambiguous, nil ], RubyCdk::Validation::Normalizer.resolve("foo_bar", ambiguous_type)
+  end
+
   private
 
   def normalize(name)

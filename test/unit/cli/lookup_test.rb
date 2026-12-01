@@ -396,4 +396,72 @@ class CliLookupTest < CliHelpers::TestCase
     assert_empty ssm.calls, "no parameter was read with the wrong credentials"
     refute File.exist?(cache_file), "nothing was cached"
   end
+
+  def test_missing_app_file_is_a_usage_error
+    result = cli("lookup", "--app", "missing.rb")
+
+    assert_equal 1, result.code
+    assert_includes result.err.string, "There is no app file at"
+  end
+
+  def test_vpc_lookup_forwards_tag_filters_to_ec2_client
+    write_app(<<~RUBY)
+      require "ruby-cdk"
+      RubyCdk::App.new do |app|
+        RubyCdk::Stack.new(app, "net", env: RubyCdk::Env.new(account: "#{ACCOUNT}", region: "#{REGION}")) do
+          vpc = RubyCdk::EC2::Vpc.from_lookup(self, "Net", tags: { "Env" => "prod" })
+          resource("Use", "AWS::SNS::Topic", properties: { "TopicName" => vpc.vpc_id })
+        end
+      end
+    RUBY
+    ec2 = FakeEc2.new(answers: { nil => answer_for("vpc-tagged") })
+    aws = LookupAws.new(ec2)
+
+    result = cli("lookup", aws: aws)
+
+    assert_equal 0, result.code
+    assert_equal [ { vpc_id: nil, tags: { "Env" => "prod" } } ], ec2.calls
+  end
+
+  def test_unknown_lookup_provider_is_refused_in_client_and_query_dispatch
+    write_app(<<~RUBY)
+      require "ruby-cdk"
+      RubyCdk::App.new do |app|
+        RubyCdk::Stack.new(app, "net", env: RubyCdk::Env.new(account: "#{ACCOUNT}", region: "#{REGION}")) do
+          query = RubyCdk::Context::Query.new(provider: "route53", account: "#{ACCOUNT}", region: "#{REGION}", args: {})
+          raise RubyCdk::Context::Miss.new(query: query, path: "#{cache_file}", where: "custom")
+        end
+      end
+    RUBY
+    aws = LookupAws.new(FakeEc2.new)
+
+    result = cli("lookup", aws: aws)
+
+    assert_equal 1, result.code
+    assert_includes result.err.string, "No adapter answers a route53 lookup"
+
+    unknown_query = RubyCdk::Context::Query.new(provider: "route53", account: ACCOUNT, region: REGION, args: {})
+    error = assert_raises RubyCdk::PreconditionError do
+      RubyCdk::Cli::Lookup.answer_query(FakeEc2.new, unknown_query)
+    end
+    assert_includes error.message, "No adapter answers a route53 lookup"
+  end
+
+  def test_a_query_that_keeps_missing_after_caching_raises_answered_twice
+    write_app(<<~RUBY)
+      require "ruby-cdk"
+      RubyCdk::App.new do |app|
+        RubyCdk::Stack.new(app, "net", env: RubyCdk::Env.new(account: "#{ACCOUNT}", region: "#{REGION}")) do
+          query = RubyCdk::Context::Query.new(provider: "vpc", account: "#{ACCOUNT}", region: "#{REGION}", args: { "vpc-id" => "vpc-111" })
+          raise RubyCdk::Context::Miss.new(query: query, path: "#{cache_file}", where: "looping")
+        end
+      end
+    RUBY
+    aws = LookupAws.new(FakeEc2.new(answers: { "vpc-111" => answer_for("vpc-111") }))
+
+    result = cli("lookup", aws: aws)
+
+    assert_equal 1, result.code
+    assert_includes result.err.string, "was answered into the cache and the app still misses it"
+  end
 end

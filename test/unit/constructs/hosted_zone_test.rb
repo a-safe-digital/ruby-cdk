@@ -307,6 +307,33 @@ class ConstructsHostedZoneTest < CoreHelpers::TestCase
     })
   end
 
+  def test_record_set_accessors_structured_value_validations_and_stackless_vpc
+    zone = a_private_zone
+    rec = RubyCdk::Route53::ARecord.new(zone, "Web", record_name: "www", values: [ "1.2.3.4" ])
+    assert_equal "ZoneWebResource", rec.logical_id
+    assert_equal({ "Ref" => "ZoneWebResource" }, rec.domain_name)
+
+    assert_raises(RubyCdk::UsageError) do
+      RubyCdk::Route53::SrvRecord.new(zone, "BadSrvHost", values: [ { priority: 1, weight: 1, port: 80, host_name: "" } ])
+    end
+    assert_raises(RubyCdk::UsageError) do
+      RubyCdk::Route53::CaaRecord.new(zone, "BadCaaShape", values: [ "not-a-hash" ])
+    end
+    assert_raises(RubyCdk::UsageError) do
+      RubyCdk::Route53::CaaRecord.new(zone, "BadCaaVal", values: [ { flag: 0, tag: :issue, value: "" } ])
+    end
+    assert_raises(RubyCdk::UsageError) do
+      RubyCdk::Route53::MxRecord.new(zone, "BadMxShape", values: [ "not-a-hash" ])
+    end
+    assert_raises(RubyCdk::UsageError) do
+      RubyCdk::Route53::MxRecord.new(zone, "BadMxHost", values: [ { priority: 10, host_name: "" } ])
+    end
+
+    stackless = Struct.new(:vpc_id).new("vpc-123")
+    error = assert_raises(RubyCdk::UsageError) { zone.add_vpc(stackless) }
+    assert_includes error.message, "a VPC entry is built in a Stack"
+  end
+
   private
 
   def zone_of_name(name, **options)

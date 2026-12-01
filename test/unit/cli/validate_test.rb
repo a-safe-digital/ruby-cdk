@@ -219,4 +219,18 @@ class CliValidateTest < CliHelpers::TestCase
 
     assert_match(%r{add it, as Role or in snake_case as role}, result.err.string)
   end
+
+  def test_extra_tree_validator_issues_and_hints_are_printed
+    RubyCdk::Synth.register_validator(->(_context) do
+      [ RubyCdk::Issue.new(rule: "V99", path: "Stack", message: "custom tree finding", hint: "fix the custom tree finding") ]
+    end)
+    write_app(ONE_STACK)
+
+    result = cli("validate")
+
+    assert_equal 2, result.code
+    assert_includes result.err.string, "  V99 Stack: custom tree finding\n"
+    assert_includes result.err.string, "    fix the custom tree finding\n"
+    assert_includes result.err.string, "hello: 0 error(s), 0 warning(s), 1 from the tree\n"
+  end
 end

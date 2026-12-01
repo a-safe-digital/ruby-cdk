@@ -163,8 +163,10 @@ module RubyCdk
     #
     # Declared here because it is the tree's contract. The synth component
     # implements it by reopening this class: core does not depend on synth.
+    # :nocov: contract stub replaced at load time when the umbrella loads synth
     def synth(validate: true)
       raise NotImplementedError, "added by the synth component"
     end
+    # :nocov:
   end
 end

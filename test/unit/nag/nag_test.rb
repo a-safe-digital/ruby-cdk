@@ -184,4 +184,72 @@ class NagTest < Minitest::Test
     assert_equal expected, output.lines.map(&:chomp)
     assert_equal [ "ruby_cdk/errors.rb" ], output.lines.grep(/ruby_cdk\/[^\/]+\.rb/).map(&:chomp) - [ "ruby_cdk/nag.rb" ]
   end
+
+  def test_malformed_resource_metadata_suppressions_warn_and_are_ignored
+    template = {
+      "Resources" => {
+        "Vol" => {
+          "Type" => "AWS::EC2::Volume",
+          "Properties" => { "Encrypted" => false },
+          "Metadata" => {
+            "RubyCdk::Nag" => {
+              "RulesToSuppress" => [
+                "not-a-hash",
+                { "Id" => "RC-EBS-001", "Reason" => "ok", "Extra" => "bad" },
+                { "Id" => "RC-BOGUS-999", "Reason" => "unknown rule" },
+                { "Id" => "RC-EBS-001", "Reason" => "   " }
+              ]
+            }
+          }
+        }
+      }
+    }
+
+    report = RubyCdk::Nag.check(template)
+
+    assert_equal 1, report.violations.length
+    assert_equal 4, report.warnings.length
+    assert_includes report.warnings[0].message, "is not written as"
+    assert_includes report.warnings[1].message, "is not written as"
+    assert_includes report.warnings[2].message, "no rule has that id"
+    assert_includes report.warnings[3].message, "without a reason"
+  end
+
+  def test_rule_definition_problems_uncaught_undecided_errors_and_unimplemented_audit
+    no_target = Class.new(RubyCdk::Nag::Rule) do
+      id "RC-TEST-001"
+      description "missing applies_to"
+      severity :low
+    end
+    assert_includes no_target.definition_problems.first, "names no resource type"
+
+    undecided_rule = Class.new(RubyCdk::Nag::Rule) do
+      id "RC-TEST-002"
+      description "raises undecided directly"
+      severity :low
+      applies_to "AWS::S3::Bucket"
+      def audit
+        undecided("Properties.Foo", "cannot inspect")
+      end
+    end
+    outcome = undecided_rule.new({ "Type" => "AWS::S3::Bucket" }, logical_id: "B", config: RubyCdk::Nag::Config.default).run
+    assert_equal 1, outcome.skipped.length
+    assert_equal "cannot inspect", outcome.skipped.first.reason
+
+    crashing_rule = Class.new(RubyCdk::Nag::Rule) do
+      id "RC-TEST-003"
+      description "raises standard error"
+      severity :low
+      applies_to "AWS::S3::Bucket"
+      def audit
+        raise "boom"
+      end
+    end
+    crash = crashing_rule.new({ "Type" => "AWS::S3::Bucket" }, logical_id: "B", config: RubyCdk::Nag::Config.default).run
+    assert_equal 1, crash.skipped.length
+    assert_includes crash.skipped.first.reason, "RuntimeError: boom"
+
+    base_rule = RubyCdk::Nag::Rule.new({ "Type" => "AWS::S3::Bucket" }, logical_id: "B", config: RubyCdk::Nag::Config.default)
+    assert_raises(NotImplementedError) { base_rule.audit }
+  end
 end

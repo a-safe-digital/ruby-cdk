@@ -412,4 +412,77 @@ class DeployHotswapTest < Minitest::Test
     assert_equal 1, client.calls_to(:create_change_set).size
     assert_empty client.calls_to(:update_stack)
   end
+
+  def test_plan_rejects_template_attributes_sections_unknown_keys_removals_type_changes_and_ecr_images
+    old = {
+      "Description" => "old",
+      "Parameters" => { "Env" => { "Type" => "String", "Default" => "dev" } },
+      "Outputs" => { "Url" => { "Value" => "https://old" } },
+      "CustomTop" => "v1",
+      "Resources" => {
+        "Gone" => { "Type" => "AWS::SQS::Queue" },
+        "Morph" => { "Type" => "AWS::SNS::Topic" },
+        "ImageFn" => { "Type" => "AWS::Lambda::Function", "Properties" => {
+          "Code" => { "ImageUri" => "111122223333.dkr.ecr.eu-west-1.amazonaws.com/app:v1" }
+        } }
+      }
+    }
+    new = {
+      "Description" => "new",
+      "Parameters" => { "Env" => { "Type" => "String", "Default" => "prod" } },
+      "Outputs" => { "Url" => { "Value" => "https://new" } },
+      "CustomTop" => "v2",
+      "Resources" => {
+        "Morph" => { "Type" => "AWS::SQS::Queue" },
+        "ImageFn" => { "Type" => "AWS::Lambda::Function", "Properties" => {
+          "Code" => { "ImageUri" => "111122223333.dkr.ecr.eu-west-1.amazonaws.com/app:v2" }
+        } }
+      }
+    }
+
+    plan = D::Hotswap.plan(RubyCdk::Diff.of(old, new, stack_name: "blog"))
+
+    refute_predicate plan, :hotswappable?
+    assert_empty plan.swapped
+    reasons = plan.rejected.map(&:reason)
+    assert reasons.any? { |r| r.include?("template's own attributes changed") }
+    assert reasons.any? { |r| r == "output was changed" }
+    assert reasons.any? { |r| r.include?("template section 'Parameters' changed") }
+    assert reasons.any? { |r| r.include?("template key 'CustomTop' changed") }
+    assert reasons.any? { |r| r.include?("resource 'Gone' was destroyed") }
+    assert reasons.any? { |r| r.include?("had its type changed from 'AWS::SNS::Topic' to 'AWS::SQS::Queue'") }
+    assert reasons.any? { |r| r.include?("ECR image") }
+
+    clean = D::Hotswap.plan(RubyCdk::Diff.of(
+      JSON.parse(lambda_template(code_key: "a")),
+      JSON.parse(lambda_template(code_key: "b")),
+      stack_name: "blog"
+    ))
+    assert_predicate clean, :hotswappable?
+  end
+
+  def test_hotswap_reports_rejected_output_changes_with_output_format
+    client = D::Fakes::CfnClient.new
+    given_deployed_function(client)
+    body = JSON.parse(lambda_template(code_key: "new-key"))
+    body["Outputs"] = { "Endpoint" => { "Value" => "https://example.com" } }
+    output = D::Fakes::Output.new
+
+    result = deploy_hotswap(client, JSON.generate(body), output)
+
+    assert_equal :no_changes, result.outcome
+    assert_includes output.announcements, "    output: Endpoint, reason: output was changed"
+  end
+
+  def test_hotswap_with_force_and_no_semantic_diff_returns_no_changes_without_updating
+    client = D::Fakes::CfnClient.new
+    given_deployed_function(client)
+    output = D::Fakes::Output.new
+
+    result = deploy_hotswap(client, lambda_template(code_key: "old-key"), output, options: hotswap_options(force: true))
+
+    assert_equal :no_changes, result.outcome
+    assert_empty client.calls_to(:update_stack)
+    assert_empty client.calls_to(:create_change_set)
+  end
 end

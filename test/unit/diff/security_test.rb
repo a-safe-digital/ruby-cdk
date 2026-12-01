@@ -272,6 +272,95 @@ module DiffTests
       assert_equal "pid", object["identity_center"]["assignments"]["additions"].first["principal_id"]
     end
 
+    def test_lambda_permission_renders_wildcard_and_service_principals
+      wild = { "Type" => "AWS::Lambda::Permission", "Properties" => {
+        "Action" => "lambda:InvokeFunction", "FunctionName" => "fn", "Principal" => "*"
+      } }
+      svc = { "Type" => "AWS::Lambda::Permission", "Properties" => {
+        "Action" => "lambda:InvokeFunction", "FunctionName" => "fn", "Principal" => "s3.amazonaws.com"
+      } }
+      security = RubyCdk::Diff.of({ "Resources" => {} }, { "Resources" => { "Wild" => wild, "Svc" => svc } }).security
+      principals = security.statement_additions.map { |statement| statement.render[:principal] }.sort
+
+      assert_equal [ "*", "Service:s3.amazonaws.com" ], principals
+    end
+
+    def test_statements_render_intrinsics_arrays_scalars_and_serialized_expressions
+      role_res = role("R", policies: [
+        { "PolicyName" => "joined", "PolicyDocument" => { "Statement" => [
+          { "Effect" => "Allow",
+            "Action" => [ "s3:GetObject", 42 ],
+            "Resource" => [
+              { "Fn::Join" => [ "", [ "arn:", { "Ref" => "AWS::Partition" }, ":s3:::b" ] ] },
+              { "Fn::Join" => "malformed" },
+              { "Fn::Sub" => "arn:${AWS::AccountId}:s3:::c" }
+            ] },
+          { "Ref" => "DynamicStatement" }
+        ] } }
+      ])
+      empty_policy = { "Empty" => { "Type" => "AWS::IAM::Policy", "Properties" => {
+        "Roles" => [ "R" ], "PolicyDocument" => { "Statement" => nil }
+      } } }
+      security = RubyCdk::Diff.of({ "Resources" => {} }, { "Resources" => role_res.merge(empty_policy) }).security
+
+      assert_equal 2, security.statement_additions.length
+      normal = security.statement_additions.find { |s| s.serialized.nil? }
+      serialized = security.statement_additions.find(&:serialized)
+
+      assert_equal "42\ns3:GetObject", normal.render[:action]
+      assert_includes normal.render[:resource], "arn:${AWS::Partition}:s3:::b"
+      assert_includes normal.render[:resource], '{"Fn::Join":"malformed"}'
+      assert_includes normal.render[:resource], '{"Fn::Sub":"arn:${AWS::AccountId}:s3:::c"}'
+      assert_equal "${DynamicStatement}", serialized.serialized
+      assert_equal({ "serialized" => "${DynamicStatement}" }, serialized.to_h)
+      assert_equal "${DynamicStatement}", serialized.render[:resource]
+    end
+
+    def test_security_group_rule_describes_port_ranges_group_peers_prefix_lists_and_missing_peers
+      rules = [
+        { "IpProtocol" => "tcp", "FromPort" => 8000, "ToPort" => 8080, "SourceSecurityGroupId" => "sg-123" },
+        { "IpProtocol" => "tcp", "FromPort" => 443, "ToPort" => 443, "SourcePrefixListId" => "pl-456" },
+        { "IpProtocol" => "-1" }
+      ]
+      security = RubyCdk::Diff.of({ "Resources" => {} }, { "Resources" => { "Web" => group({ "SecurityGroupIngress" => rules }) } }).security
+
+      protocols = security.rule_additions.map(&:describe_protocol).sort
+      peers = security.rule_additions.map(&:describe_peer).sort
+      assert_equal [ "Everything", "TCP 443", "TCP 8000-8080" ], protocols
+      assert_equal [ "?", "pl-456", "sg-123" ], peers
+    end
+
+    def test_unchanged_managed_policies_and_identity_center_entries_match_and_serialize
+      kept_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      added_arn = "arn:aws:iam::aws:policy/PowerUserAccess"
+      assignment = { "Type" => "AWS::SSO::Assignment", "Properties" => {
+        "InstanceArn" => "arn:aws:sso:::instance/i", "PermissionSetArn" => "arn:aws:sso:::permissionSet/p",
+        "PrincipalId" => "pid", "PrincipalType" => "USER", "TargetId" => "111122223333", "TargetType" => "AWS_ACCOUNT"
+      } }
+      attrs = { "Type" => "AWS::SSO::InstanceAccessControlAttributeConfiguration", "Properties" => {
+        "InstanceArn" => "arn:aws:sso:::instance/i",
+        "AccessControlAttributes" => [ { "Key" => "dept", "Value" => { "Source" => [ "eng" ] } } ]
+      } }
+      pset = { "Type" => "AWS::SSO::PermissionSet", "Properties" => {
+        "Name" => "ops", "InstanceArn" => "arn:aws:sso:::instance/i"
+      } }
+      old = { "Resources" => role("Op", managed_policy_arns: [ kept_arn ]).merge("Grant" => assignment, "Attrs" => attrs) }
+      new = { "Resources" => role("Op", managed_policy_arns: [ kept_arn, added_arn ]).merge(
+        "Grant" => assignment, "Attrs" => attrs, "NewAttrs" => attrs, "PSet" => pset
+      ) }
+      security = RubyCdk::Diff.of(old, new).security
+
+      assert_equal [ added_arn ], security.managed_policy_additions.map(&:arn)
+      assert_empty security.managed_policy_removals
+      assert_empty security.sso_assignment_additions
+      assert_equal 1, security.sso_instance_config_additions.length
+
+      serialized = security.to_h
+      assert_equal [ { "identity" => "${Op}", "arn" => added_arn } ], serialized["managed_policies"]["additions"]
+      assert_equal "ops", serialized["identity_center"]["permission_sets"]["additions"].first["name"]
+      assert_equal "${NewAttrs}", serialized["identity_center"]["instance_configs"]["additions"].first["logical_id"]
+    end
+
     private
 
     # The AWS::EC2::SecurityGroup resource definition, its properties as

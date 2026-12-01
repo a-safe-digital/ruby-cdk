@@ -127,9 +127,11 @@ module RubyCdk
     #
     # Declared here because it is the tree's contract. The assets component
     # implements it by reopening this class: core does not depend on assets.
+    # :nocov: contract stub replaced at load time when the umbrella loads assets
     def asset
       raise NotImplementedError, "added by the assets component"
     end
+    # :nocov:
 
     # "#{stack_name}-#{suffix}-<hash>": lower-case letters, digits and hyphens.
     # The hash is the first eight hex characters of SHA-256 over
@@ -183,9 +185,11 @@ module RubyCdk
     #
     # Declared here because it is the tree's contract. The synth component
     # implements it by reopening this class: core does not depend on synth.
+    # :nocov: contract stub replaced at load time when the umbrella loads synth
     def to_template
       raise NotImplementedError, "added by the synth component"
     end
+    # :nocov:
 
     # The stacks this one depends on, in the order they were added.
     def dependencies

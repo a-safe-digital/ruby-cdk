@@ -245,4 +245,45 @@ class ValidationStructureTest < Minitest::Test
     assert_empty report.errors
     assert_match(/\[0-9\]\+/, report.warnings.first.message)
   end
+
+  def test_v4_reports_ambiguous_folded_property_names_and_v6_checks_timestamps_and_rule_defaults
+    ambiguous_type = RubyCdk::Schema::TypeSchema.new(
+      name: "AWS::Test::Ambiguous",
+      properties: {
+        "FooBar" => RubyCdk::Schema::PropertySchema.new(name: "FooBar", kind: :string, item_kind: nil, definition: nil,
+          required: false, update_behaviour: :mutable, allowed_values: nil, pattern: nil, unique_items: nil),
+        "Foo_Bar" => RubyCdk::Schema::PropertySchema.new(name: "Foo_Bar", kind: :string, item_kind: nil, definition: nil,
+          required: false, update_behaviour: :mutable, allowed_values: nil, pattern: nil, unique_items: nil)
+      },
+      definitions: {}, required: [], create_only: [], read_only: [],
+      documentation_url: nil, source: :provider_schema, additional_properties: false
+    )
+    original_type = RubyCdk::Schema.method(:type)
+    RubyCdk::Schema.define_singleton_method(:type) do |name|
+      name == "AWS::Test::Ambiguous" ? ambiguous_type : original_type.call(name)
+    end
+    begin
+      context = RubyCdk::Validation::Context.new(
+        stack: nil,
+        template: { "Resources" => { "A" => { "Type" => "AWS::Test::Ambiguous", "Properties" => { "foo_bar" => "x" } } } },
+        issues: []
+      )
+      issues = RubyCdk::Validation.rule("V4").call(context)
+      assert_equal 1, issues.length
+      assert_includes issues.first.message, "could name FooBar and Foo_Bar"
+    ensure
+      RubyCdk::Schema.define_singleton_method(:type, original_type)
+    end
+
+    ts_bad = report_for({
+      "Resources" => {
+        "Cfg" => { "Type" => "AWS::APIPortal::DiscoveryConfiguration", "Properties" => { "CreatedAt" => 123 } }
+      }
+    })
+    assert_includes ts_bad.errors.map(&:rule), "V6"
+
+    warning = RubyCdk::Validation::Warning.new(rule: "V1", path: "X", message: "msg", hint: nil)
+    assert_equal :warning, warning.severity
+    assert_raises(NotImplementedError) { RubyCdk::Validation::Rule.new.call(nil) }
+  end
 end

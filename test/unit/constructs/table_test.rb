@@ -209,6 +209,15 @@ class ConstructsTableTest < CoreHelpers::TestCase
       template.get([ "Resources", "Table2Resource", "Properties", "SSESpecification", "KMSMasterKeyId" ]).as_object)
   end
 
+  def test_table_logical_id_and_empty_table_name_refusal
+    _, tbl = build_stack { RubyCdk::DynamoDB::Table.new(self, "Items", partition_key: { name: "id", type: :string }) }
+    assert_equal "ItemsResource", tbl.logical_id
+
+    assert_raises(RubyCdk::UsageError) do
+      build_stack { RubyCdk::DynamoDB::Table.new(self, "Items", partition_key: { name: "id", type: :string }, table_name: "") }
+    end
+  end
+
   private
 
   # One stack in an App with the test env, whose build is the block. Answers

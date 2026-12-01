@@ -169,6 +169,101 @@ module DiffTests
       assert_includes text, "    └─ [-] keep"
     end
 
+    def test_managed_policy_additions_and_removals_render_in_policy_table
+      old = { "Resources" => { "Role" => { "Type" => "AWS::IAM::Role", "Properties" => {
+        "ManagedPolicyArns" => [ "arn:aws:iam::aws:policy/ReadOnlyAccess" ]
+      } } } }
+      new = { "Resources" => { "Role" => { "Type" => "AWS::IAM::Role", "Properties" => {
+        "ManagedPolicyArns" => [ "arn:aws:iam::aws:policy/PowerUserAccess" ]
+      } } } }
+      text = RubyCdk::Diff.render(RubyCdk::Diff.of(old, new, stack_name: "iam"), security_only: true)
+
+      assert_includes text, "IAM Policy Changes"
+      assert_includes text, "+  ${Role}   arn:aws:iam::aws:policy/PowerUserAccess"
+      assert_includes text, "-  ${Role}   arn:aws:iam::aws:policy/ReadOnlyAccess"
+    end
+
+    def test_sso_permission_set_table_renders_boundaries_and_customer_managed_references
+      old = { "Resources" => {
+        "OldSet" => { "Type" => "AWS::SSO::PermissionSet", "Properties" => {
+          "Name" => "old", "InstanceArn" => "arn:aws:sso:::instance/i",
+          "PermissionsBoundary" => { "ManagedPolicyArn" => "arn:aws:iam::aws:policy/ReadOnlyAccess" },
+          "CustomerManagedPolicyReferences" => [ { "Name" => "corp", "Path" => "/team/" }, "bare" ]
+        } }
+      } }
+      new = { "Resources" => {
+        "RefSet" => { "Type" => "AWS::SSO::PermissionSet", "Properties" => {
+          "Name" => "ref", "InstanceArn" => "arn:aws:sso:::instance/i",
+          "PermissionsBoundary" => { "CustomerManagedPolicyReference" => { "Name" => "bound", "Path" => "/b/" } }
+        } },
+        "EmptyBoundarySet" => { "Type" => "AWS::SSO::PermissionSet", "Properties" => {
+          "Name" => "empty", "InstanceArn" => "arn:aws:sso:::instance/i",
+          "PermissionsBoundary" => {}
+        } }
+      } }
+      text = RubyCdk::Diff.render(RubyCdk::Diff.of(old, new, stack_name: "sso"), security_only: true)
+
+      assert_includes text, "IAM Identity Center Changes"
+      assert_includes text, "ManagedPolicyArn: arn:aws:iam::aws:policy/ReadOnlyAccess"
+      assert_includes text, "CustomerManagedPolicyReference: {"
+      assert_includes text, "Name: bound, Path: /b/"
+      assert_includes text, "Name: corp, Path: /team/"
+      assert_includes text, "-  ${OldSet}"
+      assert_includes text, "+  ${EmptyBoundarySet}"
+    end
+
+    def test_sso_instance_config_assignment_and_security_group_removals_render
+      old = { "Resources" => {
+        "OldAttrs" => { "Type" => "AWS::SSO::InstanceAccessControlAttributeConfiguration", "Properties" => {
+          "InstanceArn" => "arn:aws:sso:::instance/i"
+        } },
+        "OldGrant" => { "Type" => "AWS::SSO::Assignment", "Properties" => {
+          "InstanceArn" => "arn:aws:sso:::instance/i", "PermissionSetArn" => "arn:aws:sso:::permissionSet/p",
+          "PrincipalId" => "pid", "PrincipalType" => "USER", "TargetId" => "111122223333", "TargetType" => "AWS_ACCOUNT"
+        } },
+        "Web" => { "Type" => "AWS::EC2::SecurityGroup", "Properties" => {
+          "GroupDescription" => "web",
+          "SecurityGroupEgress" => [ { "CidrIp" => "0.0.0.0/0", "FromPort" => 443, "ToPort" => 443, "IpProtocol" => "tcp" } ]
+        } }
+      } }
+      new = { "Resources" => {
+        "NewAttrs" => { "Type" => "AWS::SSO::InstanceAccessControlAttributeConfiguration", "Properties" => {
+          "InstanceArn" => "arn:aws:sso:::instance/i",
+          "AccessControlAttributes" => [
+            { "Key" => "dept", "Value" => { "Source" => %w[finance ops] } },
+            { "Key" => "team", "Value" => { "Source" => "core" } },
+            "bare"
+          ]
+        } },
+        "Web" => { "Type" => "AWS::EC2::SecurityGroup", "Properties" => {
+          "GroupDescription" => "web", "SecurityGroupEgress" => []
+        } }
+      } }
+      text = RubyCdk::Diff.render(RubyCdk::Diff.of(old, new, stack_name: "sec"), security_only: true)
+
+      assert_includes text, "IAM Identity Center Changes"
+      assert_includes text, "Key: dept, Values: [finance, ops]"
+      assert_includes text, "Key: team, Values: [core]"
+      assert_includes text, "-  ${OldAttrs}"
+      assert_includes text, "-  ${OldGrant}"
+      assert_includes text, "-  ${Web.GroupId}  Out  TCP 443"
+    end
+
+    def test_removed_template_attributes_and_unknown_sections_render_with_minus_marker
+      old = {
+        "Description" => "old desc",
+        "Parameters" => { "Gone" => { "Type" => "String" } },
+        "CustomSection" => { "flag" => true }
+      }
+      new = { "Resources" => {} }
+      text = RubyCdk::Diff.render(RubyCdk::Diff.of(old, new, stack_name: "clean"))
+
+      assert_includes text, "[-] Description: old desc"
+      assert_includes text, '[-] Parameter Gone: {"Type":"String"}'
+      assert_includes text, "Other Changes"
+      assert_includes text, '[-] Unknown CustomSection: {"flag":true}'
+    end
+
     private
 
     def role_with_statement(action, principal = "*", with_condition: false)

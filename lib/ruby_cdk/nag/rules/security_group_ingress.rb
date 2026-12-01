@@ -60,6 +60,7 @@ module RubyCdk
 
         protected
 
+        # :nocov: abstract base stubs; overridden by every SecurityGroupRule subclass
         # Which of the rule's open ports are this rule's finding. Each of the
         # two rules answers; this body only holds the type together.
         def flags_ports?(_ports)
@@ -71,6 +72,7 @@ module RubyCdk
         def message(_cidr, _ports)
           ""
         end
+        # :nocov:
 
         private
 

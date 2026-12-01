@@ -222,5 +222,70 @@ class CliImportTest < CliHelpers::TestCase
     assert_equal [ "MyQueue (AWS::SQS::Queue): enter QueueName" ], out.typed_questions
   end
 
+  def test_a_non_object_json_mapping_is_a_usage_error
+    write_app(APP)
+    aws = CliHelpers::FakeAws.new
+    given_deployed(aws)
+
+    result = imported(aws, "--resource-mapping-inline", "[1, 2]")
+
+    assert_equal 1, result.code
+    assert_includes result.err.string, "Could not parse resource mapping as JSON"
+    assert_empty aws.cfn.calls_to(:create_change_set)
+  end
+
+  def test_interactive_import_collects_identifiers_and_skips_unsupported_types
+    write_app(<<~RUBY)
+      require "ruby-cdk"
+      RubyCdk::App.new do |app|
+        RubyCdk::Stack.new(app, "import-me", env: RubyCdk::Env.new(account: "#{CliHelpers::ACCOUNT}", region: "#{CliHelpers::REGION}")) do
+          resource("MyQueue", "AWS::SQS::Queue")
+          resource("Handle", "AWS::CloudFormation::WaitConditionHandle")
+        end
+      end
+    RUBY
+    aws = CliHelpers::FakeAws.new
+    given_deployed(aws)
+    out = CliHelpers::Terminal.new
+    err = StringIO.new
+    stdin = CliHelpers::Terminal.new("TheQueueName\ny\n")
+    io = RubyCdk::Cli::Io.new(out:, err:, stdin:)
+
+    code = Dir.chdir(dir) { RubyCdk::CLI.run([ "import", "import-me" ], io:, aws:) }
+
+    assert_equal 0, code
+    assert_includes err.string, "Handle: unsupported resource type AWS::CloudFormation::WaitConditionHandle, skipping import."
+    assert_includes err.string, "Some resources were skipped."
+    created = aws.cfn.calls_to(:create_change_set).first
+    assert_equal [ "MyQueue" ], created.kwargs[:resources_to_import].map(&:logical_resource_id)
+  end
+
+  def test_import_with_pending_updates_runs_follow_up_deploy_when_confirmed
+    write_app(<<~RUBY)
+      require "ruby-cdk"
+      RubyCdk::App.new do |app|
+        RubyCdk::Stack.new(app, "import-me", env: RubyCdk::Env.new(account: "#{CliHelpers::ACCOUNT}", region: "#{CliHelpers::REGION}")) do
+          resource("MyQueue", "AWS::SQS::Queue")
+        end
+      end
+    RUBY
+    aws = CliHelpers::FakeAws.new
+    given_deployed(aws, JSON.generate(FORMAT_VERSION.merge({
+      "Resources" => { "OldQueue" => { "Type" => "AWS::SQS::Queue" } }
+    })))
+    out = CliHelpers::Terminal.new
+    err = StringIO.new
+    stdin = CliHelpers::Terminal.new("y\ny\ny\ny\n")
+    io = RubyCdk::Cli::Io.new(out:, err:, stdin:)
+
+    code = Dir.chdir(dir) do
+      RubyCdk::CLI.run([ "import", "import-me", "--resource-mapping-inline", MAPPING ], io:, aws:)
+    end
+
+    assert_equal 0, code
+    assert_includes err.string, "Import complete. The stack now matches your CDK app."
+    assert_equal 2, aws.cfn.calls_to(:create_change_set).length
+  end
+
   ImportSessionStub = Struct.new(:io, :output, keyword_init: true)
 end

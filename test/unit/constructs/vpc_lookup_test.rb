@@ -301,4 +301,15 @@ class ConstructsVpcLookupTest < CoreHelpers::TestCase
     assert_includes error.message, "999999999999"
     assert_includes error.message, "edited by hand"
   end
+
+  def test_from_lookup_refuses_non_hash_tags
+    error = assert_raises(RubyCdk::UsageError) do
+      app = RubyCdk::App.new(out_dir: File.join(dir, "out"))
+      RubyCdk::Stack.new(app, "net", env: CoreHelpers::TestCase::TEST_ENV) do
+        RubyCdk::EC2::Vpc.from_lookup(self, "Net", tags: "not-a-hash")
+      end
+    end
+
+    assert_includes error.message, "tags takes a Hash"
+  end
 end

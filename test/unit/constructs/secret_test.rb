@@ -103,6 +103,14 @@ class ConstructsSecretTest < CoreHelpers::TestCase
     })
   end
 
+  def test_non_string_json_field_is_refused
+    error = assert_raises(RubyCdk::UsageError) do
+      RubyCdk::SecretsManager::Secret.secret_value_from_name("prod/db", json_field: 123)
+    end
+
+    assert_includes error.message, "json_field must be a String"
+  end
+
   private
 
   # One stack in an App with the test env, whose build is the block. Answers

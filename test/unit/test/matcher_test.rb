@@ -223,6 +223,13 @@ class TestKitMatcherTest < Minitest::Test
     assert_match(/The 3 closest matches:\nNear :: .*Far :: .*Middle :: /m, error.message)
   end
 
+  def test_serialized_json_rejects_non_string_values
+    result = T::Match.serialized_json({ "a" => 1 }).test(123)
+
+    assert_predicate result, :has_failed?
+    assert_includes result.render_mismatch, "Expected JSON as a string but found number"
+  end
+
   private
 
   # The block throws, and the message of what it throws matches the pattern.
