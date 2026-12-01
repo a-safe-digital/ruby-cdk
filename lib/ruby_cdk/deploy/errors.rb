@@ -54,6 +54,10 @@ module RubyCdk
     # rollback to restore it from.
     class ReplacementNeedsRollback < RubyCdk::PreconditionError; end
 
+    # Exit 1. A resource named for an import is not in the template, so there
+    # is nothing in the stack's definition to import it as.
+    class ImportableMissing < RubyCdk::PreconditionError; end
+
     # Exit 3. CloudFormation rejected the change set, or did not create it.
     class ChangeSetFailed < RubyCdk::ChangeSetRejected; end
 

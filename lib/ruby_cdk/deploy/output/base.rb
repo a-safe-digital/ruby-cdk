@@ -66,6 +66,14 @@ module RubyCdk
           read_line == text
         end
 
+        # The line the person typed, or nil when nobody is there to type one.
+        def request(question)
+          return nil unless interactive?
+
+          say("#{paint(question, BOLD)} ")
+          read_line
+        end
+
         # One line per event: the time, the status in a column, what it is about,
         # and why when it failed.
         def event(event)

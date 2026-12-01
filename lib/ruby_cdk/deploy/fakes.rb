@@ -17,7 +17,8 @@ module RubyCdk
     #   get_template, stack_parameters and stack_tags from it;
     # - creating a change set brings a new stack into REVIEW_IN_PROGRESS;
     # - executing a change set ends in the status the test chose
-    #   (execute_result), CREATE_COMPLETE or UPDATE_COMPLETE by default;
+    #   (execute_result), CREATE_COMPLETE, IMPORT_COMPLETE or UPDATE_COMPLETE
+    #   by the kind of it; an import's resources join the stack's own;
     # - deleting a stack ends in DELETE_COMPLETE.
     #
     #   client = Fakes::CfnClient.new
@@ -43,7 +44,7 @@ module RubyCdk
       # A change set as the fake keeps it. empty marks one CloudFormation would
       # refuse: created for a stack whose template is already the new one.
       ChangeSetRecord = Struct.new(:id, :type, :template, :template_url, :parameters, :tags, :capabilities, :on_stack_failure,
-        :notification_arns, :rollback_configuration, :import_existing_resources, :empty, keyword_init: true)
+        :notification_arns, :rollback_configuration, :import_existing_resources, :resources_to_import, :empty, keyword_init: true)
 
       # The CloudFormation port, scripted.
       class CfnClient
@@ -52,6 +53,17 @@ module RubyCdk
         ACCOUNT = "111122223333"
         REGION = "eu-west-1"
         STACK_TYPE = "AWS::CloudFormation::Stack"
+
+        # The identifier property sets of the resource types the import cases
+        # bring, as CloudFormation answers GetTemplateSummary's
+        # ResourceIdentifierSummaries for them.
+        IDENTIFIER_SETS = {
+          "AWS::S3::Bucket" => [ [ "BucketName" ] ],
+          "AWS::SQS::Queue" => [ [ "QueueName" ] ],
+          "AWS::DynamoDB::Table" => [ [ "TableName" ] ],
+          "AWS::DynamoDB::GlobalTable" => [ [ "TableName" ], [ "TableArn" ], [ "TableStreamArn" ] ],
+          "AWS::Route53::KeySigningKey" => [ [ "HostedZoneId", "Name" ] ]
+        }.freeze
 
         attr_reader :calls, :executions, :identity
         # { change set id => ChangeSetRecord }, in the order they were created.
@@ -183,11 +195,11 @@ module RubyCdk
 
         def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:,
           on_stack_failure: nil, template_url: nil, notification_arns: nil, rollback_configuration: nil,
-          import_existing_resources: false)
+          import_existing_resources: false, resources_to_import: nil)
           scripted(:create_change_set, name, change_set_name, template: template, change_set_type: change_set_type,
             parameters: parameters, tags: tags, capabilities: capabilities, on_stack_failure: on_stack_failure,
             template_url: template_url, notification_arns: notification_arns, rollback_configuration: rollback_configuration,
-            import_existing_resources: import_existing_resources) do
+            import_existing_resources: import_existing_resources, resources_to_import: resources_to_import) do
             id = "arn:aws:cloudformation:#{REGION}:#{ACCOUNT}:changeSet/#{change_set_name}/#{next_number}"
             record = lookup(name)
             # CloudFormation refuses a change set that would change nothing: the
@@ -204,9 +216,25 @@ module RubyCdk
             @change_sets[id] = ChangeSetRecord.new(id: id, type: change_set_type, template: template, template_url: template_url,
               parameters: new_parameters, tags: tags, capabilities: capabilities, on_stack_failure: on_stack_failure,
               notification_arns: notification_arns, rollback_configuration: rollback_configuration,
-              import_existing_resources: import_existing_resources, empty: unchanged)
-            bring_into_review(name, template, parameters, tags, notification_arns) if change_set_type == :create
+              import_existing_resources: import_existing_resources, resources_to_import: resources_to_import, empty: unchanged)
+            # A change set brings a stack into existence only when there is
+            # none: a CREATE change set always, an IMPORT change set for a
+            # stack that does not exist yet, never one on a stack it would
+            # import into.
+            bring_into_review(name, template, parameters, tags, notification_arns) if change_set_type == :create ||
+              (change_set_type == :import && (record.nil? || record.status == StackStatus::DELETED))
             ChangeSet.new(id: id)
+          end
+        end
+
+        # The identifier property sets of the types the template uses: the
+        # table below, or a scripted answer. The table carries the types the
+        # tests import; CloudFormation knows every type it takes.
+        def resource_identifier_summaries(template)
+          scripted(:resource_identifier_summaries, template) do
+            IDENTIFIER_SETS.map do |type, sets|
+              ResourceIdentifierSummary.new(type: type, identifier_sets: sets)
+            end
           end
         end
 
@@ -252,6 +280,15 @@ module RubyCdk
             elsif change_set.empty
               ChangeSet.new(id: change_set_id, status: "FAILED",
                 status_reason: "The submitted information didn't contain changes.", changes: [])
+            elsif change_set.type == :import
+              # An import's changes are its imports, as CloudFormation
+              # describes them: one Import action per resource, its logical
+              # id and its type.
+              ChangeSet.new(id: change_set_id, status: "CREATE_COMPLETE", execution_status: "AVAILABLE",
+                changes: (change_set.resources_to_import || []).map do |import|
+                  Change.new(action: "Import", logical_id: import.logical_resource_id, resource_type: import.resource_type,
+                    replacement: nil, detail: nil)
+                end)
             else
               ChangeSet.new(id: change_set_id, status: "CREATE_COMPLETE", execution_status: "AVAILABLE",
                 changes: [ Change.new(action: change_set.type == :update ? "Modify" : "Add", logical_id: "Bucket",
@@ -273,7 +310,10 @@ module RubyCdk
               record.tags = change_set.tags
               record.notification_arns = change_set.notification_arns || record.notification_arns
               record.rollback_configuration = kept_rollback_configuration(change_set.rollback_configuration) || record.rollback_configuration
-              record.status = @execute_result || (change_set.type == :create ? "CREATE_COMPLETE" : "UPDATE_COMPLETE")
+              record.status = @execute_result || default_result_of(change_set)
+              Array(change_set.resources_to_import).each do |import|
+                adopt(record, import)
+              end
             end
           end
         end
@@ -436,6 +476,29 @@ module RubyCdk
             rollback_configuration: record.rollback_configuration)
         end
 
+        # The status a stack ends an execution in, when the test chose none:
+        # a creation CREATE_COMPLETE, an import IMPORT_COMPLETE, an update
+        # UPDATE_COMPLETE.
+        def default_result_of(change_set)
+          if change_set.type == :create
+            "CREATE_COMPLETE"
+          elsif change_set.type == :import
+            "IMPORT_COMPLETE"
+          else
+            "UPDATE_COMPLETE"
+          end
+        end
+
+        # The resources of an executed import now belong to the stack: one
+        # entry each, its physical id the identifier the import named (the
+        # values joined when the identifier set is compound).
+        def adopt(record, import)
+          physical = import.resource_identifier.values.join(",")
+          kept = (record.resources || []).reject { |resource| resource.logical_id == import.logical_resource_id }
+          record.resources = kept + [ StackResource.new(logical_id: import.logical_resource_id, status: "IMPORT_COMPLETE",
+            physical_id: physical) ]
+        end
+
         # The parameters of a change set as the stack keeps them: { key => value }.
         # A use_previous_value entry keeps what the stack has, which is how the
         # masked value of a NoEcho parameter goes back as it came.
@@ -575,12 +638,14 @@ module RubyCdk
 
         attr_reader :calls
 
-        # approvals answers ask and confirmations answers confirm: true, false,
-        # or an Array consumed in order whose last answer repeats.
-        def initialize(approvals: false, confirmations: false)
+        # approvals answers ask, confirmations answers confirm and requests
+        # answers request -- true, false, nil, a text, or an Array consumed in
+        # order whose last answer repeats.
+        def initialize(approvals: false, confirmations: false, requests: nil)
           @calls = []
           @approvals = answers_of(approvals)
           @confirmations = answers_of(confirmations)
+          @requests = answers_of(requests)
         end
 
         def target(account:, region:, profile:)
@@ -601,6 +666,12 @@ module RubyCdk
         def confirm(text)
           record(:confirm, text)
           next_answer(@confirmations) == text
+        end
+
+        # The answer is the line that was typed, or nil for nobody there.
+        def request(question)
+          record(:request, question)
+          next_answer(@requests)
         end
 
         def event(event)
@@ -650,6 +721,12 @@ module RubyCdk
         # The texts the person was asked to type.
         def confirmations
           said(:confirm).flat_map(&:args)
+        end
+
+        # The free-form questions that were asked, what an import's
+        # identifiers are collected through.
+        def typed_questions
+          said(:request).flat_map(&:args)
         end
 
         # The capabilities shown with each change view.

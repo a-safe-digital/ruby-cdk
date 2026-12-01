@@ -284,7 +284,7 @@ class CliNewTest < CliHelpers::TestCase
             [--region=REGION]                              # The AWS region the clients are built for. A stack with an env deploys only into that region
             [--account=ACCOUNT]                            # The 12-digit account the credentials must be for. Required with --yes for a stack without env
         -y, [--yes], [--no-yes], [--skip-yes]              # Deploy or destroy without asking for approval
-        -f, [--force]                                      # Deploy even when the template and the parameters are unchanged; with destroy, do not ask for confirmation; with new, write into the directory named only when it is empty
+        -f, [--force]                                      # Deploy even when the template and the parameters are unchanged; with destroy, do not ask for confirmation; with new, write into the directory named only when it is empty; with import, import when the template also holds updates or deletes
         -q, [--quiet], [--no-quiet], [--skip-quiet]        # Print no progress, and for synth no template
         -v, [--verbose], [--no-verbose], [--skip-verbose]  # Say what the command decides, and print the backtrace of an error
         -j, [--json], [--no-json], [--skip-json]           # Print the result as JSON on standard output; what is for a person goes to standard error

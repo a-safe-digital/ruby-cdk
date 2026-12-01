@@ -198,6 +198,10 @@ module RubyCdk
       # left behind is removed before a new one takes its name.
       CHANGE_SET_NAME = "ruby-cdk-deploy-change-set"
 
+      # The name of an import's change set, kept for the same reason a
+      # deploy's is.
+      IMPORT_CHANGE_SET_NAME = "ruby-cdk-import-change-set"
+
       # CloudFormation takes at most this many bytes of template in a request.
       INLINE_TEMPLATE_LIMIT = 51_200
 
@@ -490,6 +494,19 @@ module RubyCdk
             rollback_configuration: options.rollback_configuration,
             import_existing_resources: options.import_existing_resources)
         end
+
+        run_change_set(name, change_set, creating, info, stack, capabilities, options, "deploy",
+          "Deploy these changes to stack #{name} in account #{identity.account} (#{identity.region})?",
+          before_approval: method(:refuse_replacement))
+      end
+
+      # From a created change set to the operation's end, the one walk the
+      # change-set deploy and an import share: wait for it to be created, the
+      # nothing-to-do answer, the rejected set, the change view, the approval,
+      # the execution, and the operation followed to a terminal status.
+      # before_approval, when given, stands between the change view and the
+      # question, where the deploy refuses --no-rollback over a replacement.
+      def run_change_set(name, change_set, creating, info, stack, capabilities, options, verb, question, before_approval: nil)
         change_set = wait_for_change_set(name, change_set.id)
 
         # The stack exists from here on, with an ID of its own. Later calls use
@@ -534,13 +551,14 @@ module RubyCdk
             outputs: outputs_of(current))
         end
 
-        refuse_replacement(name, changes, options, creating)
+        before_approval&.call(name, changes, options, creating)
 
-        unless approved?(options, "Deploy these changes to stack #{name} in account #{identity.account} (#{identity.region})?")
-          raise ApprovalRequired, "Approval for the changes to stack #{name} was not given, so nothing was deployed. " \
+        unless approved?(options, question)
+          refused = verb == "deploy" ? "the changes to" : "the import into"
+          raise ApprovalRequired, "Approval for #{refused} stack #{name} was not given, so nothing was #{verb}. " \
             "The change set was deleted#{creating ? ", with the new stack" : ""}." \
             "#{discard(name, change_set.id, creating, creating && wanted_protection)}" \
-            "\nRun the command again in a terminal to approve it, or with --yes to deploy without asking."
+            "\nRun the command again in a terminal to approve it, or with --yes to #{verb} without asking."
         end
 
         change_set_with_rejection(name, change_set.id, creating, was_protected: creating && wanted_protection) do
@@ -559,6 +577,71 @@ module RubyCdk
         output.failure(operation_failure(name, final_state, final_info, events, :deploy, problem))
         DeployResult.new(stack_name: name, stack_id: final_state == :absent ? nil : (final_info&.id || target),
           outcome: :failed, changes: changes, exit_code: 5)
+      end
+
+      # The import the CDK's `cdk import` performs (cdk-toolkit.ts:916-1061
+      # and api/resource-import/importer.ts at f7c9dca95f440a076c2abd61b66b984624b8548e):
+      # existing resources brought under the stack, through one change set
+      # whose type is IMPORT and whose ResourcesToImport name each one,
+      # executed and followed like a deploy's.
+      #
+      # resources is what the caller collected before this ran: an Array of
+      # { logical_resource_id:, resource_identifier: }, the identifier
+      # properties and values that name each existing physical resource --
+      # the CDK's resource map (importer.ts:93). The type of each one is read
+      # from the template, as the CDK reads it off the diff
+      # (importer.ts:451); a logical id the template does not hold is
+      # refused before any request.
+      def import(stack:, template:, resources:, identity:, options:, change_set_name: IMPORT_CHANGE_SET_NAME)
+        name = stack.stack_name
+        check_account(name, stack, identity, options)
+
+        body = parse_template(template)
+        to_import = resources_to_import(resources, body, name)
+        tags = tags_of(stack.tags)
+        show_target(identity, options)
+
+        state, info = prepare_stack(name, client.stack_state(name))
+        current = info || client.stack_info(name)
+        target = current&.id || name
+
+        # The template of an IMPORT change set is the deployed one with the
+        # additions in it, never the synthesized one: CloudFormation rejects
+        # an import that touches the resources that are not being imported
+        # (importer.ts, currentTemplateWithAdditions, 306-324). Each
+        # addition carries DeletionPolicy Retain where it has none
+        # (importer.ts:522-531): what the import brings in must not be lost
+        # if the operation fails.
+        merged = merged_template(target, body, to_import)
+        merged_text = JSON.generate(merged)
+        ensure_template_placeable(merged_text)
+        capabilities = Capabilities.for(merged)
+        # The import carries no parameter values: the ones the stack was last
+        # deployed with go back as UsePreviousValue, the CDK's
+        # usePreviousParameters for its import (cdk-toolkit.ts:1017).
+        parameters = Parameters.new(merged, {}, deployed: info ? client.stack_parameters(target) : nil)
+
+        template_url = place_template(stack, merged_text)
+        output.announce("#{name}: importing resources into stack...")
+        unless state == :absent
+          client.delete_change_set(name, change_set_name)
+          wait_for_change_set_gone(name, change_set_name)
+        end
+
+        creating = %i[absent review].include?(state)
+        change_set = change_set_with_rejection(name, nil, creating) do
+          # OnStackFailure stays out: it is a creation's field, and the CDK
+          # sends none on its import either (deploy-stack.ts:633-645). A new
+          # stack the import fails on sits in ROLLBACK_COMPLETE, where the
+          # next deploy deletes it and starts again (section 9).
+          client.create_change_set(name, change_set_name, template: template_url ? nil : merged_text,
+            change_set_type: :import, parameters: parameters.api, tags: tags, capabilities: capabilities,
+            on_stack_failure: nil, template_url: template_url, notification_arns: options.notification_arns,
+            resources_to_import: to_import)
+        end
+
+        run_change_set(name, change_set, creating, info, stack, capabilities, options, "import",
+          "Import these resources into stack #{name} in account #{identity.account} (#{identity.region})?")
       end
 
       def destroy(stack:, identity:, options:)
@@ -907,6 +990,50 @@ module RubyCdk
           "there is nothing to restore it from. Nothing was executed.\n" \
           "Run `ruby-cdk deploy #{name}` again without --no-rollback to deploy this change with rollback, " \
           "or with --no-execute to create the change set and read what replaces what first."
+      end
+
+      # The request's ResourcesToImport from the resources the caller
+      # collected: the type of each one read from the template, the CDK's
+      # makeResourcesToImport (importer.ts:448-454). A logical id the
+      # template does not hold is refused before any request: there is
+      # nothing in the stack's definition to import it as.
+      def resources_to_import(resources, body, name)
+        declared = body["Resources"].is_a?(Hash) ? body["Resources"] : {}
+        resources.map do |resource|
+          logical_id = resource[:logical_resource_id] || resource["logical_resource_id"]
+          identifier = resource[:resource_identifier] || resource["resource_identifier"]
+          definition = declared[logical_id]
+          unless definition
+            raise ImportableMissing, "The template of stack #{name} has no resource #{logical_id.inspect}, so there is nothing to " \
+              "import it as. Nothing was imported.\n" \
+              "Run `ruby-cdk diff #{name}` to see what the app defines, then build the import from its resources."
+          end
+
+          ResourceToImport.new(logical_resource_id: logical_id, resource_type: definition["Type"],
+            resource_identifier: (identifier || {}).to_h { |key, value| [ key.to_s, value.to_s ] })
+        end
+      end
+
+      # The deployed template with the additions in it. A copy, read fresh:
+      # neither the synthesized body this was built from nor the deployed
+      # text CloudFormation holds is mutated by it, which is what the CDK's
+      # structuredClone guards (its issue 1575).
+      def merged_template(target, body, to_import)
+        deployed = client.get_template(target)
+        merged = deployed.nil? || deployed.to_s.strip.empty? ? {} : JSON.parse(deployed.to_s)
+        unless merged.is_a?(Hash)
+          raise InvalidTemplate, "The deployed template of stack #{target} is not a JSON object, so it cannot be the template of an import."
+        end
+
+        merged["Resources"] = {} unless merged["Resources"].is_a?(Hash)
+        to_import.each do |resource|
+          definition = body["Resources"][resource.logical_resource_id]
+          definition["DeletionPolicy"] ||= "Retain"
+          merged["Resources"][resource.logical_resource_id] = definition
+        end
+        merged
+      rescue JSON::ParserError, TypeError
+        raise InvalidTemplate, "The deployed template of stack #{target} is not valid JSON, so it cannot be the template of an import."
       end
 
       def reconcile_protection(target, current, wanted)

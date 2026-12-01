@@ -307,10 +307,12 @@ module RubyCdk
 
         # Answers the change set's ID. A template above the inline limit goes to
         # the bucket, and the request carries its URL instead of its body: the
-        # two never go together, as the port promises.
+        # two never go together, as the port promises. resources_to_import
+        # makes the change set an import: the request's ChangeSetType is
+        # IMPORT and it carries the list (deploy-stack.ts:636-637).
         def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:,
           on_stack_failure: nil, template_url: nil, notification_arns: nil, rollback_configuration: nil,
-          import_existing_resources: false)
+          import_existing_resources: false, resources_to_import: nil)
           params = {
             stack_name: name,
             change_set_name: change_set_name,
@@ -327,8 +329,25 @@ module RubyCdk
           params[:on_stack_failure] = on_stack_failure.to_s.upcase if on_stack_failure
           params[:notification_arns] = notification_arns if notification_arns
           params[:rollback_configuration] = requested_rollback_configuration(rollback_configuration) if rollback_configuration
+          params[:resources_to_import] = import_pairs(resources_to_import) if resources_to_import
           response = Sdk.request(rejects: true) { @raw.create_change_set(params) }
           ChangeSet.new(id: response.id || change_set_name)
+        end
+
+        # GetTemplateSummary's ResourceIdentifierSummaries for the template:
+        # the property sets that identify an existing resource of each type
+        # it uses, the call the CDK's importer questions people with
+        # (deployments.ts:375-415, importer.ts:332-341). CloudFormation joins
+        # a compound set's names with commas ("HostedZoneId,Name"); the CDK
+        # splits them (importer.ts:337), and so does this.
+        def resource_identifier_summaries(template)
+          response = Sdk.request { @raw.get_template_summary(template_body: template) }
+          (response.resource_identifier_summaries || []).map do |summary|
+            ResourceIdentifierSummary.new(
+              type: summary.resource_type,
+              identifier_sets: (summary.resource_identifiers || []).map { |names| names.to_s.split(",") }
+            )
+          end
         end
 
         # The direct update --hotswap takes. TemplateBody and TemplateURL
@@ -568,6 +587,19 @@ module RubyCdk
             else
               { parameter_key: key, parameter_value: pair[:parameter_value] || pair["parameter_value"] }
             end
+          end
+        end
+
+        # One entry of the request's ResourcesToImport, from the port's
+        # ResourceToImport: the logical id, the type, and the identifier
+        # properties that name the existing physical resource.
+        def import_pairs(list)
+          list.map do |import|
+            {
+              logical_resource_id: import.logical_resource_id,
+              resource_type: import.resource_type,
+              resource_identifier: import.resource_identifier || {}
+            }
           end
         end
 

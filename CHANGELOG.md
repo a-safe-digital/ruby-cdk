@@ -84,6 +84,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the file set is the derivation above. 21 tests, in process, with the sleep
   faked and the changes scripted into temporary directories
   (test/unit/cli/watch_test.rb).
+- **`ruby-cdk import STACK` — existing resources under a stack, the CDK's
+  command.** The resources of the synthesized template the deployed stack
+  does not hold are the import candidates (the CDK's
+  `discoverImportableResources`, importer.ts:247-282, read at
+  f7c9dca95f440a076c2abd61b66b984624b8548e); each candidate is asked for the
+  properties that identify it — a set the template's literals already
+  satisfy as a yes-or-no question, otherwise one line per property, compound
+  sets named `HostedZoneId+Name` — or read from `--resource-mapping PATH` /
+  `--resource-mapping-inline JSON` (the CDK's mapping forms;
+  `--record-resource-mapping PATH` writes what was collected and imports
+  nothing). Without a terminal and without a mapping the command refuses, in
+  the CDK's words. Updates and deletes found beside the additions are said
+  and asked about ("Perform import?"), `--force` importing without the
+  question. The engine's `Deployer#import` runs it as one change set of type
+  IMPORT carrying `ResourcesToImport` — logical id, type from the template,
+  the identifier properties; never a bare physical id, which is what AWS's
+  `ResourceToImport` is (importer.ts:448-454) — its template the deployed
+  one with the additions in it, `DeletionPolicy: Retain` added where none is
+  (importer.ts:306-324, 522-531), the stack's parameters going back as
+  `UsePreviousValue`, executed and followed like a deploy's, with §14's exit
+  codes and the outputs afterwards; the post-import lines are the CDK's, the
+  "Finish with a `ruby-cdk deploy` now?" question included. The port gained
+  two things for it: `create_change_set` takes `resources_to_import` (the
+  adapter sends the request's field; the fake records it, an execution puts
+  the resources on the fake stack, and `describe_change_set` answers
+  `Import` actions with their logical ids), and
+  `resource_identifier_summaries(template)` asks `GetTemplateSummary` for
+  the property sets an existing resource of each type is identified by; the
+  Output port gained `request(question)`, the free-form question the typed
+  identifiers go through. The other flags are the CDK's that fit:
+  `--change-set-name`, `--no-execute`, `--notification-arns`. The origin's
+  import cases are ported (test/cdk/cli/import_test.rb: 20 in the three
+  origins, 18 ported; the migrate path and the stack-level notification-ARN
+  merge have no counterpart here).
 - **The three change-set options the architecture listed as not in this
   version, and the template URL.** `deploy --notification-arns ARN[,ARN]`
   sends the SNS topics as `NotificationARNs` on the change set and the direct

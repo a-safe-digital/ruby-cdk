@@ -22,7 +22,8 @@ module RubyCdk
         :long, :all, :exclusively, :execute, :on_failure, :parameters, :tags, :notification_arns,
         :rollback_trigger_alarm_arns, :monitoring_time_minutes, :import_existing_resources, :outputs_file,
         :previous_parameters, :no_validate, :strict_types, :deployer, :fail, :fail_on, :security_only, :hotswap,
-        :hotswap_fallback, :interval)
+        :hotswap_fallback, :interval, :change_set_name, :resource_mapping, :resource_mapping_inline,
+        :record_resource_mapping)
 
       # Thor's options as Options.
       def self.options_from(given)
@@ -256,6 +257,20 @@ module RubyCdk
         @app = nil
         @manifest = nil
         manifest
+      end
+
+      # What the engine is given for an import. No parameters and no tags of
+      # the command line: the CDK's import declares neither (its command
+      # options, cli-config.ts:306-338). --no-execute leaves the change set
+      # for the console; the notification ARNs are checked like a deploy's.
+      def import_options
+        @import_options ||= Deploy::DeployOptions.new(
+          yes: !!options.yes,
+          no_execute: options.execute == false,
+          notification_arns: split_arn_list(options.notification_arns),
+          account: options.account,
+          profile: options.profile
+        )
       end
 
       # The engine's output object, on the session's streams.

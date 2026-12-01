@@ -185,6 +185,15 @@ A hotswap puts the stack outside what CloudFormation last deployed (drift); the 
 
 `bundle exec ruby-cdk destroy` prints what the stack retains, then asks you to type the stack's name — a yes/no is not enough for an irreversible act — and deletes it. `--yes` skips the question; a termination-protected stack is refused.
 
+**Bring existing resources in.** `bundle exec ruby-cdk import STACK` adopts resources that already exist in AWS into the stack, the CDK's `cdk import`. The command synthesizes the app, compares the template against the one CloudFormation holds, and the resources the stack does not have yet are the candidates. Each one is asked for the properties that identify it — a queue's `QueueName`, a table's `TableName`, a Route53 key-signing key's `HostedZoneId` and `Name` together — as a yes/no when the template already spells the value out, otherwise one line to type. When the template also holds updates or deletes, the command shows them and asks before importing; `--force` imports anyway. For scripts, the questions have a file form:
+
+```sh
+bundle exec ruby-cdk import my-app --resource-mapping mapping.json
+# mapping.json: { "MyQueue": { "QueueName": "my-existing-queue" } }
+```
+
+`--resource-mapping-inline '{"MyQueue":{"QueueName":"my-existing-queue"}}'` is the same on the command line, and `--record-resource-mapping PATH` writes what was collected instead of importing. The import itself is one CloudFormation change set of type IMPORT: its template is the deployed one with the additions in it, every imported resource kept (`DeletionPolicy: Retain`) so a failed operation loses nothing, executed after the same approval question a deploy asks (`--yes` answers it) and followed to the end like a deploy. Without a terminal, a mapping is required. After an import that left pending updates behind, the command offers to finish with a `ruby-cdk deploy` — the import puts the resources under the stack as they are today, and the deploy brings the rest of the template in line.
+
 `examples/hello` is this same app kept by hand, with more commentary on what each line does, and the generated project's README carries the three commands with the notes a first deploy needs: where a stack without an `env` deploys, what deploy asks, and that an asset (`asset.zip`) needs a pinned env, because the bucket its zip lands in is named after the account and the region and synthesis never calls AWS to discover them.
 
 ## Validation before deploy

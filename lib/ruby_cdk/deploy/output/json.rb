@@ -35,6 +35,13 @@ module RubyCdk
           read_line == text
         end
 
+        def request(question)
+          emit(type: "request", question: question)
+          return nil unless interactive?
+
+          read_line
+        end
+
         def event(event)
           emit(type: "event", event: plain(event.to_h))
         end

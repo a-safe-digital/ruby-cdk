@@ -85,6 +85,17 @@
       "cases": 44,
       "counted": "2026-11-30"
     },
+    "test/cdk/cli/import_test.rb": {
+      "repository": "aws/aws-cdk-cli",
+      "path": [
+        "packages/@aws-cdk/toolkit-lib/test/api/resource-import/import.test.ts",
+        "packages/aws-cdk/test/cli/import-options.test.ts",
+        "packages/aws-cdk/test/cli/cdk-toolkit.test.ts"
+      ],
+      "commit": "f7c9dca95f440a076c2abd61b66b984624b8548e",
+      "cases": 20,
+      "counted": "2026-12-01"
+    },
     "test/cdk/constructs/bucket_test.rb": {
       "repository": "aws/aws-cdk",
       "path": "packages/aws-cdk-lib/aws-s3/test/bucket.test.ts",

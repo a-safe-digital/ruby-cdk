@@ -26,6 +26,7 @@ require_relative "cli/new"
 require_relative "cli/operation"
 require_relative "cli/bootstrap"
 require_relative "cli/watch"
+require_relative "cli/import"
 require_relative "cli/report"
 
 module RubyCdk
@@ -74,7 +75,8 @@ module RubyCdk
 
     class_option :force, type: :boolean, aliases: "-f",
       desc: "Deploy even when the template and the parameters are unchanged; with destroy, do not ask for confirmation; " \
-        "with new, write into the directory named only when it is empty"
+        "with new, write into the directory named only when it is empty; with import, import when the template also " \
+        "holds updates or deletes"
 
     class_option :quiet, type: :boolean, aliases: "-q", desc: "Print no progress, and for synth no template"
 
@@ -186,6 +188,24 @@ module RubyCdk
       desc: "Seconds between two polls of the watched files"
     def watch(*names)
       Cli::Watch.run(session, names)
+    end
+
+    desc "import [STACK]", "Import existing resource(s) into the given STACK"
+    method_option :execute, type: :boolean, default: true,
+      desc: "Execute the change set. --no-execute leaves it to execute in the console"
+    method_option :change_set_name, type: :string, desc: "Name of the CloudFormation change set to create"
+    method_option :notification_arns, type: :array,
+      desc: "ARNs of SNS topics that CloudFormation will notify with stack related events"
+    method_option :record_resource_mapping, type: :string,
+      desc: "Write the mapping of the resources to import to the identifiers they are imported under to this file, " \
+        "and perform no import"
+    method_option :resource_mapping, type: :string, aliases: "-m",
+      desc: "A JSON file of { logical id => { property => value } } naming the physical resources to import, instead " \
+        "of asking for each one. Can be run from scripts"
+    method_option :resource_mapping_inline, type: :string,
+      desc: "Inline JSON resource mapping, e.g. '{\"MyResource\":{\"TableName\":\"my-table\"}}'"
+    def import(*names)
+      Cli::Import.run(session, names)
     end
 
     desc "diff [STACK...]", "Show what would change in each stack, against the template that is deployed"

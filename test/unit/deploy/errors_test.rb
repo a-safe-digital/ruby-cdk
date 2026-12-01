@@ -74,7 +74,7 @@ class DeployErrorsTest < Minitest::Test
   end
 
   def test_the_ports_are_the_ones_the_engine_s_tests_stand_on
-    assert_equal %i[announce ask changes confirm event failure outputs retained target],
+    assert_equal %i[announce ask changes confirm event failure outputs request retained target],
       RubyCdk::Deploy::Output.public_instance_methods(false).sort
     assert_includes RubyCdk::Deploy::CfnClient.public_instance_methods(false), :list_stacks
     assert_equal %i[name id status], RubyCdk::Deploy::ListedStack.members

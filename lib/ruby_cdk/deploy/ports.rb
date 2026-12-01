@@ -14,6 +14,20 @@ module RubyCdk
       keyword_init: true)
     ListedStack = Struct.new(:name, :id, :status, keyword_init: true)
 
+    # One entry of GetTemplateSummary's ResourceIdentifierSummaries: a resource
+    # type and the property sets that identify an existing one of it for an
+    # import. identifier_sets is an array of property-name arrays, one way to
+    # identify the resource each: [["QueueName"]],
+    # [["TableName"], ["TableArn"], ["TableStreamArn"]],
+    # [["HostedZoneId", "Name"]].
+    ResourceIdentifierSummary = Struct.new(:type, :identifier_sets, keyword_init: true)
+
+    # One resource of a change set's ResourcesToImport: the logical id of the
+    # resource in the template, its type, and the identifier properties that
+    # name the existing physical one, as the CDK builds the entry
+    # (api/resource-import/importer.ts:448-454 in aws/aws-cdk-cli).
+    ResourceToImport = Struct.new(:logical_resource_id, :resource_type, :resource_identifier, keyword_init: true)
+
     # One rollback trigger of a stack, as CloudFormation describes it and as a
     # request names it. type is the type the alarm field carries; the command
     # line's ARNs are all metric alarms, the CDK's default
@@ -119,6 +133,14 @@ module RubyCdk
         Kernel.raise NotImplementedError
       end
 
+      # Asks the person to type one line of free text, and answers the line:
+      # the physical identifier a resource is imported under, the CDK's
+      # free-form question beside ask's yes-or-no (its requestResponse,
+      # user-input.ts). nil when nobody is there to type one.
+      def request(question)
+        Kernel.raise NotImplementedError
+      end
+
       def event(event)
         Kernel.raise NotImplementedError
       end
@@ -176,8 +198,25 @@ module RubyCdk
       # field not given, and the triggers the stack has are left alone.
       # import_existing_resources is the request's ImportExistingResources,
       # sent either way, as the CDK sends it (deploy-stack.ts:640).
+      # resources_to_import, when given, is the request's ResourcesToImport,
+      # and the request's ChangeSetType is IMPORT because of it -- an import
+      # runs as a change set of type IMPORT carrying the list, never as
+      # CREATE with the field on (deploy-stack.ts:636-637). It is an Array of
+      # ResourceToImport. No import, nil, and the field is not sent.
       def create_change_set(name, change_set_name, template:, change_set_type:, parameters:, tags:, capabilities:, on_stack_failure: nil,
-        template_url: nil, notification_arns: nil, rollback_configuration: nil, import_existing_resources: false)
+        template_url: nil, notification_arns: nil, rollback_configuration: nil, import_existing_resources: false, resources_to_import: nil)
+        Kernel.raise NotImplementedError
+      end
+
+      # The property sets that identify an existing resource of each type the
+      # template uses, for an import: GetTemplateSummary's
+      # ResourceIdentifierSummaries for the template, the call the CDK's
+      # importer asks before it questions anybody
+      # (api/deployments/deployments.ts:375-415,
+      # api/resource-import/importer.ts:332-341). template is the JSON text
+      # of the template to summarize. An Array of ResourceIdentifierSummary,
+      # empty when CloudFormation names none.
+      def resource_identifier_summaries(template)
         Kernel.raise NotImplementedError
       end
 
@@ -198,7 +237,9 @@ module RubyCdk
       # The change set change_set_id names, by its ARN or by its name. One that
       # is not there -- never created, or already deleted -- raises
       # ChangeSetNotFound (errors.rb), which is CloudFormation's own answer and
-      # is matched by its class, never by its words.
+      # is matched by its class, never by its words. The changes of an import
+      # answer as any change set's do: one Change per resource, its action
+      # "Import", its logical id and its type.
       def describe_change_set(name, change_set_id)
         Kernel.raise NotImplementedError
       end
