@@ -135,6 +135,17 @@ This validates the tree, writes `cdk.out/my-app.template.json` and `cdk.out/mani
 
 `ruby-cdk validate` runs the same rules without writing anything (its section is below), so a template CloudFormation would reject is caught here, before any deploy.
 
+**Context from the command line.** Every command takes the global, repeatable `-c/--context KEY=VALUE` option, before or after the command:
+
+```sh
+ruby-cdk -c imageTag=abc synth
+ruby-cdk synth -c imageTag=abc -c snapshotId=s1
+```
+
+A value may contain more `=`; only the first separates the key. An entry without `=`, a blank key, or a key given twice is a usage error. The app reads the result with `app.context` and `app.try_get_context("imageTag")` (a Symbol works too), and an app file's own `RubyCdk::App.new(context: { ... })` is the base the command line overrides. `App#context` is the merged Hash with String keys. This is the CDK's command-line context, not the lookup cache: `cdk.context.json`, written by `ruby-cdk lookup`, stays the separate `RubyCdk::Context` machinery.
+
+**Outputs and exact export names.** `output("Name", value: ...)` writes an output, and `export("Name", value: ...)` also exports it under the generated `stack_name-Name`. To reproduce a name an existing CloudFormation stack already exports, give it exactly: `output("Name", value: ..., export: "exact-export-name")`, or `export("Name", value: ..., name: "exact-export-name")`. `Export.Name` is written as given, and an import of that name in another stack is matched to it for the manifest's dependency order; `export: true` keeps the generated name and `export: false` or `nil` writes no export.
+
 Deploy it:
 
 ```sh

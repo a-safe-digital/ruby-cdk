@@ -103,7 +103,8 @@ module RubyCdk
             next if other.equal?(stack) || names.include?(other.stack_name)
 
             exports = other.outputs.any? do |_, output|
-              output.export && imported.include?(other.export_name(output.id))
+              export_name = output.export_name
+              export_name && imported.include?(export_name)
             end
             names << other.stack_name if exports
           end

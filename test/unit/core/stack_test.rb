@@ -160,18 +160,30 @@ class CoreStackTest < CoreHelpers::TestCase
       @plain = output("TableName", value: "t", description: "The table")
       @exported = export("VpcId", value: "vpc")
       @conditional = output("OnlyInProd", value: 1, export: true, condition: "IsProd")
+      @explicit = output("Explicit", value: "x", export: "rackeye-insights-data:ExportsOutputFnGetAtt-abc")
+      @named = export("Named", value: "y", name: "another-exact-name")
+      @unexported = output("Unexported", value: "z", export: nil)
     end
     plain = stack.instance_variable_get(:@plain)
     exported = stack.instance_variable_get(:@exported)
+    explicit = stack.instance_variable_get(:@explicit)
+    named = stack.instance_variable_get(:@named)
+    unexported = stack.instance_variable_get(:@unexported)
 
     assert_kind_of RubyCdk::Core::Output, plain
     assert_equal "TableName", plain.logical_id
     assert_equal "The table", plain.description
     assert_equal false, plain.export
     assert_equal true, exported.export
+    assert_equal "blog-VpcId", exported.export_name
     assert_equal "vpc", exported.value
     assert_equal "OnlyInProd", stack.instance_variable_get(:@conditional).logical_id
-    assert_equal %w[ TableName VpcId OnlyInProd ], stack.outputs.keys
+    assert_equal "rackeye-insights-data:ExportsOutputFnGetAtt-abc", explicit.export
+    assert_equal "rackeye-insights-data:ExportsOutputFnGetAtt-abc", explicit.export_name
+    assert_equal "another-exact-name", named.export_name
+    assert_equal false, unexported.export
+    assert_nil unexported.export_name
+    assert_equal %w[ TableName VpcId OnlyInProd Explicit Named Unexported ], stack.outputs.keys
     assert_equal "blog-VpcId", stack.export_name("VpcId")
     # An output's id is its logical ID, and a logical ID holds letters and digits only.
     error = assert_raises(RubyCdk::UsageError) { stack.export_name(:vpc_id) }
@@ -179,14 +191,18 @@ class CoreStackTest < CoreHelpers::TestCase
     assert_match(/must hold letters and digits only/, error.message)
   end
 
-  def test_an_output_needs_a_value_and_a_boolean_export
+  def test_an_output_needs_a_value_and_an_export_it_can_write
     stack = build_stack { output("A", value: 1) }
 
     assert_raises(RubyCdk::UsageError) { stack.output("B", value: nil) }
-    assert_raises(RubyCdk::UsageError) { stack.output("C", value: 1, export: "name") }
+    assert_raises(RubyCdk::UsageError) { stack.output("C", value: 1, export: "") }
+    assert_raises(RubyCdk::UsageError) { stack.output("C", value: 1, export: :name) }
     assert_raises(RubyCdk::UsageError) { stack.output("A", value: 1) }
     assert_raises(RubyCdk::UsageError) { stack.output("D", value: 1, condition: Object.new) }
     assert_raises(RubyCdk::UsageError) { stack.export("bad output", value: 1) }
+    assert_raises(RubyCdk::UsageError) { stack.export("bad name", value: 1, name: "") }
+    assert_raises(RubyCdk::UsageError) { stack.export("bad name", value: 1, name: :name) }
+    assert_raises(RubyCdk::UsageError) { stack.export("bad name", value: 1, name: false) }
     assert_equal %w[ A ], stack.outputs.keys
   end
 

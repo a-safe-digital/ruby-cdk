@@ -2,6 +2,7 @@
 
 require "json"
 require_relative "../schema/validator"
+require_relative "context_options"
 require_relative "failure"
 require_relative "pairs"
 
@@ -18,7 +19,7 @@ module RubyCdk
       # Every option a command may take, as Thor parsed it. An option the
       # command does not take, or that was not given, is nil; a boolean that
       # was given is true.
-      Options = Data.define(:app, :out, :profile, :region, :account, :yes, :force, :quiet, :verbose, :json, :color,
+      Options = Data.define(:app, :out, :profile, :region, :account, :context, :yes, :force, :quiet, :verbose, :json, :color,
         :long, :all, :exclusively, :execute, :on_failure, :parameters, :tags, :notification_arns,
         :rollback_trigger_alarm_arns, :monitoring_time_minutes, :import_existing_resources, :outputs_file,
         :previous_parameters, :no_validate, :strict_types, :deployer, :fail, :fail_on, :security_only, :hotswap,
@@ -30,7 +31,7 @@ module RubyCdk
         Options.new(**Options.members.to_h { |name| [ name, given[name] ] })
       end
 
-      attr_reader :command, :options, :io, :aws
+      attr_reader :command, :options, :io, :aws, :context
 
       def initialize(command:, options:, io:, aws:)
         @command = command
@@ -39,6 +40,7 @@ module RubyCdk
         @aws = aws
         @clients = {}
         @identities = {}
+        @context = ContextOptions.parse(options.context, command:)
         check_paths
       end
 
@@ -353,7 +355,7 @@ module RubyCdk
 
       # The app file, or the error placed where it happened.
       def load_app(path)
-        App.build!(app_file: path, out_dir: options.out)
+        App.build!(app_file: path, out_dir: options.out, context: context)
       rescue RubyCdk::Context::Miss
         # A context lookup the cache does not answer (D-022): the tool's own
         # refusal, written for a user and carrying the query the lookup

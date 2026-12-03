@@ -78,9 +78,14 @@ module RubyCdk
       end
     end
 
-    # An output whose Export name is export_name(id).
-    def export(id, value:, description: nil)
-      output(id, value:, description:, export: true)
+    # An output whose Export name is export_name(id), or the exact name:
+    # given. `export(id, value:, name: "exact-name")` writes that name as it is.
+    def export(id, value:, description: nil, name: nil)
+      unless name.nil? || name.is_a?(String)
+        raise UsageError, "#{path}: export #{id.inspect} takes name: as a non-empty String, got #{name.inspect}"
+      end
+
+      output(id, value:, description:, export: name.nil? ? true : name)
     end
 
     # "#{stack_name}-#{id}", the name under which `export(id, ...)` exports. id

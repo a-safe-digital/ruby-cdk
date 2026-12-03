@@ -84,7 +84,9 @@ module RubyCdk
       end
     end
 
-    # An Outputs entry. export is true when its Export name is stack.export_name(id).
+    # An Outputs entry. export is true when its Export name is
+    # stack.export_name(id), a String when the user gave that exact name, and
+    # false when the output is not exported.
     class Output < Element
       attr_reader :value, :description, :export, :condition
 
@@ -92,15 +94,28 @@ module RubyCdk
         if value.nil?
           raise UsageError, "#{stack.path}: output #{id.inspect} needs a value"
         end
-        unless export == true || export == false
-          raise UsageError, "#{stack.path}: output #{id.inspect} takes export: true or false, got #{export.inspect}"
+        unless export.nil? || export == true || export == false || export.is_a?(String)
+          raise UsageError, "#{stack.path}: output #{id.inspect} takes export: true, false, nil, or an explicit " \
+            "non-empty String name, got #{export.inspect}"
+        end
+        if export.is_a?(String) && export.empty?
+          raise UsageError, "#{stack.path}: output #{id.inspect} takes a non-empty export name, got an empty String"
         end
 
         super(stack, id)
         @value = value
         @description = description && word(description, "description")
-        @export = export
+        @export = export.nil? ? false : export
         @condition = condition
+      end
+
+      # The name in the template's Export, or nil when the output is not
+      # exported. An explicit name is written exactly as it was given.
+      def export_name
+        return stack.export_name(id) if export == true
+        return export if export.is_a?(String)
+
+        nil
       end
     end
   end

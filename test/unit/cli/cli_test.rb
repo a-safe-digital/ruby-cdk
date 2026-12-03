@@ -132,6 +132,87 @@ class CliTest < CliHelpers::TestCase
     assert_equal "hello\n", result.out.string
   end
 
+  # --- -c/--context: the command line's context reaches the app
+
+  CONTEXT_APP = <<~RUBY
+    require "ruby-cdk"
+    RubyCdk::App.new(context: { "imageTag" => "base", "snapshotId" => "base-s", "fromApp" => "yes" }) do |app|
+      RubyCdk::Stack.new(app, "hello") do
+        output("ImageTag", value: app.try_get_context("imageTag"))
+        output("SnapshotId", value: app.try_get_context(:snapshotId))
+        output("FromApp", value: app.try_get_context("fromApp"))
+        output("Missing", value: app.try_get_context("missing").inspect)
+      end
+    end
+  RUBY
+
+  def outputs_of_hello
+    JSON.parse(File.binread(File.join(dir, "cdk.out", "hello.template.json"))).fetch("Outputs")
+  end
+
+  def test_context_before_the_command_reaches_the_app_and_overrides_its_base
+    write_app(CONTEXT_APP)
+
+    result = cli("-c", "imageTag=abc", "synth", "--quiet")
+
+    assert_equal 0, result.code
+    assert_equal({ "ImageTag" => { "Value" => "abc" }, "SnapshotId" => { "Value" => "base-s" },
+      "FromApp" => { "Value" => "yes" }, "Missing" => { "Value" => "nil" } }, outputs_of_hello)
+  end
+
+  def test_a_repeatable_context_after_the_command_and_values_with_equals_signs
+    write_app(CONTEXT_APP)
+
+    result = cli("synth", "-c", "imageTag=abc=def", "-c", "snapshotId=s1", "--quiet")
+
+    assert_equal 0, result.code
+    outputs = outputs_of_hello
+    assert_equal "abc=def", outputs.fetch("ImageTag").fetch("Value")
+    assert_equal "s1", outputs.fetch("SnapshotId").fetch("Value")
+  end
+
+  def test_the_long_context_option_works_before_and_after_the_command
+    write_app(CONTEXT_APP)
+
+    before = cli("--context", "imageTag=before", "synth", "--quiet")
+    assert_equal 0, before.code
+    assert_equal "before", outputs_of_hello.fetch("ImageTag").fetch("Value")
+
+    after = cli("synth", "--context", "imageTag=after", "--quiet")
+    assert_equal 0, after.code
+    assert_equal "after", outputs_of_hello.fetch("ImageTag").fetch("Value")
+  end
+
+  def test_a_context_word_without_an_equals_sign_is_a_usage_error
+    write_app(CONTEXT_APP)
+
+    result = cli("synth", "-c", "imageTag")
+
+    assert_equal 1, result.code
+    assert_includes result.err.string, "ruby-cdk: -c/--context takes KEY=VALUE, and \"imageTag\" is not one\n"
+    assert_includes result.err.string, "Run `ruby-cdk synth` again with -c KEY=VALUE.\n"
+  end
+
+  def test_a_context_with_a_blank_key_is_a_usage_error
+    write_app(CONTEXT_APP)
+
+    result = cli("synth", "-c", "=abc")
+
+    assert_equal 1, result.code
+    assert_includes result.err.string, "ruby-cdk: -c/--context needs a key before the first =, and \"=abc\" has none\n"
+    assert_includes result.err.string, "Run `ruby-cdk synth` again with -c KEY=VALUE.\n"
+  end
+
+  def test_a_context_key_given_twice_is_a_usage_error
+    write_app(CONTEXT_APP)
+
+    result = cli("synth", "-c", "imageTag=abc", "-c", "imageTag=def")
+
+    assert_equal 1, result.code
+    assert_includes result.err.string, "ruby-cdk: -c/--context names \"imageTag\" twice: \"abc\" and \"def\"\n"
+    assert_includes result.err.string, "Run `ruby-cdk synth` again with imageTag=VALUE once.\n"
+  end
+
   def test_the_help_of_a_command_that_does_not_exist_points_at_the_list
     result = cli("help", "bogus")
 

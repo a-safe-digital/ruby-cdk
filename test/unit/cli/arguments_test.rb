@@ -29,6 +29,19 @@ class CliArgumentsTest < Minitest::Test
     assert_equal %w[ls --profile sandbox --region deploy], first("--profile", "sandbox", "--region", "deploy", "ls")
   end
 
+  def test_the_repeatable_context_option_moves_with_all_its_values
+    assert_equal %w[synth -c imageTag=abc], first("-c", "imageTag=abc", "synth")
+    assert_equal %w[synth -c imageTag=abc -c snapshotId=s1],
+      first("-c", "imageTag=abc", "-c", "snapshotId=s1", "synth")
+    assert_equal %w[synth --context imageTag=abc --context snapshotId=s1],
+      first("--context", "imageTag=abc", "--context", "snapshotId=s1", "synth")
+  end
+
+  def test_a_context_value_that_looks_like_a_command_is_never_taken_for_it
+    assert_equal %w[synth -c imageTag=synth], first("-c", "imageTag=synth", "synth")
+    assert_equal %w[synth -c imageTag=abc -c snapshotId=s1], first("synth", "-c", "imageTag=abc", "-c", "snapshotId=s1")
+  end
+
   def test_the_help_and_the_version_flags_are_left_alone
     assert_equal %w[--version], first("--version")
     assert_equal %w[-h], first("-h")

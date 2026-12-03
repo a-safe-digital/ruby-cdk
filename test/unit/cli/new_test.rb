@@ -283,6 +283,7 @@ class CliNewTest < CliHelpers::TestCase
             [--profile=PROFILE]                            # The AWS profile that selects the credentials
             [--region=REGION]                              # The AWS region the clients are built for. A stack with an env deploys only into that region
             [--account=ACCOUNT]                            # The 12-digit account the credentials must be for. Required with --yes for a stack without env
+        -c, [--context=CONTEXT]                            # A context value for the app, as KEY=VALUE. Repeat the option for several; the app reads them through RubyCdk::App#context and RubyCdk::App#try_get_context
         -y, [--yes], [--no-yes], [--skip-yes]              # Deploy or destroy without asking for approval
         -f, [--force]                                      # Deploy even when the template and the parameters are unchanged; with destroy, do not ask for confirmation; with new, write into the directory named only when it is empty; with import, import when the template also holds updates or deletes
         -q, [--quiet], [--no-quiet], [--skip-quiet]        # Print no progress, and for synth no template

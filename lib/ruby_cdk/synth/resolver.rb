@@ -115,7 +115,8 @@ module RubyCdk
           end
         end
         body["Description"] = output.description if output.description
-        body["Export"] = { "Name" => @stack.export_name(output.id) } if output.export
+        export_name = output.export_name
+        body["Export"] = { "Name" => export_name } if export_name
         body["Condition"] = output.condition if output.condition
         body
       end

@@ -201,6 +201,80 @@ class CoreAppTest < CoreHelpers::TestCase
     assert_equal 'App.new: out_dir must be the path of a directory or nil, got ""', error.message
   end
 
+  # --- the context an app reads
+
+  def test_the_app_context_is_the_base_context_with_string_keys
+    app = build_app(context: { imageTag: "base", "snapshotId" => "s1" })
+
+    assert_equal({ "imageTag" => "base", "snapshotId" => "s1" }, app.context)
+    assert_predicate app.context, :frozen?
+    assert_equal "base", app.try_get_context("imageTag")
+    assert_equal "base", app.try_get_context(:imageTag)
+    assert_equal "s1", app.try_get_context("snapshotId")
+    assert_nil app.try_get_context("missing")
+  end
+
+  def test_the_command_line_context_overrides_the_base_context
+    path = write_app_file(<<~RUBY)
+      RubyCdk::App.new(context: { "imageTag" => "base", "snapshotId" => "s1", "fromApp" => "yes" })
+    RUBY
+
+    app = RubyCdk::App.build!(app_file: path,
+      context: { "imageTag" => "from-the-command", "fromCommand" => "yes" })
+
+    assert_equal({ "imageTag" => "from-the-command", "snapshotId" => "s1", "fromApp" => "yes",
+      "fromCommand" => "yes" }, app.context)
+    assert_equal "from-the-command", app.try_get_context("imageTag")
+    assert_equal "s1", app.try_get_context("snapshotId")
+    assert_nil RubyCdk::App.context_of_command, "the command's context is only there while the app file runs"
+  end
+
+  def test_the_command_context_reaches_an_app_that_names_no_context_of_its_own
+    path = write_app_file("RubyCdk::App.new\n")
+
+    app = RubyCdk::App.build!(app_file: path, context: { "imageTag" => "abc" })
+
+    assert_equal({ "imageTag" => "abc" }, app.context)
+  end
+
+  def test_the_context_of_one_build_never_reaches_the_next
+    path = write_app_file("RubyCdk::App.new\n")
+    RubyCdk::App.build!(app_file: path, context: { "imageTag" => "abc" })
+
+    assert_nil RubyCdk::App.context_of_command
+    assert_empty RubyCdk::App.build!(app_file: path).context
+    assert_empty RubyCdk::App.new.context
+  end
+
+  def test_an_app_file_that_raises_leaves_no_command_context_behind
+    broken = write_app_file("RubyCdk::App.new\nraise \"the user's mistake\"\n", name: "broken.rb")
+
+    assert_raises(RuntimeError) { RubyCdk::App.build!(app_file: broken, context: { "imageTag" => "abc" }) }
+    assert_nil RubyCdk::App.context_of_command
+    assert_empty RubyCdk::App.new.context
+  end
+
+  def test_build_and_new_refuse_a_context_that_is_not_a_hash
+    path = write_app_file("RubyCdk::App.new\n")
+
+    error = assert_raises(RubyCdk::UsageError) { RubyCdk::App.build!(app_file: path, context: "imageTag=abc") }
+
+    assert_equal 'App.build!: context must be a Hash or nil, got "imageTag=abc"', error.message
+    assert_nil RubyCdk::App.context_of_command
+
+    error = assert_raises(RubyCdk::UsageError) { RubyCdk::App.new(context: [ "imageTag=abc" ]) }
+
+    assert_equal 'App.new: context must be a Hash or nil, got ["imageTag=abc"]', error.message
+  end
+
+  def test_a_context_key_is_a_string_or_symbol_and_never_blank
+    numeric = assert_raises(RubyCdk::UsageError) { RubyCdk::App.new(context: { 1 => "one" }) }
+    blank = assert_raises(RubyCdk::UsageError) { RubyCdk::App.new(context: { "   " => "blank" }) }
+
+    assert_equal "App.new: context keys must be Strings or Symbols, got 1", numeric.message
+    assert_equal "App.new: context keys must not be blank", blank.message
+  end
+
   private
 
   def write_app_file(source, name: "app.rb")
