@@ -47,11 +47,13 @@ class ContractTest < Minitest::Test
     assert_respond_to RubyCdk::App, :current
     assert_respond_to RubyCdk::App, :build!
 
-    %i[env out_dir stack_name_prefix stateful_default].each do |name|
+    %i[env out_dir stack_name_prefix stateful_default context].each do |name|
       assert_parameter RubyCdk::App, :initialize, name, :key
     end
     assert_parameter RubyCdk::App, :initialize, :block, :block
     assert RubyCdk::App.method_defined?(:synth)
+    assert RubyCdk::App.method_defined?(:context)
+    assert RubyCdk::App.method_defined?(:try_get_context)
   end
 
   def test_stack
@@ -71,6 +73,7 @@ class ContractTest < Minitest::Test
     assert_parameter RubyCdk::Stack, :output, :export, :key
     assert_parameter RubyCdk::Stack, :output, :condition, :key
     assert_parameter RubyCdk::Stack, :export, :value, :keyreq
+    assert_parameter RubyCdk::Stack, :export, :name, :key
     assert_parameter RubyCdk::Stack, :unique_name, :max_length, :key
   end
 

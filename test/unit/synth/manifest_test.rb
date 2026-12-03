@@ -123,6 +123,25 @@ class SynthManifestTest < CoreHelpers::TestCase
     assert_equal [ "producer" ], manifest.stacks.last.dependencies
   end
 
+  def test_a_dependency_uses_the_explicit_export_name_when_one_was_given
+    app = RubyCdk::App.new(out_dir: File.join(dir, "out"))
+    producer = stack_class do
+      output("Output", value: "arn:aws:states:eu-west-1:111122223333:stateMachine:insights",
+        export: "rackeye-insights-data:ExportsOutputRefInsights-abc123")
+      export("Generated", value: "value")
+    end.new(app, "producer")
+    consumer = stack_class do
+      resource("Explicit", "AWS::SQS::Queue",
+        "QueueName" => Fn.import_value("rackeye-insights-data:ExportsOutputRefInsights-abc123"))
+      resource("Unrelated", "AWS::SQS::Queue", "QueueName" => Fn.import_value("producer-Output"))
+    end.new(app, "consumer")
+
+    manifest = app.synth
+
+    assert_equal [], manifest.stacks.first.dependencies
+    assert_equal [ "producer" ], manifest.stacks.last.dependencies
+  end
+
   def test_the_template_hash_is_the_sha_256_of_the_file
     manifest = three_stacks(out: "out").synth
     entry = manifest.stacks.first

@@ -70,6 +70,24 @@ class SynthResolverTest < CoreHelpers::TestCase
     assert_equal %w[AWSTemplateFormatVersion Outputs], template.keys
   end
 
+  def test_an_output_writes_the_export_name_it_was_given_exactly
+    stack = build_stack do
+      output("Generated", value: 1, export: true)
+      output("Explicit", value: 2, export: "rackeye-insights-data:ExportsOutputFnGetAtt-abc")
+      output("Off", value: 3, export: false)
+      output("Nothing", value: 4, export: nil)
+      export("Named", value: 5, name: "another-exact-name")
+    end
+
+    assert_equal({
+      "Generated" => { "Value" => 1, "Export" => { "Name" => "blog-Generated" } },
+      "Explicit" => { "Value" => 2, "Export" => { "Name" => "rackeye-insights-data:ExportsOutputFnGetAtt-abc" } },
+      "Off" => { "Value" => 3 },
+      "Nothing" => { "Value" => 4 },
+      "Named" => { "Value" => 5, "Export" => { "Name" => "another-exact-name" } }
+    }, stack.to_template.fetch("Outputs"))
+  end
+
   def test_a_transform_the_stack_declares_is_written_second_and_declaring_it_twice_changes_nothing
     stack = build_stack do
       transform("AWS::Serverless-2016-10-31")

@@ -12,6 +12,7 @@ require_relative "cli/io"
 require_relative "cli/failure"
 require_relative "cli/shell"
 require_relative "cli/arguments"
+require_relative "cli/context_options"
 require_relative "cli/pairs"
 require_relative "cli/selection"
 require_relative "cli/session"
@@ -70,6 +71,10 @@ module RubyCdk
 
     class_option :account, type: :string,
       desc: "The 12-digit account the credentials must be for. Required with --yes for a stack without env"
+
+    class_option :context, type: :string, aliases: "-c", repeatable: true,
+      desc: "A context value for the app, as KEY=VALUE. Repeat the option for several; the app reads them " \
+        "through RubyCdk::App#context and RubyCdk::App#try_get_context"
 
     class_option :yes, type: :boolean, aliases: "-y", desc: "Deploy or destroy without asking for approval"
 
