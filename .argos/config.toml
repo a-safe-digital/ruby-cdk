@@ -1,0 +1,50 @@
+version = 1
+repo = "a-safe-digital/ruby-cdk"
+stack = "Pure Ruby 4.0 gem: deterministic CloudFormation synthesis and deployment through the AWS SDK for Ruby; no Node, jsii or npm"
+role = "You are a senior, adversarial code reviewer for ruby-cdk, a pure-Ruby reimplementation of the AWS CDK programming model and CLI."
+linters = "RuboCop and Sorbet"
+profiles = ["ruby"]
+
+# Regenerated or local output, never reviewed as source.
+generated = ["data/spec/**/*", "coverage/**/*", "pkg/**/*", "sorbet/cache/**/*", "cdk.out/**/*"]
+search_exclude = [".claude/*", "docs/*", "data/spec/*", "coverage/*", "pkg/*", "sorbet/cache/*", "cdk.out/*"]
+
+tests = ["test/**/*"]
+
+severity = """
+## Severity
+
+- **Critical**: credential exposure, a path to an unintended AWS write/delete, or a template that can destroy retained data
+- **High**: a concrete correctness bug, non-determinism, a broken CDK parity contract, or an unsafe deploy default
+- **Medium**: missing tests for changed logic, an unhandled edge case, or a documented contract not updated
+- **Low** / **Note**: naming, minor readability, future improvements
+"""
+
+[rules]
+file = "CLAUDE.md"
+heading = "## Rules"
+
+[checklist]
+file = ".argos/checklist.md"
+always = ["correctness", "security"]
+
+[checklist.routes]
+"lib/ruby_cdk/cli/*" = ["cli"]
+"lib/ruby_cdk/core/*" = ["core"]
+"lib/ruby_cdk/synth/*" = ["synth"]
+"lib/ruby_cdk/cfn/*" = ["synth"]
+"lib/ruby_cdk/constructs/*" = ["constructs"]
+"lib/ruby_cdk/deploy/*" = ["deploy"]
+"lib/ruby_cdk/diff/*" = ["deploy"]
+"lib/ruby_cdk/assets/*" = ["assets"]
+"lib/ruby_cdk/assets.rb" = ["assets"]
+"lib/ruby_cdk/bootstrap.rb" = ["deploy"]
+"test/**/*" = ["tests"]
+"rakelib/*" = ["ci"]
+".github/*" = ["ci"]
+"*.gemspec" = ["ci"]
+"Gemfile*" = ["ci"]
+"Rakefile" = ["ci"]
+
+[limits]
+max_files = 60
