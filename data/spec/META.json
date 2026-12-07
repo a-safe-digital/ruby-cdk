@@ -1,33 +1,33 @@
 {
   "counts": {
-    "only_provider_schemas": 32,
-    "only_resource_specification": 231,
-    "provider_schemas": 1930,
-    "resource_specification": 2129,
-    "types": 2161
+    "only_provider_schemas": 1,
+    "only_resource_specification": 234,
+    "provider_schemas": 1942,
+    "resource_specification": 2175,
+    "types": 2176
   },
   "meta_format": 2,
   "model_format": 1,
-  "model_sha256": "2e26ca273097180f07a9d9a73a8873055c9ea0926edb8f001d270fcbaa9dafd8",
+  "model_sha256": "34fc9e9adf93899d66d15a9838eea160b7fcaec3930e3aaf23d97e38afb4877b",
   "region": "us-east-1",
-  "schema_version": "resource specification 273.0.0, model sha256:2e26ca273097180f07a9d9a73a8873055c9ea0926edb8f001d270fcbaa9dafd8, model format 1",
+  "schema_version": "resource specification 275.0.0, model sha256:34fc9e9adf93899d66d15a9838eea160b7fcaec3930e3aaf23d97e38afb4877b, model format 1",
   "sources": {
     "provider_schemas": {
-      "bytes": 3440832,
-      "etag": "\"cc9255aab77bcb2172e0f0a7b122c4ea\"",
-      "last_modified": "2026-11-30T02:29:14Z",
-      "sha256": "c715c07836ece9337135cb32b7928d9f8963c4821f055b62ae3b2dfe44da96b9",
-      "types": 1930,
+      "bytes": 3473602,
+      "etag": "\"a7169c5f19d8e3a367fd5506d517d2af\"",
+      "last_modified": "2026-12-07T03:29:03Z",
+      "sha256": "c5714d2cb6dfcf6d6c0b2789e93d74b4d3cd39ab72a6d64ca3ee646bdfdc169a",
+      "types": 1942,
       "url": "https://schema.cloudformation.us-east-1.amazonaws.com/CloudformationSchema.zip"
     },
     "resource_specification": {
-      "bytes": 1034963,
-      "etag": "\"b7c11342bc504480eaed51ca4914278e\"",
-      "last_modified": "2026-11-19T20:06:12Z",
-      "sha256": "180083997b639db4a453bfa4c24a0cb5aba35f44a46538c28aff8a0f240b56be",
-      "types": 2129,
+      "bytes": 1058211,
+      "etag": "\"4c0d56580b89ee4967bb1578c5043caf\"",
+      "last_modified": "2026-12-03T17:50:35Z",
+      "sha256": "5c4e2b137b43c69aea79eda75a6f356341b85db0e22f08e9f41a6d2fb036659f",
+      "types": 2175,
       "url": "https://d1uauaxba7bl26.cloudfront.net/latest/gzip/CloudFormationResourceSpecification.json"
     }
   },
-  "specification_version": "273.0.0"
+  "specification_version": "275.0.0"
 }
