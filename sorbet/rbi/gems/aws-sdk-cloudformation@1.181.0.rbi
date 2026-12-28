@@ -24,7 +24,7 @@ class Aws::CloudFormation::Client < ::Seahorse::Client::Base
   # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:691
   def batch_describe_type_configurations(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9698
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9699
   def build_request(operation_name, params = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:740
@@ -228,100 +228,100 @@ class Aws::CloudFormation::Client < ::Seahorse::Client::Base
   # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:6968
   def list_stack_sets(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7028
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7029
   def list_stacks(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7093
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7094
   def list_type_registrations(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7183
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7184
   def list_type_versions(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7310
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7311
   def list_types(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7387
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7388
   def publish_type(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7514
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7515
   def put_type_policy(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7595
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7596
   def record_handler_progress(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7660
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7661
   def register_publisher(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7818
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7819
   def register_type(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7851
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7852
   def remove_alias(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7925
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7926
   def rollback_stack(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7983
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:7984
   def set_alias(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8027
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8028
   def set_stack_policy(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8129
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8130
   def set_type_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8173
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8174
   def set_type_default_version(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8221
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8222
   def signal_resource(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8273
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8274
   def start_resource_scan(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8326
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8327
   def stop_stack_set_operation(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8437
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8438
   def test_type(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8565
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8566
   def update_generated_template(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8935
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:8936
   def update_stack(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9134
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9135
   def update_stack_instances(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9585
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9586
   def update_stack_set(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9630
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9631
   def update_termination_protection(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9689
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9690
   def validate_template(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9813
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9814
   def wait_until(waiter_name, params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9821
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9822
   def waiter_names; end
 
   private
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9829
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9830
   def waiter(waiter_name, options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9838
+  # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9839
   def waiters; end
 
   class << self
-    # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9859
+    # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9860
     def errors_module; end
 
-    # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9856
+    # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client.rb:9857
     def identifier; end
   end
 end
@@ -331,7 +331,7 @@ module Aws::CloudFormation::ClientApi
   include ::Seahorse::Model
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client_api.rb:2695
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client_api.rb:2696
 Aws::CloudFormation::ClientApi::API = T.let(T.unsafe(nil), Seahorse::Model::Api)
 
 # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/client_api.rb:17
@@ -5135,289 +5135,289 @@ end
 # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11531
 Aws::CloudFormation::Types::StackSetSummary::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11615
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11621
 class Aws::CloudFormation::Types::StackSummary < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11628
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11635
 Aws::CloudFormation::Types::StackSummary::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11651
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11658
 class Aws::CloudFormation::Types::Stages < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11654
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11661
 Aws::CloudFormation::Types::Stages::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11663
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11670
 class Aws::CloudFormation::Types::StaleRequestException < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11677
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11684
 class Aws::CloudFormation::Types::StartResourceScanInput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11680
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11687
 Aws::CloudFormation::Types::StartResourceScanInput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11694
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11701
 class Aws::CloudFormation::Types::StartResourceScanOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11696
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11703
 Aws::CloudFormation::Types::StartResourceScanOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11735
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11742
 class Aws::CloudFormation::Types::StopStackSetOperationInput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11739
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11746
 Aws::CloudFormation::Types::StopStackSetOperationInput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11745
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11752
 class Aws::CloudFormation::Types::StopStackSetOperationOutput < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11763
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11770
 class Aws::CloudFormation::Types::Tag < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11766
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11773
 Aws::CloudFormation::Types::Tag::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11808
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11815
 class Aws::CloudFormation::Types::TemplateConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11811
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11818
 Aws::CloudFormation::Types::TemplateConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11836
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11843
 class Aws::CloudFormation::Types::TemplateParameter < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11841
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11848
 Aws::CloudFormation::Types::TemplateParameter::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11867
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11874
 class Aws::CloudFormation::Types::TemplateProgress < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11872
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11879
 Aws::CloudFormation::Types::TemplateProgress::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11931
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11938
 class Aws::CloudFormation::Types::TemplateSummary < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11939
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11946
 Aws::CloudFormation::Types::TemplateSummary::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11953
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11960
 class Aws::CloudFormation::Types::TemplateSummaryConfig < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11955
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:11962
 Aws::CloudFormation::Types::TemplateSummaryConfig::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12014
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12021
 class Aws::CloudFormation::Types::TestTypeInput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12020
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12027
 Aws::CloudFormation::Types::TestTypeInput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12030
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12037
 class Aws::CloudFormation::Types::TestTypeOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12032
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12039
 Aws::CloudFormation::Types::TestTypeOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12040
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12047
 class Aws::CloudFormation::Types::TokenAlreadyExistsException < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12101
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12108
 class Aws::CloudFormation::Types::TypeConfigurationDetails < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12109
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12116
 Aws::CloudFormation::Types::TypeConfigurationDetails::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12149
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12156
 class Aws::CloudFormation::Types::TypeConfigurationIdentifier < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12155
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12162
 Aws::CloudFormation::Types::TypeConfigurationIdentifier::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12163
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12170
 class Aws::CloudFormation::Types::TypeConfigurationNotFoundException < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12214
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12221
 class Aws::CloudFormation::Types::TypeFilters < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12218
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12225
 Aws::CloudFormation::Types::TypeFilters::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12226
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12233
 class Aws::CloudFormation::Types::TypeNotFoundException < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12233
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12240
 class Aws::CloudFormation::Types::TypePolicyNotFoundException < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12378
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12385
 class Aws::CloudFormation::Types::TypeSummary < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12392
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12399
 Aws::CloudFormation::Types::TypeSummary::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12454
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12461
 class Aws::CloudFormation::Types::TypeVersionSummary < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12463
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12470
 Aws::CloudFormation::Types::TypeVersionSummary::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12499
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12506
 class Aws::CloudFormation::Types::UpdateGeneratedTemplateInput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12506
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12513
 Aws::CloudFormation::Types::UpdateGeneratedTemplateInput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12521
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12528
 class Aws::CloudFormation::Types::UpdateGeneratedTemplateOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12523
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12530
 Aws::CloudFormation::Types::UpdateGeneratedTemplateOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12839
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12846
 class Aws::CloudFormation::Types::UpdateStackInput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12860
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12867
 Aws::CloudFormation::Types::UpdateStackInput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12984
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12991
 class Aws::CloudFormation::Types::UpdateStackInstancesInput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:12993
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13000
 Aws::CloudFormation::Types::UpdateStackInstancesInput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13003
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13010
 class Aws::CloudFormation::Types::UpdateStackInstancesOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13005
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13012
 Aws::CloudFormation::Types::UpdateStackInstancesOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13022
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13029
 class Aws::CloudFormation::Types::UpdateStackOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13025
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13032
 Aws::CloudFormation::Types::UpdateStackOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13414
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13421
 class Aws::CloudFormation::Types::UpdateStackSetInput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13438
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13445
 Aws::CloudFormation::Types::UpdateStackSetInput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13448
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13455
 class Aws::CloudFormation::Types::UpdateStackSetOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13450
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13457
 Aws::CloudFormation::Types::UpdateStackSetOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13465
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13472
 class Aws::CloudFormation::Types::UpdateTerminationProtectionInput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13468
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13475
 Aws::CloudFormation::Types::UpdateTerminationProtectionInput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13478
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13485
 class Aws::CloudFormation::Types::UpdateTerminationProtectionOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13480
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13487
 Aws::CloudFormation::Types::UpdateTerminationProtectionOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13506
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13513
 class Aws::CloudFormation::Types::ValidateTemplateInput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13509
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13516
 Aws::CloudFormation::Types::ValidateTemplateInput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13549
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13556
 class Aws::CloudFormation::Types::ValidateTemplateOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13555
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13562
 Aws::CloudFormation::Types::ValidateTemplateOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13564
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13571
 class Aws::CloudFormation::Types::ValidationException < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13608
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13615
 class Aws::CloudFormation::Types::WarningDetail < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13611
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13618
 Aws::CloudFormation::Types::WarningDetail::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13633
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13640
 class Aws::CloudFormation::Types::WarningProperty < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13637
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13644
 Aws::CloudFormation::Types::WarningProperty::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13652
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13659
 class Aws::CloudFormation::Types::Warnings < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13654
+# pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/types.rb:13661
 Aws::CloudFormation::Types::Warnings::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-cloudformation#lib/aws-sdk-cloudformation/waiters.rb:83
