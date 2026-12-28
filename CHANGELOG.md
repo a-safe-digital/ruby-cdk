@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-28
+
 ### Added
 
 - **Context from the command line, `-c/--context KEY=VALUE`.** Global and
@@ -503,7 +505,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A CI workflow that runs every check as its own parallel job, plus a clean
   install in an image with no build tools.
 
-[Unreleased]: https://github.com/a-safe-digital/ruby-cdk/compare/v0.3.0...main
+[Unreleased]: https://github.com/a-safe-digital/ruby-cdk/compare/v0.4.0...main
+[0.4.0]: https://github.com/a-safe-digital/ruby-cdk/releases/tag/v0.4.0
 [0.3.0]: https://github.com/a-safe-digital/ruby-cdk/releases/tag/v0.3.0
 [0.2.0]: https://github.com/a-safe-digital/ruby-cdk/releases/tag/v0.2.0
 [0.1.0]: https://github.com/a-safe-digital/ruby-cdk/releases/tag/v0.1.0

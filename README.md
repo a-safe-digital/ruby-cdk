@@ -2,7 +2,7 @@
 
 Infrastructure as code in **pure Ruby**, in the style of the AWS CDK: define stacks as Ruby objects, synthesize deterministic CloudFormation templates validated against the schemas AWS publishes, and deploy them through change sets with the AWS SDK for Ruby. No Node.js, no jsii, no npm anywhere in the toolchain.
 
-> **Status: 0.3.0, pre-release.** The gem is on [rubygems.org](https://rubygems.org/gems/ruby-cdk) and attached to each [release](https://github.com/a-safe-digital/ruby-cdk/releases). The API is still settling; see [Status](#status).
+> **Status: 0.4.0, pre-release.** The gem is on [rubygems.org](https://rubygems.org/gems/ruby-cdk) and attached to each [release](https://github.com/a-safe-digital/ruby-cdk/releases). The API is still settling; see [Status](#status).
 
 ## What it is
 
@@ -26,7 +26,7 @@ bundle exec rake install:local   # builds the gem and installs it into your gems
 ```
 
     $ ruby-cdk version
-    0.3.0
+    0.4.0
 
 The gem ships no native code, so no compiler is needed.
 
@@ -334,7 +334,7 @@ Works today:
 
 Next: the hosted-zone lookup on the same lookup machinery, and the context commands of the CDK's `cdk context`. `deploy --hotswap` is there (see "The hotswap fast path" above).
 
-And the honest part: this is 0.3.0. The APIs — `Stack`, `App`, `Test`, the constructs, the CLI options — may still change between versions. Pin the version you build against.
+And the honest part: this is 0.4.0. The APIs — `Stack`, `App`, `Test`, the constructs, the CLI options — may still change between versions. Pin the version you build against.
 
 ## Development
 
