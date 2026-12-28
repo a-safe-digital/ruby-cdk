@@ -23,6 +23,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   order. `export: true` keeps the generated `stack_name-id`; `export: nil` is
   now accepted and, like `false`, exports nothing.
 
+### Changed
+
+- **The vendored schema model follows AWS to resource specification 275.0.0.**
+  2,193 resource types, 32 more than in 0.3.0 and none removed;
+  `AWS::DSQL::Stream`, `AWS::DynamoDB::Backup` and `AWS::Lambda::Layer` are
+  among the new ones. The `schema_version` of every `manifest.json` changes
+  with it.
+
 ### Security
 
 - **`rubyzip` 3.10.0 in the lockfile.** 3.9.0 is the first release that fixes
