@@ -46,7 +46,7 @@ The files of the test kit were read at commit `025a6f67fec3d37a6ffdc6168f8a751a0
 
 #### Code: the curated constructs (Waves 7 and 8)
 
-All read at commit `c070afb54b9e4dbddd52a85a21077fe970354985` (aws/aws-cdk, `main`, read 2026-11-25 and 2026-11-27); Apache-2.0.
+All read at commit `c070afb54b9e4dbddd52a85a21077fe970354985` (aws/aws-cdk, `main`, read between 2026-11-25 and 2026-11-30); Apache-2.0.
 
 | File in this repository | Ported from | Licence | What it is |
 |---|---|---|---|
@@ -62,6 +62,14 @@ All read at commit `c070afb54b9e4dbddd52a85a21077fe970354985` (aws/aws-cdk, `mai
 | `lib/ruby_cdk/constructs/schedule.rb` | `packages/aws-cdk-lib/aws-events/lib/schedule.ts` | Apache-2.0 | The `Schedule` factories: `rate`, `cron`, `expression` |
 | `lib/ruby_cdk/constructs/events_rule.rb` | `packages/aws-cdk-lib/aws-events/lib/rule.ts` | Apache-2.0 | The `Rule`: schedule and event pattern, pattern merging, targets |
 | `lib/ruby_cdk/constructs/restapi.rb` | `packages/aws-cdk-lib/aws-apigateway/lib/lambda-api.ts`, `integrations/lambda.ts`, `restapi.ts` | Apache-2.0 | `LambdaRestApi` over `RestApi`: the proxy resource, the ANY methods, the deployment and stage, the endpoint output |
+| `lib/ruby_cdk/constructs/kms_key.rb` | `packages/aws-cdk-lib/aws-kms/lib/key.ts` | Apache-2.0 | The L2 key: key policy, rotation, aliases, grants |
+| `lib/ruby_cdk/constructs/kms_alias.rb` | `packages/aws-cdk-lib/aws-kms/lib/alias.ts` | Apache-2.0 | The `Alias` and its name rules |
+| `lib/ruby_cdk/constructs/vpc.rb` | `packages/aws-cdk-lib/aws-ec2/lib/vpc.ts` | Apache-2.0 | The L2 VPC with the CDK's defaults: gateway, subnets, route tables, NAT gateways |
+| `lib/ruby_cdk/constructs/vpc_network.rb` | `packages/aws-cdk-lib/aws-ec2/lib/network-util.ts` | Apache-2.0 | `CidrBlock` and `NetworkBuilder`: the subnet arithmetic |
+| `lib/ruby_cdk/constructs/hosted_zone.rb` | `packages/aws-cdk-lib/aws-route53/lib/hosted-zone.ts`, `util.ts` | Apache-2.0 | The L2 hosted zone and its import by attributes |
+| `lib/ruby_cdk/constructs/record_set.rb` | `packages/aws-cdk-lib/aws-route53/lib/record-set.ts`, `util.ts` | Apache-2.0 | The record sets and the qualified record name |
+| `lib/ruby_cdk/constructs/grant.rb` | `packages/aws-cdk-lib/aws-iam/lib/grant.ts` | Apache-2.0 | What a `grant_*` method answers |
+| `lib/ruby_cdk/constructs/policy_statement.rb` | `packages/aws-cdk-lib/aws-iam/lib/policy-statement.ts` | Apache-2.0 | One IAM policy statement and its rendering; its header names no commit |
 
 #### Tests: the CDK's own tests of that package, ported
 
@@ -79,7 +87,7 @@ Two files of the package are not ported, because they test what this tool does n
 
 | File in this repository | Ported from | Read at | Cases |
 |---|---|---|---|
-| `test/cdk/core/fn_test.rb` | `packages/aws-cdk-lib/core/test/fn.test.ts` | `78649cb7cf7399204ed63f629964779eeaa8b37a` | 14 of 23 ported; the others listed in the header |
+| `test/cdk/core/fn_test.rb` | `packages/aws-cdk-lib/core/test/fn.test.ts` | `78649cb7cf7399204ed63f629964779eeaa8b37a` | 22 of 23 ported; the others listed in the header |
 | `test/unit/assets/hasher_test.rb` | `packages/aws-cdk-lib/core/test/fs/fs-fingerprint.test.ts`, `packages/aws-cdk-lib/aws-s3-assets/test/asset.test.ts`, `packages/aws-cdk-lib/core/test/staging.test.ts` | `78649cb7cf7399204ed63f629964779eeaa8b37a` | 9 ported; the others listed in the header |
 | `test/unit/assets/record_test.rb` | `packages/aws-cdk-lib/aws-s3-assets/test/asset.test.ts` | `78649cb7cf7399204ed63f629964779eeaa8b37a` | 1 ported; the rest of asset.test.ts not ported (listed in the header) |
 | `test/cdk/core/stack_test.rb` | `packages/aws-cdk-lib/core/test/stack.test.ts` | `622f51fa4999d5557c1d1da292c04cc186ac6818` | 36 ported, 132 not ported (listed in the header) |
@@ -89,28 +97,31 @@ Two files of the package are not ported, because they test what this tool does n
 
 #### Tests: the constructs' own suites, ported
 
-All read at commit `c070afb54b9e4dbddd52a85a21077fe970354985` (aws/aws-cdk, `main`, read 2026-11-25 and 2026-11-27); Apache-2.0.
+All read at commit `c070afb54b9e4dbddd52a85a21077fe970354985` (aws/aws-cdk, `main`, read between 2026-11-25 and 2026-11-30); Apache-2.0.
 
 | File in this repository | Ported from | Licence | Cases |
 |---|---|---|---|
-| `test/cdk/constructs/bucket_test.rb` | `packages/aws-cdk-lib/aws-s3/test/bucket.test.ts` | Apache-2.0 | 11 ported, 189 not ported (listed in the header) |
-| `test/cdk/constructs/events_rule_test.rb` | `packages/aws-cdk-lib/aws-events/test/rule.test.ts` | Apache-2.0 | 15 ported, 28 not ported (listed in the header) |
-| `test/cdk/constructs/function_test.rb` | `packages/aws-cdk-lib/aws-lambda/test/function.test.ts` | Apache-2.0 | 5 ported, 199 not ported (listed in the header) |
-| `test/cdk/constructs/log_group_test.rb` | `packages/aws-cdk-lib/aws-logs/test/loggroup.test.ts` | Apache-2.0 | 5 ported, 48 not ported (listed in the header) |
-| `test/cdk/constructs/queue_test.rb` | `packages/aws-cdk-lib/aws-sqs/test/sqs.test.ts` | Apache-2.0 | 6 ported, 53 not ported (listed in the header) |
-| `test/cdk/constructs/restapi_test.rb` | `packages/aws-cdk-lib/aws-apigateway/test/restapi.test.ts`, `packages/aws-cdk-lib/aws-apigateway/test/lambda-api.test.ts` | Apache-2.0 | 3 ported, 95 not ported (listed in the header) |
-| `test/cdk/constructs/role_test.rb` | `packages/aws-cdk-lib/aws-iam/test/role.test.ts` | Apache-2.0 | 16 ported, 41 not ported (listed in the header) |
+| `test/cdk/constructs/bucket_test.rb` | `packages/aws-cdk-lib/aws-s3/test/bucket.test.ts` | Apache-2.0 | 22 ported, 221 not ported (listed in the header) |
+| `test/cdk/constructs/events_rule_test.rb` | `packages/aws-cdk-lib/aws-events/test/rule.test.ts`, `packages/aws-cdk-lib/aws-events-targets/test/lambda/lambda.test.ts` | Apache-2.0 | 18 ported, 35 not ported (listed in the header) |
+| `test/cdk/constructs/function_test.rb` | `packages/aws-cdk-lib/aws-lambda/test/function.test.ts` | Apache-2.0 | 6 ported, 219 not ported (listed in the header) |
+| `test/cdk/constructs/hosted_zone_test.rb` | `packages/aws-cdk-lib/aws-route53/test/hosted-zone.test.ts`, `packages/aws-cdk-lib/aws-route53/test/record-set.test.ts` | Apache-2.0 | 24 ported, 73 not ported (listed in the header) |
+| `test/cdk/constructs/kms_key_test.rb` | `packages/aws-cdk-lib/aws-kms/test/key.test.ts` | Apache-2.0 | 80 ported, 32 not ported (listed in the header) |
+| `test/cdk/constructs/log_group_test.rb` | `packages/aws-cdk-lib/aws-logs/test/loggroup.test.ts` | Apache-2.0 | 6 ported, 54 not ported (listed in the header) |
+| `test/cdk/constructs/queue_test.rb` | `packages/aws-cdk-lib/aws-sqs/test/sqs.test.ts` | Apache-2.0 | 14 ported, 51 not ported (listed in the header) |
+| `test/cdk/constructs/restapi_test.rb` | `packages/aws-cdk-lib/aws-apigateway/test/restapi.test.ts`, `packages/aws-cdk-lib/aws-apigateway/test/lambda-api.test.ts`, `packages/aws-cdk-lib/aws-apigateway/test/integrations/lambda.test.ts` | Apache-2.0 | 4 ported, 110 not ported (listed in the header) |
+| `test/cdk/constructs/role_test.rb` | `packages/aws-cdk-lib/aws-iam/test/role.test.ts` | Apache-2.0 | 29 ported, 40 not ported (listed in the header) |
 | `test/cdk/constructs/ssm_parameter_test.rb` | `packages/aws-cdk-lib/aws-ssm/test/parameter.test.ts` | Apache-2.0 | 22 ported, 41 not ported (listed in the header) |
-| `test/cdk/constructs/table_test.rb` | `packages/aws-cdk-lib/aws-dynamodb/test/dynamodb.test.ts` | Apache-2.0 | 12 ported, 154 not ported (listed in the header) |
-| `test/cdk/constructs/topic_test.rb` | `packages/aws-cdk-lib/aws-sns/test/sns.test.ts` | Apache-2.0 | 10 ported, 44 not ported (listed in the header) |
+| `test/cdk/constructs/table_test.rb` | `packages/aws-cdk-lib/aws-dynamodb/test/dynamodb.test.ts` | Apache-2.0 | 19 ported, 168 not ported (listed in the header) |
+| `test/cdk/constructs/topic_test.rb` | `packages/aws-cdk-lib/aws-sns/test/sns.test.ts` | Apache-2.0 | 13 ported, 47 not ported (listed in the header) |
+| `test/cdk/constructs/vpc_test.rb` | `packages/aws-cdk-lib/aws-ec2/test/vpc.test.ts` | Apache-2.0 | 45 ported, 154 not ported (listed in the header) |
 
 #### Fixtures: the corpus sample
 
 | Directory in this repository | Taken from | Read at | Licence | What it is |
 |---|---|---|---|---|
-| `test/fixtures/corpus/templates/` (400 files, chosen as `META.json` says) | every `*.template.json` of the repository, copied byte for byte | `622f51fa4999d5557c1d1da292c04cc186ac6818` | Apache-2.0 | Templates the CDK synthesized; the validator is measured against them |
+| `test/fixtures/corpus/templates/` (400 files, chosen as `META.json` says) | every `*.template.json` of the repository, copied byte for byte | the `commit` of `test/fixtures/corpus/META.json` | Apache-2.0 | Templates the CDK synthesized; the validator is measured against them |
 
-The sample follows the CDK: the weekly job in `.github/workflows/audit.yml` fetches its templates again and moves the sample, and `META.json` then names the commit.
+The sample follows the CDK: the weekly job in `.github/workflows/audit.yml` fetches its templates again and moves the sample, so the commit is written there and not here.
 
 ### AWS Cloud Development Kit CLI
 
@@ -125,17 +136,21 @@ Repository: <https://github.com/aws/aws-cdk-cli>. Licence: Apache-2.0, the full 
 | `test/unit/assets/zipper_test.rb` | `packages/@aws-cdk/private-tools/test/zip/zip.test.ts`, `packages/@aws-cdk/cdk-assets-lib/test/archive.test.ts` | `eca1b73d682d7763955bec30ab5dd52bbc4327b6` | 7 ported; the others listed in the header |
 | `test/unit/assets/uploader_test.rb` | `packages/@aws-cdk/cdk-assets-lib/test/files.test.ts`, `packages/@aws-cdk/cdk-assets-lib/test/zipping.test.ts` | `eca1b73d682d7763955bec30ab5dd52bbc4327b6` | 6 ported; the others listed in the header |
 
-#### Tests: the deploy, destroy and diff commands, ported
+#### Tests: the commands of the CLI, ported
 
-All read at commit `eca1b73d682d7763955bec30ab5dd52bbc4327b6` (`main`, read 2026-11-24 and 2026-11-25); Apache-2.0.
+Read on `main` between 2026-11-24 and 2026-11-30, each at the commit its row names; Apache-2.0.
 
 | File in this repository | Ported from | Read at | Cases |
 |---|---|---|---|
-| `test/cdk/cli/deploy_stack_test.rb` | `packages/@aws-cdk/toolkit-lib/test/api/deployments/deploy-stack.test.ts` | `eca1b73d682d7763955bec30ab5dd52bbc4327b6` | 40 ported, 77 not ported (listed in the header) |
+| `test/cdk/cli/deploy_stack_test.rb` | `packages/@aws-cdk/toolkit-lib/test/api/deployments/deploy-stack.test.ts` | `f7c9dca95f440a076c2abd61b66b984624b8548e`; first `eca1b73d682d7763955bec30ab5dd52bbc4327b6` | 49 ported, 71 not ported (listed in the header) |
 | `test/cdk/cli/cloudformation_deployments_test.rb` | `packages/@aws-cdk/toolkit-lib/test/api/deployments/cloudformation-deployments.test.ts` | `eca1b73d682d7763955bec30ab5dd52bbc4327b6` | 0 ported, 35 not ported (listed in the header) |
 | `test/cdk/cli/destroy_test.rb` | `packages/@aws-cdk/toolkit-lib/test/actions/destroy.test.ts` | `eca1b73d682d7763955bec30ab5dd52bbc4327b6` | 4 ported, 21 not ported (listed in the header) |
-| `test/cdk/diff/commands_diff_test.rb` | `packages/aws-cdk/test/commands/diff.test.ts` | `eca1b73d682d7763955bec30ab5dd52bbc4327b6` | 11 ported, 41 not ported (listed in the header) |
-| `test/cdk/diff/diff_template_test.rb` | `packages/@aws-cdk/cloudformation-diff/test/diff-template.test.ts` | `eca1b73d682d7763955bec30ab5dd52bbc4327b6` | 26 ported, 5 not ported (listed in the header) |
+| `test/cdk/diff/commands_diff_test.rb` | `packages/aws-cdk/test/commands/diff.test.ts` | `f7c9dca95f440a076c2abd61b66b984624b8548e`; first `eca1b73d682d7763955bec30ab5dd52bbc4327b6` | 25 ported, 36 not ported (listed in the header) |
+| `test/cdk/diff/diff_template_test.rb` | `packages/@aws-cdk/cloudformation-diff/test/diff-template.test.ts`, `test/iam/broadening.test.ts` and `test/network/detect-changes.test.ts` of the same package | `f7c9dca95f440a076c2abd61b66b984624b8548e`; first `eca1b73d682d7763955bec30ab5dd52bbc4327b6` | 36 ported, 5 not ported (listed in the header) |
+| `test/cdk/cli/diff_options_test.rb` | `packages/aws-cdk/test/cli/diff-options.test.ts` | `f7c9dca95f440a076c2abd61b66b984624b8548e` | 9 ported, 10 not ported (listed in the header) |
+| `test/cdk/cli/drift_test.rb` | `packages/@aws-cdk/toolkit-lib/test/api/drift/drift.test.ts`, `packages/@aws-cdk/toolkit-lib/test/actions/drift.test.ts`, `packages/aws-cdk/test/commands/drift.test.ts` | `f7c9dca95f440a076c2abd61b66b984624b8548e` | 33 ported, 2 not ported (listed in the header) |
+| `test/cdk/cli/hotswap_test.rb` | `packages/@aws-cdk/toolkit-lib/test/api/hotswap/lambda-functions-hotswap-deployments.test.ts`, `packages/@aws-cdk/toolkit-lib/test/api/hotswap/lambda-functions-inline-hotswap-deployments.test.ts` | `f7c9dca95f440a076c2abd61b66b984624b8548e` | 28 ported, 16 not ported (listed in the header) |
+| `test/cdk/cli/import_test.rb` | `packages/@aws-cdk/toolkit-lib/test/api/resource-import/import.test.ts`, `packages/aws-cdk/test/cli/import-options.test.ts`, `packages/aws-cdk/test/cli/cdk-toolkit.test.ts` | `f7c9dca95f440a076c2abd61b66b984624b8548e` | 18 ported, 2 not ported (listed in the header) |
 
 ### stelligent/cfn_nag
 
