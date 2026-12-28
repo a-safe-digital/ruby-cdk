@@ -8,31 +8,31 @@
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/deprecations.rb:3
 module Aws
   class << self
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:95
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:96
     def config; end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:98
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:99
     def config=(config); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:186
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:187
     def eager_autoload!(*args); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:172
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:173
     def eager_load!; end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:150
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:151
     def empty_connection_pools!; end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:107
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:108
     def partition(partition_name); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:112
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:113
     def partitions; end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:88
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:89
     def shared_config; end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:127
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:128
     def use_bundled_cert!; end
   end
 end
@@ -84,61 +84,88 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:20
 class Aws::AssumeRoleCredentials
   include ::Aws::CredentialProvider
-  include ::Aws::RefreshingCredentials
+  include ::Aws::ResilientRefreshingCredentials
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:41
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:61
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:60
   def assume_role_params; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:58
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:57
   def client; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:77
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:78
+  def non_recoverable_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:95
   def parse_account_id(resp); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:65
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:83
   def refresh; end
 
   class << self
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:85
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:103
     def assume_role_options; end
   end
 end
 
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:66
+Aws::AssumeRoleCredentials::NON_RECOVERABLE_ERROR_CODES = T.let(T.unsafe(nil), Array)
+
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:24
 class Aws::AssumeRoleWebIdentityCredentials
   include ::Aws::CredentialProvider
-  include ::Aws::RefreshingCredentials
+  include ::Aws::ResilientRefreshingCredentials
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:46
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:69
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:68
   def client; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:95
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:145
   def _session_name; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:88
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:138
   def _token_from_file(path); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:99
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:92
+  def non_recoverable_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:149
   def parse_account_id(resp); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:73
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:97
   def refresh; end
 
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:130
+  def retryable_provider_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:117
+  def with_provider_retries; end
+
   class << self
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:107
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:157
     def assume_role_web_identity_options; end
   end
 end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:84
+Aws::AssumeRoleWebIdentityCredentials::MAX_PROVIDER_RETRIES = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:74
+Aws::AssumeRoleWebIdentityCredentials::NON_RECOVERABLE_ERROR_CODES = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:85
+Aws::AssumeRoleWebIdentityCredentials::PROVIDER_RETRY_BASE_DELAY = T.let(T.unsafe(nil), Float)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:87
+Aws::AssumeRoleWebIdentityCredentials::PROVIDER_RETRY_ERROR_CODES = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/async_client_stubs.rb:4
 module Aws::AsyncClientStubs
@@ -308,7 +335,7 @@ class Aws::Binary::EventStreamEncoder
   def serializer_class(protocol); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:81
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:82
 Aws::CORE_GEM_VERSION = T.let(T.unsafe(nil), String)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/cbor/encoder.rb:6
@@ -903,7 +930,7 @@ class Aws::CredentialProviderChain
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:211
   def assume_role_web_identity_credentials(options); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:244
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:247
   def assume_role_with_profile(options, profile_name); end
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:159
@@ -954,7 +981,7 @@ class Aws::CredentialProviderChain
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:73
   def static_profile_sso_credentials(options); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:255
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:258
   def with_metrics(metrics, &block); end
 end
 
@@ -1121,75 +1148,84 @@ class Aws::EC2Metadata::TokenRetrievalError < ::RuntimeError; end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:13
 class Aws::ECSCredentials
   include ::Aws::CredentialProvider
-  include ::Aws::RefreshingCredentials
+  include ::Aws::ResilientRefreshingCredentials
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:77
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:81
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:96
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:99
   def retries; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:184
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:194
   def backoff(backoff); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:173
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:183
   def ecs_or_eks_ip?(ip_address); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:226
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:236
   def fetch_authorization_token; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:234
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:244
   def fetch_authorization_token_file(path); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:210
-  def get_credentials; end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:260
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:270
   def http_get(connection, path); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:120
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:130
   def initialize_full_uri(endpoint); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:113
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:123
   def initialize_relative_uri(options, path); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:100
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:110
   def initialize_uri(options, credential_path, endpoint); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:159
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:169
   def ip_loopback?(ip_address); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:250
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:106
+  def non_recoverable_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:260
   def open_connection; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:192
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:218
+  def raise_if_missing_credentials(creds_hash); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:202
   def refresh; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:276
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:226
+  def retrieve_credentials; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:286
   def retry_errors(error_classes, options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:269
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:279
   def set_authorization_token(request); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:152
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:162
   def valid_ip_address?(ip_address); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:242
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:252
   def validate_authorization_token!(token); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:137
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:147
   def validate_full_uri!(full_uri); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:130
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:140
   def validate_full_uri_scheme!(full_uri); end
 end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:34
 class Aws::ECSCredentials::InvalidTokenError < ::RuntimeError; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:41
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:38
+class Aws::ECSCredentials::MissingCredentialsResponse < ::RuntimeError; end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:45
 Aws::ECSCredentials::NETWORK_ERRORS = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:18
@@ -1668,27 +1704,27 @@ class Aws::Errors::ChecksumError < ::RuntimeError; end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:179
 class Aws::Errors::CredentialSourceConflictError < ::RuntimeError; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:349
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:350
 module Aws::Errors::DynamicErrors
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:356
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:357
   def const_missing(constant); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:367
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:368
   def error_class(error_code); end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:388
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:389
   def error_class_constant(error_code); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:410
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:411
   def error_const_set?(constant); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:397
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:398
   def set_error_constant(constant); end
 
   class << self
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:351
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:352
     def extended(submodule); end
   end
 end
@@ -1738,33 +1774,33 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:175
 class Aws::Errors::InvalidCredentialSourceError < ::RuntimeError; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:217
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:218
 class Aws::Errors::InvalidLoginToken < ::RuntimeError; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:208
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:209
 class Aws::Errors::InvalidProcessCredentialsPayload < ::RuntimeError; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:252
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:253
 class Aws::Errors::InvalidRegionError < ::ArgumentError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:253
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:254
   def initialize(*args); end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:270
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:271
   def possible_regions; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:244
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:245
 class Aws::Errors::InvalidRegionSetError < ::ArgumentError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:245
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:246
   def initialize(*args); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:211
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:212
 class Aws::Errors::InvalidSSOCredentials < ::RuntimeError; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:214
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:215
 class Aws::Errors::InvalidSSOToken < ::RuntimeError; end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:55
@@ -1773,9 +1809,9 @@ class Aws::Errors::MetadataParserError < ::RuntimeError
   def initialize(*args); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:221
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:222
 class Aws::Errors::MissingBearerTokenError < ::RuntimeError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:222
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:223
   def initialize(*args); end
 end
 
@@ -1788,7 +1824,7 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:187
 class Aws::Errors::MissingCredentialsError < ::RuntimeError
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:188
-  def initialize(*args); end
+  def initialize(detail = T.unsafe(nil), *_args); end
 end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:84
@@ -1797,15 +1833,15 @@ class Aws::Errors::MissingEndpointHostLabelValue < ::RuntimeError
   def initialize(name); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:234
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:235
 class Aws::Errors::MissingRegionError < ::ArgumentError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:235
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:236
   def initialize(*args); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:197
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:198
 class Aws::Errors::MissingWebIdentityTokenFile < ::RuntimeError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:198
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:199
   def initialize(*args); end
 end
 
@@ -1815,23 +1851,23 @@ class Aws::Errors::NoSourceCredentialsError < ::RuntimeError; end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:171
 class Aws::Errors::NoSourceProfileError < ::RuntimeError; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:282
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:283
 class Aws::Errors::NoSuchEndpointError < ::RuntimeError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:284
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:285
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:311
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:312
   def context; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:313
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:314
   def endpoint; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:315
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:316
   def original_error; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:319
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:320
   def possible_regions; end
 end
 
@@ -1841,9 +1877,9 @@ class Aws::Errors::NoSuchProfileError < ::RuntimeError; end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:6
 class Aws::Errors::NonSupportedRubyVersionError < ::RuntimeError; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:330
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:331
 class Aws::Errors::RetryCapacityNotAvailableError < ::RuntimeError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:331
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:332
   def initialize(*args); end
 end
 
@@ -1882,7 +1918,7 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:97
 class Aws::Errors::SignalEventError < ::RuntimeError; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:231
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:232
 class Aws::Errors::SourceProfileCircularReferenceError < ::RuntimeError; end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/event_emitter.rb:4
@@ -1935,96 +1971,96 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:24
 class Aws::InstanceProfileCredentials
   include ::Aws::CredentialProvider
-  include ::Aws::RefreshingCredentials
+  include ::Aws::ResilientRefreshingCredentials
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:89
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:94
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:118
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:121
   def backoff; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:109
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:112
   def disable_imds_v1; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:121
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:124
   def endpoint; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:133
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:136
   def http_debug_output; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:127
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:130
   def http_open_timeout; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:130
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:133
   def http_read_timeout; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:124
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:127
   def port; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:115
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:118
   def retries; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:112
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:115
   def token_ttl; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:334
-  def empty_credentials?(creds_hash); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:253
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:246
   def fetch_credentials(conn); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:243
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:236
   def fetch_token(conn); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:280
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:203
+  def handle_failure_without_expiration(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:273
   def http_get(connection, path); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:296
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:289
   def http_put(connection); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:269
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:262
   def open_connection; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:183
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:211
+  def raise_if_missing_credentials(creds_hash); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:186
   def refresh; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:175
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:178
   def resolve_backoff(backoff); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:166
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:169
   def resolve_disable_v1(options); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:144
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:147
   def resolve_endpoint(options); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:137
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:140
   def resolve_endpoint_mode(options); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:212
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:219
   def retrieve_credentials; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:315
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:308
   def retry_errors(error_classes, options = T.unsafe(nil), &_block); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:265
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:258
   def token_set?; end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:234
-  def update_credentials(creds); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:329
-  def warn_expired_credentials; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:62
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:67
 Aws::InstanceProfileCredentials::METADATA_PATH_BASE = T.let(T.unsafe(nil), String)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:66
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:71
 Aws::InstanceProfileCredentials::METADATA_TOKEN_PATH = T.let(T.unsafe(nil), String)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:50
+class Aws::InstanceProfileCredentials::MissingCredentialsResponse < ::RuntimeError; end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:55
 Aws::InstanceProfileCredentials::NETWORK_ERRORS = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:29
@@ -2039,15 +2075,15 @@ class Aws::InstanceProfileCredentials::Non200Response < ::RuntimeError
   def status_code; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:340
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:324
 class Aws::InstanceProfileCredentials::Token
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:341
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:325
   def initialize(value, ttl, created_time = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:350
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:334
   def expired?; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:348
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:332
   def value; end
 end
 
@@ -2383,6 +2419,9 @@ class Aws::Log::ParamFilter
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_filter.rb:69
   def filter_map(values, shape); end
 
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_filter.rb:136
+  def filter_name(key); end
+
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_filter.rb:44
   def filter_ref(value, ref, root: T.unsafe(nil)); end
 
@@ -2398,100 +2437,118 @@ Aws::Log::ParamFilter::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:8
 class Aws::Log::ParamFormatter
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:13
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:16
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:17
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:20
   def summarize(value); end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:68
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:86
   def summarize_array(array); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:60
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:78
   def summarize_file(file); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:64
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:82
   def summarize_filepath(path); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:23
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:26
   def summarize_hash(hash); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:41
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:40
+  def summarize_key(key); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:59
   def summarize_string(str); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:35
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:53
   def summarize_string_hash(hash); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:29
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:32
   def summarize_symbol_hash(hash); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:49
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:67
   def summarize_value(value); end
 end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:11
 Aws::Log::ParamFormatter::MAX_STRING_SIZE = T.let(T.unsafe(nil), Integer)
 
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:14
+Aws::Log::ParamFormatter::SAFE_SYMBOL_KEY = T.let(T.unsafe(nil), Regexp)
+
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:18
 class Aws::LoginCredentials
   include ::Aws::CredentialProvider
-  include ::Aws::RefreshingCredentials
+  include ::Aws::ResilientRefreshingCredentials
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:31
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:48
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:47
   def client; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:119
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:133
   def attempt_refresh(token_json); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:180
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:205
   def build_header(x_bytes, y_bytes); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:202
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:227
   def build_message(header, payload); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:193
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:218
   def build_payload(htu); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:209
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:234
   def der_to_jws(der_signature); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:164
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:189
   def dpop_proof(dpop_key, endpoint); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:85
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:90
   def login_cache_file; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:139
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:164
   def make_request(token_json); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:220
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:77
+  def non_recoverable_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:147
+  def non_recoverable_signin_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:245
   def parse_resp(resp, token_json); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:76
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:81
   def read_cached_token; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:52
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:53
   def refresh; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:157
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:182
   def signin_client(signin_region); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:109
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:151
+  def signin_rejection_message(error_code); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:123
   def update_creds(access_token); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:231
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:256
   def update_token_cache(token_json); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:91
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:96
   def validate_cached_token(cached_token); end
 end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:51
+Aws::LoginCredentials::NON_RECOVERABLE_SIGNIN_ERRORS = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/pageable_response.rb:53
 module Aws::PageableResponse
@@ -3267,7 +3324,7 @@ class Aws::Plugins::ParamValidator::Handler < ::Seahorse::Client::Handler
   def call(context); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/protocols/query.rb:5
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/protocols/json_rpc.rb:5
 module Aws::Plugins::Protocols; end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/protocols/ec2.rb:6
@@ -3306,49 +3363,49 @@ class Aws::Plugins::RegionalEndpoint < ::Seahorse::Client::Plugin
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:101
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:110
   def initialize_default_endpoint(client); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:114
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:123
   def resolve_legacy_endpoint(cfg); end
 
   class << self
     private
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:211
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:220
     def env_global_endpoint(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:201
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:210
     def env_service_endpoint(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:235
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:244
     def handle_legacy_pseudo_regions(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:194
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:203
     def resolve_custom_config_endpoint(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:176
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:185
     def resolve_endpoint(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:163
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:172
     def resolve_ignore_configured_endpoint_urls(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:135
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:144
     def resolve_region(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:143
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:152
     def resolve_sigv4a_signing_region_set(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:149
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:158
     def resolve_use_dualstack_endpoint(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:157
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:166
     def resolve_use_fips_endpoint(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:219
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:228
     def shared_config_endpoint(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:229
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:238
     def validate_region!(region); end
   end
 end
@@ -3551,64 +3608,76 @@ Aws::Plugins::Retries::ClockSkew::MAX_TRUSTED_REQUEST_DURATION = T.let(T.unsafe(
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:8
 class Aws::Plugins::Retries::ErrorInspector
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:70
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:71
   def initialize(error, http_status_code); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:87
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:96
   def checksum?; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:117
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:126
   def clock_skew?(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:101
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:110
   def endpoint_discovery?(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:76
-  def expired_credentials?; end
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:82
+  def modeled_error?(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:109
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:118
   def modeled_retryable?; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:113
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:122
   def modeled_throttling?; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:91
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:100
   def networking?; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:125
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:77
+  def refreshing_auth_error?; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:134
   def retryable?(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:97
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:106
   def server?; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:80
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:89
   def throttling_error?; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:138
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:147
+  def auth_error_retryable?(context); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:159
   def clock_skew_correction_disabled?(config); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:147
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:169
+  def error_code(shape); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:174
   def extract_name(error); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:143
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:155
+  def invalidatable_credentials?(context); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:164
   def refreshable_credentials?(context); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:40
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:41
 Aws::Plugins::Retries::ErrorInspector::CHECKSUM_ERRORS = T.let(T.unsafe(nil), Set)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:58
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:59
 Aws::Plugins::Retries::ErrorInspector::CLOCK_SKEW_ERRORS = T.let(T.unsafe(nil), Set)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:9
-Aws::Plugins::Retries::ErrorInspector::EXPIRED_CREDS = T.let(T.unsafe(nil), Set)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:47
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:48
 Aws::Plugins::Retries::ErrorInspector::NETWORKING_ERRORS = T.let(T.unsafe(nil), Set)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:21
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:10
+Aws::Plugins::Retries::ErrorInspector::REFRESHING_AUTH_ERRORS = T.let(T.unsafe(nil), Set)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:22
 Aws::Plugins::Retries::ErrorInspector::THROTTLING_ERRORS = T.let(T.unsafe(nil), Set)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/retry_quota.rb:9
@@ -3637,7 +3706,7 @@ Aws::Plugins::Retries::RetryQuota::THROTTLING_RETRY_COST = T.let(T.unsafe(nil), 
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:12
 class Aws::Plugins::RetryErrors < ::Seahorse::Client::Plugin
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:547
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:579
   def add_handlers(handlers, config); end
 
   class << self
@@ -3683,43 +3752,46 @@ class Aws::Plugins::RetryErrors::Handler < ::Seahorse::Client::Handler
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:447
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:463
   def add_retry_headers(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:399
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:401
   def backoff(context, error_inspector, service_id); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:346
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:348
   def clock_skew_correction_disabled?(config); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:461
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:477
   def compute_request_ttl(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:408
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:410
   def exponential_backoff(retries, error_inspector, service_id); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:355
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:357
   def get_send_token(config); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:391
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:445
+  def invalidate_credentials(context, error_inspector); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:393
   def long_polling_operation?(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:419
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:421
   def parse_retry_after(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:442
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:456
   def refresh_credentials?(context, error); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:370
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:372
   def request_bookkeeping(context, response, error_inspector); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:433
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:435
   def retry_request(context, error); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:384
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:386
   def retryable?(context, response, error_inspector); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:351
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:353
   def with_metric(retry_mode, &block); end
 end
 
@@ -3732,35 +3804,38 @@ Aws::Plugins::RetryErrors::Handler::MAX_BACKOFF = T.let(T.unsafe(nil), Integer)
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:18
 Aws::Plugins::RetryErrors::JITTERS = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:477
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:493
 class Aws::Plugins::RetryErrors::LegacyHandler < ::Seahorse::Client::Handler
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:479
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:495
   def call(context); end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:523
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:541
   def delay_retry(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:533
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:552
+  def invalidate_credentials(context, error_inspector); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:563
   def refresh_credentials?(context, error); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:542
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:574
   def response_truncatable?(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:504
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:522
   def retry_if_possible(response, error_inspector); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:538
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:570
   def retry_limit(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:513
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:531
   def retry_request(context, error); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:527
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:545
   def should_retry?(context, error); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:500
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:518
   def with_metric(&block); end
 end
 
@@ -3810,15 +3885,15 @@ class Aws::Plugins::Sign::Handler < ::Seahorse::Client::Handler
   def with_metrics(signer, &block); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:220
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:232
 class Aws::Plugins::Sign::NullSigner
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:225
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:237
   def presign_url(*args); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:222
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:234
   def sign(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:228
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:240
   def sign_event(*args); end
 end
 
@@ -3827,16 +3902,16 @@ class Aws::Plugins::Sign::SignatureV4
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:101
   def initialize(auth_scheme, config, sigv4_overrides = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:163
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:167
   def credentials; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:155
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:159
   def presign_url(*args); end
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:128
   def sign(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:159
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:163
   def sign_event(*args); end
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:126
@@ -3844,19 +3919,22 @@ class Aws::Plugins::Sign::SignatureV4
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:169
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:181
   def apply_authtype(context, req); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:192
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:204
   def apply_clock_skew(context, req); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:209
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:221
   def clock_skew_correction_enabled?(config); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:184
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:196
   def reset_signature(req); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:178
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:173
+  def signing_credentials(signature); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:190
   def unsigned_payload?(context, req); end
 end
 
@@ -3866,7 +3944,7 @@ class Aws::Plugins::SignatureV4 < ::Seahorse::Client::Plugin
   def add_handlers(handlers, cfg); end
 
   class << self
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/signature_v4.rb:154
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/signature_v4.rb:166
     def apply_authtype(context); end
 
     # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/signature_v4.rb:99
@@ -3875,8 +3953,11 @@ class Aws::Plugins::SignatureV4 < ::Seahorse::Client::Plugin
     # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/signature_v4.rb:78
     def build_signer(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/signature_v4.rb:145
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/signature_v4.rb:157
     def clock_skew_correction_enabled?(config); end
+
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/signature_v4.rb:148
+    def signing_credentials(signature); end
   end
 end
 
@@ -4379,6 +4460,125 @@ module Aws::RefreshingToken
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/refreshing_token.rb:51
   def refresh_if_near_expiration; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:17
+module Aws::ResilientRefreshingCredentials
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:52
+  def initialize(options = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:78
+  def advisory_window; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:81
+  def credentials; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:101
+  def invalidate(rejected_credentials); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:123
+  def rate_limited?; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:89
+  def refresh!; end
+
+  private
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:173
+  def attempt_advisory_refresh; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:185
+  def attempt_mandatory_refresh; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:335
+  def cache_non_recoverable_error(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:209
+  def call_source; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:242
+  def currently_valid?(prior); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:167
+  def degraded_initial_credentials(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:141
+  def fetch_initial_credentials; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:129
+  def get_credentials; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:246
+  def handle_failure(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:279
+  def handle_failure_without_expiration(_error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:344
+  def log_refresh_failure(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:355
+  def log_warning(message); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:304
+  def mandatory_refresh_needed?; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:340
+  def non_recoverable_error?(_error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:325
+  def non_recoverable_error_cached?; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:283
+  def on_refresh_success; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:191
+  def perform_refresh(mandatory:); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:292
+  def record_rejected_access_key_id(access_key_id); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:329
+  def refresh_backoff; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:300
+  def refresh_needed?; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:296
+  def rejected_access_key_id?(access_key_id); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:228
+  def response_error(prior); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:314
+  def select_advisory_window; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:308
+  def within?(seconds); end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:20
+Aws::ResilientRefreshingCredentials::CLIENT_EXCLUDE_OPTIONS = T.let(T.unsafe(nil), Set)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:18
+Aws::ResilientRefreshingCredentials::MANDATORY_REFRESH_WINDOW = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:43
+class Aws::ResilientRefreshingCredentials::MissingExpirationError < ::RuntimeError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:44
+  def initialize(*_args); end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:34
+class Aws::ResilientRefreshingCredentials::RejectedCredentialsError < ::RuntimeError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:35
+  def initialize(*_args); end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:25
+class Aws::ResilientRefreshingCredentials::StaleCredentialsError < ::RuntimeError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:26
+  def initialize(*_args); end
 end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resources.rb:5
@@ -5362,28 +5562,37 @@ Aws::SSO::Types::UnauthorizedException::SENSITIVE = T.let(T.unsafe(nil), Array)
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:27
 class Aws::SSOCredentials
   include ::Aws::CredentialProvider
-  include ::Aws::RefreshingCredentials
+  include ::Aws::ResilientRefreshingCredentials
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:69
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:123
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:122
   def client; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:127
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:140
+  def non_recoverable_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:150
   def read_cached_token; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:142
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:164
   def refresh; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:167
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:195
   def sso_cache_file; end
 end
 
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:126
+class Aws::SSOCredentials::ExpiredLegacyTokenError < ::Aws::Errors::InvalidSSOCredentials; end
+
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:33
 Aws::SSOCredentials::LEGACY_REQUIRED_OPTS = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:130
+class Aws::SSOCredentials::MissingExpirationError < ::RuntimeError; end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:37
 Aws::SSOCredentials::SSO_LOGIN_GUIDANCE = T.let(T.unsafe(nil), String)
@@ -6082,31 +6291,34 @@ class Aws::SSOTokenProvider
   include ::Aws::TokenProvider
   include ::Aws::RefreshingToken
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:30
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:37
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:49
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:56
   def client; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:124
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:131
   def can_refresh_token?(token_json); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:95
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:102
   def read_cached_token; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:53
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:60
   def refresh; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:114
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:121
   def sso_cache_file; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:107
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:114
   def update_token_cache(token_json); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:13
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:17
+class Aws::SSOTokenProvider::ExpiredTokenError < ::Aws::Errors::InvalidSSOToken; end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:20
 Aws::SSOTokenProvider::SSO_LOGIN_GUIDANCE = T.let(T.unsafe(nil), String)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:10
@@ -6128,47 +6340,56 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1322
   def assume_role_with_saml(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1716
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1757
   def assume_role_with_web_identity(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1856
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1897
   def assume_root(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2914
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3395
   def build_request(operation_name, params = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1937
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1978
   def decode_authorization_message(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1998
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2039
   def get_access_key_info(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2082
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2123
   def get_caller_identity(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2122
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2243
+  def get_certificate(params = T.unsafe(nil), options = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2283
   def get_delegated_access_token(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2456
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2617
   def get_federation_token(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2598
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2760
   def get_scoped_credentials(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2768
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2930
   def get_session_token(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2905
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3014
+  def get_trust_bundles(params = T.unsafe(nil), options = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3235
   def get_web_identity_token(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2934
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3386
+  def issue_workload_identity_context(params = T.unsafe(nil), options = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3415
   def waiter_names; end
 
   class << self
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2944
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3425
     def errors_module; end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2941
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3422
     def identifier; end
   end
 end
@@ -6178,7 +6399,7 @@ module Aws::STS::ClientApi
   include ::Seahorse::Model
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:404
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:500
 Aws::STS::ClientApi::API = T.let(T.unsafe(nil), Seahorse::Model::Api)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:17
@@ -6242,123 +6463,162 @@ Aws::STS::ClientApi::GetCallerIdentityRequest = T.let(T.unsafe(nil), Seahorse::M
 Aws::STS::ClientApi::GetCallerIdentityResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:37
-Aws::STS::ClientApi::GetDelegatedAccessTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetCertificateRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:38
-Aws::STS::ClientApi::GetDelegatedAccessTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetCertificateResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:39
-Aws::STS::ClientApi::GetFederationTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetDelegatedAccessTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:40
-Aws::STS::ClientApi::GetFederationTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetDelegatedAccessTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:41
-Aws::STS::ClientApi::GetScopedCredentialsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetFederationTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:42
-Aws::STS::ClientApi::GetScopedCredentialsResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetFederationTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:43
-Aws::STS::ClientApi::GetSessionTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetScopedCredentialsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:44
-Aws::STS::ClientApi::GetSessionTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetScopedCredentialsResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:45
-Aws::STS::ClientApi::GetWebIdentityTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetSessionTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:46
-Aws::STS::ClientApi::GetWebIdentityTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetSessionTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:47
-Aws::STS::ClientApi::IDPCommunicationErrorException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetTrustBundlesRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:48
-Aws::STS::ClientApi::IDPRejectedClaimException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetTrustBundlesResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:49
-Aws::STS::ClientApi::InsufficientSessionLifetimeException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetWebIdentityTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:50
-Aws::STS::ClientApi::InvalidAuthorizationMessageException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetWebIdentityTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:51
-Aws::STS::ClientApi::InvalidContextAssertionException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::IDPCommunicationErrorException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:52
-Aws::STS::ClientApi::InvalidContextAssertionMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::IDPRejectedClaimException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:53
-Aws::STS::ClientApi::InvalidIdentityTokenException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InsufficientSessionLifetimeException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:54
-Aws::STS::ClientApi::InvalidSubjectCredentialsException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidAttestationDocumentException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:55
-Aws::STS::ClientApi::InvalidSubjectCredentialsMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::InvalidAuthorizationMessageException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:56
-Aws::STS::ClientApi::Issuer = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::InvalidContextAssertionException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:57
-Aws::STS::ClientApi::JWTPayloadSizeExceededException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidContextAssertionMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:58
-Aws::STS::ClientApi::MalformedPolicyDocumentException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidIdentityTokenException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:59
-Aws::STS::ClientApi::NameQualifier = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::InvalidSubjectCredentialsException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:60
-Aws::STS::ClientApi::OriginIdentity = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidSubjectCredentialsMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:61
-Aws::STS::ClientApi::OutboundWebIdentityFederationDisabledException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidWorkloadIdentityConfigurationException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:62
-Aws::STS::ClientApi::PackedPolicyTooLargeException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::IssueWorkloadIdentityContextRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:63
-Aws::STS::ClientApi::PolicyDescriptorType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::IssueWorkloadIdentityContextResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:64
-Aws::STS::ClientApi::ProvidedContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::Issuer = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:65
-Aws::STS::ClientApi::ProvidedContextsListType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::STS::ClientApi::JWTPayloadSizeExceededException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:66
-Aws::STS::ClientApi::RegionDisabledException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::MalformedCertificateSigningRequestException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:67
-Aws::STS::ClientApi::RootDurationSecondsType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::STS::ClientApi::MalformedPolicyDocumentException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:68
-Aws::STS::ClientApi::SAMLAssertionType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::NameQualifier = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:69
-Aws::STS::ClientApi::ScopedSession = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::OriginIdentity = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:70
-Aws::STS::ClientApi::SessionDurationEscalationException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::OutboundWebIdentityFederationDisabledException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:71
-Aws::STS::ClientApi::Subject = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::PackedPolicyTooLargeException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:72
-Aws::STS::ClientApi::SubjectType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::PolicyDescriptorType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:73
-Aws::STS::ClientApi::Tag = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::ProvidedContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:74
-Aws::STS::ClientApi::TargetPrincipalType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::ProvidedContextsListType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:75
-Aws::STS::ClientApi::TransactionContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::RegionDisabledException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:76
+Aws::STS::ClientApi::RegionalSignerUnavailableException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:77
+Aws::STS::ClientApi::ResourceNotFoundException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:78
+Aws::STS::ClientApi::RootDurationSecondsType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:79
+Aws::STS::ClientApi::SAMLAssertionType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:80
+Aws::STS::ClientApi::ScopedSession = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:81
+Aws::STS::ClientApi::SessionDurationEscalationException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:82
+Aws::STS::ClientApi::SignerNotConfiguredException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:83
+Aws::STS::ClientApi::Subject = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:84
+Aws::STS::ClientApi::SubjectType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:85
+Aws::STS::ClientApi::Tag = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:86
+Aws::STS::ClientApi::TargetPrincipalType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:87
+Aws::STS::ClientApi::TransactionContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:88
+Aws::STS::ClientApi::TrustBundleEntry = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:89
 Aws::STS::ClientApi::TrustedIdentityPropagationContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/endpoint_parameters.rb:38
@@ -6433,146 +6693,212 @@ module Aws::STS::Endpoints
   end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:56
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:64
 module Aws::STS::Errors
   extend ::Aws::Errors::DynamicErrors
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:60
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:68
 class Aws::STS::Errors::ExpiredTokenException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:65
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:73
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:70
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:78
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:75
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:83
 class Aws::STS::Errors::ExpiredTradeInTokenException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:80
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:88
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:85
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:93
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:92
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:100
 class Aws::STS::Errors::IDPCommunicationErrorException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:97
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:105
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:102
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:110
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:109
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:117
 class Aws::STS::Errors::IDPRejectedClaimException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:114
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:122
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:119
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:127
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:126
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:134
 class Aws::STS::Errors::InsufficientSessionLifetimeException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:131
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:139
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:136
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:144
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:141
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:151
+class Aws::STS::Errors::InvalidAttestationDocumentException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:156
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:161
+  def message; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:166
+  def reason; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:171
 class Aws::STS::Errors::InvalidAuthorizationMessageException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:146
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:176
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:151
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:181
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:158
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:188
 class Aws::STS::Errors::InvalidContextAssertionException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:163
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:193
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:168
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:198
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:175
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:205
 class Aws::STS::Errors::InvalidIdentityTokenException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:180
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:210
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:185
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:215
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:192
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:222
 class Aws::STS::Errors::InvalidSubjectCredentialsException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:197
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:227
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:202
-  def message; end
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:207
-class Aws::STS::Errors::JWTPayloadSizeExceededException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:212
-  def initialize(context, message, data = T.unsafe(nil)); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:217
-  def message; end
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:224
-class Aws::STS::Errors::MalformedPolicyDocumentException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:229
-  def initialize(context, message, data = T.unsafe(nil)); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:234
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:232
   def message; end
 end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:239
-class Aws::STS::Errors::OutboundWebIdentityFederationDisabledException < ::Aws::STS::Errors::ServiceError
+class Aws::STS::Errors::InvalidWorkloadIdentityConfigurationException < ::Aws::STS::Errors::ServiceError
   # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:244
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:249
   def message; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:254
+  def reason; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:256
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:259
+class Aws::STS::Errors::JWTPayloadSizeExceededException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:264
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:269
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:274
+class Aws::STS::Errors::MalformedCertificateSigningRequestException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:279
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:284
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:291
+class Aws::STS::Errors::MalformedPolicyDocumentException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:296
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:301
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:306
+class Aws::STS::Errors::OutboundWebIdentityFederationDisabledException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:311
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:316
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:323
 class Aws::STS::Errors::PackedPolicyTooLargeException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:261
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:328
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:266
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:333
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:271
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:338
 class Aws::STS::Errors::RegionDisabledException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:276
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:343
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:281
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:348
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:58
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:353
+class Aws::STS::Errors::RegionalSignerUnavailableException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:358
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:363
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:368
+class Aws::STS::Errors::ResourceNotFoundException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:373
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:378
+  def message; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:383
+  def resource_id; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:388
+  def resource_type; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:66
 class Aws::STS::Errors::ServiceError < ::Aws::Errors::ServiceError; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:286
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:393
 class Aws::STS::Errors::SessionDurationEscalationException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:291
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:398
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:296
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:403
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:408
+class Aws::STS::Errors::SignerNotConfiguredException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:413
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:418
   def message; end
 end
 
@@ -6663,359 +6989,463 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:695
 Aws::STS::Types::AssumeRoleWithSAMLResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:866
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:909
 class Aws::STS::Types::AssumeRoleWithWebIdentityRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:875
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:918
 Aws::STS::Types::AssumeRoleWithWebIdentityRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:995
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1038
 class Aws::STS::Types::AssumeRoleWithWebIdentityResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1006
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1049
 Aws::STS::Types::AssumeRoleWithWebIdentityResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1057
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1100
 class Aws::STS::Types::AssumeRootRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1062
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1105
 Aws::STS::Types::AssumeRootRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1108
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1151
 class Aws::STS::Types::AssumeRootResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1113
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1156
 Aws::STS::Types::AssumeRootResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1139
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1182
 class Aws::STS::Types::AssumedRoleUser < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1142
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1185
 Aws::STS::Types::AssumedRoleUser::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1168
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1211
 class Aws::STS::Types::Credentials < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1173
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1216
 Aws::STS::Types::Credentials::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1183
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1226
 class Aws::STS::Types::DecodeAuthorizationMessageRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1185
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1228
 Aws::STS::Types::DecodeAuthorizationMessageRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1199
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1242
 class Aws::STS::Types::DecodeAuthorizationMessageResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1201
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1244
 Aws::STS::Types::DecodeAuthorizationMessageResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1214
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1257
 class Aws::STS::Types::ExpiredTokenException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1216
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1259
 Aws::STS::Types::ExpiredTokenException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1229
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1272
 class Aws::STS::Types::ExpiredTradeInTokenException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1231
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1274
 Aws::STS::Types::ExpiredTradeInTokenException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1255
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1298
 class Aws::STS::Types::FederatedUser < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1258
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1301
 Aws::STS::Types::FederatedUser::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1272
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1315
 class Aws::STS::Types::GetAccessKeyInfoRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1274
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1317
 Aws::STS::Types::GetAccessKeyInfoRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1284
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1327
 class Aws::STS::Types::GetAccessKeyInfoResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1286
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1329
 Aws::STS::Types::GetAccessKeyInfoResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1294
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1337
 class Aws::STS::Types::GetCallerIdentityRequest < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1322
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1365
 class Aws::STS::Types::GetCallerIdentityResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1326
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1369
 Aws::STS::Types::GetCallerIdentityResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1337
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1404
+class Aws::STS::Types::GetCertificateRequest < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1407
+Aws::STS::Types::GetCertificateRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1451
+class Aws::STS::Types::GetCertificateResponse < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1457
+Aws::STS::Types::GetCertificateResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1468
 class Aws::STS::Types::GetDelegatedAccessTokenRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1339
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1470
 Aws::STS::Types::GetDelegatedAccessTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1361
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1492
 class Aws::STS::Types::GetDelegatedAccessTokenResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1365
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1496
 Aws::STS::Types::GetDelegatedAccessTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1510
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1641
 class Aws::STS::Types::GetFederationTokenRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1517
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1648
 Aws::STS::Types::GetFederationTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1562
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1693
 class Aws::STS::Types::GetFederationTokenResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1568
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1699
 Aws::STS::Types::GetFederationTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1627
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1758
 class Aws::STS::Types::GetScopedCredentialsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1632
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1763
 Aws::STS::Types::GetScopedCredentialsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1694
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1825
 class Aws::STS::Types::GetScopedCredentialsResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1701
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1832
 Aws::STS::Types::GetScopedCredentialsResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1753
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1884
 class Aws::STS::Types::GetSessionTokenRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1758
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1889
 Aws::STS::Types::GetSessionTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1789
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1920
 class Aws::STS::Types::GetSessionTokenResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1793
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1924
 Aws::STS::Types::GetSessionTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1890
-class Aws::STS::Types::GetWebIdentityTokenRequest < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1897
-Aws::STS::Types::GetWebIdentityTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1925
-class Aws::STS::Types::GetWebIdentityTokenResponse < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1928
-Aws::STS::Types::GetWebIdentityTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
-
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1944
-class Aws::STS::Types::IDPCommunicationErrorException < ::Struct
+class Aws::STS::Types::GetTrustBundlesRequest < ::Struct
   include ::Aws::Structure
 end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1946
-Aws::STS::Types::IDPCommunicationErrorException::SENSITIVE = T.let(T.unsafe(nil), Array)
+Aws::STS::Types::GetTrustBundlesRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1960
+class Aws::STS::Types::GetTrustBundlesResponse < ::Struct
+  include ::Aws::Structure
+end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1962
-class Aws::STS::Types::IDPRejectedClaimException < ::Struct
+Aws::STS::Types::GetTrustBundlesResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2116
+class Aws::STS::Types::GetWebIdentityTokenRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1964
-Aws::STS::Types::IDPRejectedClaimException::SENSITIVE = T.let(T.unsafe(nil), Array)
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2124
+Aws::STS::Types::GetWebIdentityTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1980
-class Aws::STS::Types::InsufficientSessionLifetimeException < ::Struct
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2158
+class Aws::STS::Types::GetWebIdentityTokenResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1982
-Aws::STS::Types::InsufficientSessionLifetimeException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1996
-class Aws::STS::Types::InvalidAuthorizationMessageException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1998
-Aws::STS::Types::InvalidAuthorizationMessageException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2012
-class Aws::STS::Types::InvalidContextAssertionException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2014
-Aws::STS::Types::InvalidContextAssertionException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2027
-class Aws::STS::Types::InvalidIdentityTokenException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2029
-Aws::STS::Types::InvalidIdentityTokenException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2042
-class Aws::STS::Types::InvalidSubjectCredentialsException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2044
-Aws::STS::Types::InvalidSubjectCredentialsException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2057
-class Aws::STS::Types::JWTPayloadSizeExceededException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2059
-Aws::STS::Types::JWTPayloadSizeExceededException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2071
-class Aws::STS::Types::MalformedPolicyDocumentException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2073
-Aws::STS::Types::MalformedPolicyDocumentException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2109
-class Aws::STS::Types::OriginIdentity < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2114
-Aws::STS::Types::OriginIdentity::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2127
-class Aws::STS::Types::OutboundWebIdentityFederationDisabledException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2129
-Aws::STS::Types::OutboundWebIdentityFederationDisabledException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2155
-class Aws::STS::Types::PackedPolicyTooLargeException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2157
-Aws::STS::Types::PackedPolicyTooLargeException::SENSITIVE = T.let(T.unsafe(nil), Array)
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2161
+Aws::STS::Types::GetWebIdentityTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2177
-class Aws::STS::Types::PolicyDescriptorType < ::Struct
+class Aws::STS::Types::IDPCommunicationErrorException < ::Struct
   include ::Aws::Structure
 end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2179
+Aws::STS::Types::IDPCommunicationErrorException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2195
+class Aws::STS::Types::IDPRejectedClaimException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2197
+Aws::STS::Types::IDPRejectedClaimException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2213
+class Aws::STS::Types::InsufficientSessionLifetimeException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2215
+Aws::STS::Types::InsufficientSessionLifetimeException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2260
+class Aws::STS::Types::InvalidAttestationDocumentException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2263
+Aws::STS::Types::InvalidAttestationDocumentException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2277
+class Aws::STS::Types::InvalidAuthorizationMessageException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2279
+Aws::STS::Types::InvalidAuthorizationMessageException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2293
+class Aws::STS::Types::InvalidContextAssertionException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2295
+Aws::STS::Types::InvalidContextAssertionException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2308
+class Aws::STS::Types::InvalidIdentityTokenException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2310
+Aws::STS::Types::InvalidIdentityTokenException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2323
+class Aws::STS::Types::InvalidSubjectCredentialsException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2325
+Aws::STS::Types::InvalidSubjectCredentialsException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2362
+class Aws::STS::Types::InvalidWorkloadIdentityConfigurationException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2365
+Aws::STS::Types::InvalidWorkloadIdentityConfigurationException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2426
+class Aws::STS::Types::IssueWorkloadIdentityContextRequest < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2432
+Aws::STS::Types::IssueWorkloadIdentityContextRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2478
+class Aws::STS::Types::IssueWorkloadIdentityContextResponse < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2484
+Aws::STS::Types::IssueWorkloadIdentityContextResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2497
+class Aws::STS::Types::JWTPayloadSizeExceededException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2499
+Aws::STS::Types::JWTPayloadSizeExceededException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2513
+class Aws::STS::Types::MalformedCertificateSigningRequestException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2515
+Aws::STS::Types::MalformedCertificateSigningRequestException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2527
+class Aws::STS::Types::MalformedPolicyDocumentException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2529
+Aws::STS::Types::MalformedPolicyDocumentException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2565
+class Aws::STS::Types::OriginIdentity < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2570
+Aws::STS::Types::OriginIdentity::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2583
+class Aws::STS::Types::OutboundWebIdentityFederationDisabledException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2585
+Aws::STS::Types::OutboundWebIdentityFederationDisabledException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2611
+class Aws::STS::Types::PackedPolicyTooLargeException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2613
+Aws::STS::Types::PackedPolicyTooLargeException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2633
+class Aws::STS::Types::PolicyDescriptorType < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2635
 Aws::STS::Types::PolicyDescriptorType::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2200
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2656
 class Aws::STS::Types::ProvidedContext < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2203
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2659
 Aws::STS::Types::ProvidedContext::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2222
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2678
 class Aws::STS::Types::RegionDisabledException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2224
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2680
 Aws::STS::Types::RegionDisabledException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2250
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2707
+class Aws::STS::Types::RegionalSignerUnavailableException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2709
+Aws::STS::Types::RegionalSignerUnavailableException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2731
+class Aws::STS::Types::ResourceNotFoundException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2735
+Aws::STS::Types::ResourceNotFoundException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2761
 class Aws::STS::Types::ScopedSession < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2253
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2764
 Aws::STS::Types::ScopedSession::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2267
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2778
 class Aws::STS::Types::SessionDurationEscalationException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2269
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2780
 Aws::STS::Types::SessionDurationEscalationException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2309
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2796
+class Aws::STS::Types::SignerNotConfiguredException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2798
+Aws::STS::Types::SignerNotConfiguredException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2838
 class Aws::STS::Types::Tag < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2312
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2841
 Aws::STS::Types::Tag::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2332
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2861
 class Aws::STS::Types::TransactionContext < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2334
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2863
 Aws::STS::Types::TransactionContext::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2353
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2899
+class Aws::STS::Types::TrustBundleEntry < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2902
+Aws::STS::Types::TrustBundleEntry::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2921
 class Aws::STS::Types::TrustedIdentityPropagationContext < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2356
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2924
 Aws::STS::Types::TrustedIdentityPropagationContext::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/shared_config.rb:5
@@ -9962,10 +10392,10 @@ class Seahorse::Client::H2::Connection
   # pkg:gem/aws-sdk-core#lib/seahorse/client/h2/connection.rb:169
   def _debug_entry(str); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/h2/connection.rb:239
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/h2/connection.rb:240
   def _default_ca_bundle; end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/h2/connection.rb:243
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/h2/connection.rb:244
   def _default_ca_directory; end
 
   # pkg:gem/aws-sdk-core#lib/seahorse/client/h2/connection.rb:205
@@ -10360,112 +10790,118 @@ module Seahorse::Client::Logging; end
 
 # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:75
 class Seahorse::Client::Logging::Formatter
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:84
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:87
   def initialize(pattern, options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:107
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:110
   def ==(other); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:104
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:107
   def eql?(other); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:99
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:102
   def format(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:93
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:96
   def max_string_size; end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:90
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:93
   def pattern; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:119
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:122
   def _client_class(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:185
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:188
   def _error_class(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:189
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:192
   def _error_message(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:165
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:168
   def _http_request_body(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:141
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:144
   def _http_request_endpoint(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:161
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:164
   def _http_request_headers(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:149
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:152
   def _http_request_host(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:157
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:160
   def _http_request_method(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:153
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:156
   def _http_request_port(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:145
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:148
   def _http_request_scheme(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:177
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:180
   def _http_response_body(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:173
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:176
   def _http_response_headers(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:169
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:172
   def _http_response_status_code(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:123
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:126
   def _operation(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:127
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:130
   def _request_params(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:137
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:140
   def _retries(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:131
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:134
   def _time(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:111
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:114
   def method_missing(method_name, *args); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:247
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:265
   def summarize_array(array); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:241
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:259
   def summarize_file(path); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:195
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:198
   def summarize_hash(hash); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:228
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:212
+  def summarize_key(key); end
+
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:246
   def summarize_string(str); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:207
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:225
   def summarize_string_hash(hash); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:201
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:204
   def summarize_symbol_hash(hash); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:215
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:233
   def summarize_value(value); end
 
   class << self
-    # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:300
+    # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:318
     def colored; end
 
-    # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:261
+    # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:279
     def default; end
 
-    # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:282
+    # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:300
     def short; end
   end
 end
+
+# pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:78
+Seahorse::Client::Logging::Formatter::SAFE_SYMBOL_KEY = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/handler.rb:8
 class Seahorse::Client::Logging::Handler < ::Seahorse::Client::Handler

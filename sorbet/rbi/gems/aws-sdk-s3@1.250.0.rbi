@@ -122,7 +122,7 @@ class Aws::S3::Bucket
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:22
   def initialize(*args); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1275
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1280
   def acl; end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:65
@@ -137,7 +137,7 @@ class Aws::S3::Bucket
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:72
   def client; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1283
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1288
   def cors; end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:394
@@ -161,67 +161,67 @@ class Aws::S3::Bucket
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:547
   def delete_objects(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1743
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1748
   def deprecated_identifiers; end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:102
   def exists?(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1740
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1745
   def identifiers(*args, &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1291
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1296
   def lifecycle; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1299
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1304
   def lifecycle_configuration; end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:78
   def load; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1307
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1312
   def logging; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1434
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1439
   def multipart_uploads(options = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:33
   def name; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1458
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1463
   def notification; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1467
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1472
   def object(key); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1554
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1559
   def object_versions(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1676
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1681
   def objects(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1699
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1704
   def policy; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/bucket.rb:126
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/bucket.rb:129
   def presigned_post(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1260
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1265
   def put_object(options = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:82
   def reload; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1707
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1712
   def request_payment; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1715
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1720
   def tagging; end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/bucket.rb:88
   def url(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1723
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1728
   def versioning; end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:231
@@ -233,22 +233,22 @@ class Aws::S3::Bucket
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:138
   def wait_until_not_exists(options = T.unsafe(nil), &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1731
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1736
   def website; end
 
   private
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1747
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1752
   def extract_name(args, options); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1768
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1773
   def separate_params_and_options(options); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1758
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1763
   def yield_waiter_and_warn(waiter, &block); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1785
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket.rb:1790
 class Aws::S3::Bucket::Collection < ::Aws::Resources::Collection; end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket_acl.rb:12
@@ -901,383 +901,392 @@ end
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/bucket_website.rb:329
 class Aws::S3::BucketWebsite::Collection < ::Aws::Resources::Collection; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:73
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:74
 class Aws::S3::Client < ::Seahorse::Client::Base
   include ::Aws::ClientStubs
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:583
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:589
   def initialize(*args); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:800
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:806
   def abort_multipart_upload(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24267
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24677
   def build_request(operation_name, params = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:1375
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:1381
   def complete_multipart_upload(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:2574
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:2586
   def copy_object(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:2954
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:2966
   def create_bucket(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:3106
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:3118
   def create_bucket_metadata_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:3212
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:3224
   def create_bucket_metadata_table_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4233
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4250
   def create_multipart_upload(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4544
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4561
   def create_session(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4658
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4675
   def delete_bucket(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4728
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4745
   def delete_bucket_analytics_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4792
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4809
   def delete_bucket_cors(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4901
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4918
   def delete_bucket_encryption(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4978
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:4995
   def delete_bucket_intelligent_tiering_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5108
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5125
   def delete_bucket_inventory_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5222
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5239
   def delete_bucket_lifecycle(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5296
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5313
   def delete_bucket_metadata_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5377
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5394
   def delete_bucket_metadata_table_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5508
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5525
   def delete_bucket_metrics_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5562
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5579
   def delete_bucket_ownership_controls(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5696
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5713
   def delete_bucket_policy(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5770
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5787
   def delete_bucket_replication(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5835
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5852
   def delete_bucket_tagging(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5907
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:5924
   def delete_bucket_website(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:6238
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:6255
   def delete_object(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:6342
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:6359
   def delete_object_annotation(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:6472
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:6489
   def delete_object_tagging(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:6875
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:6892
   def delete_objects(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:6939
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:6956
   def delete_public_access_block(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:6979
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:6996
   def get_bucket_abac(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7079
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7096
   def get_bucket_accelerate_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7179
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7196
   def get_bucket_acl(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7269
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7286
   def get_bucket_analytics_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7393
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7410
   def get_bucket_cors(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7517
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7474
+  def get_bucket_default_storage_class(params = T.unsafe(nil), options = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7598
   def get_bucket_encryption(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7611
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7692
   def get_bucket_intelligent_tiering_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7753
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7834
   def get_bucket_inventory_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7873
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:7954
   def get_bucket_lifecycle(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8061
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8142
   def get_bucket_lifecycle_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8172
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8253
   def get_bucket_location(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8235
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8316
   def get_bucket_logging(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8337
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8418
   def get_bucket_metadata_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8430
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8511
   def get_bucket_metadata_table_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8577
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8658
   def get_bucket_metrics_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8708
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8789
   def get_bucket_notification(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8827
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8908
   def get_bucket_notification_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8903
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:8984
   def get_bucket_ownership_controls(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9072
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9153
   def get_bucket_policy(params = T.unsafe(nil), options = T.unsafe(nil), &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9141
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9222
   def get_bucket_policy_status(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9285
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9366
   def get_bucket_replication(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9355
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9436
   def get_bucket_request_payment(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9445
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9526
   def get_bucket_tagging(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9526
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9607
   def get_bucket_versioning(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9622
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:9703
   def get_bucket_website(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:10310
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:10391
   def get_object(params = T.unsafe(nil), options = T.unsafe(nil), &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:10500
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:10581
   def get_object_acl(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:10635
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:10716
   def get_object_annotation(params = T.unsafe(nil), options = T.unsafe(nil), &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11036
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11117
   def get_object_attributes(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11138
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11219
   def get_object_legal_hold(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11216
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11297
   def get_object_lock_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11322
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11403
   def get_object_retention(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11497
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11578
   def get_object_tagging(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11602
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11683
   def get_object_torrent(params = T.unsafe(nil), options = T.unsafe(nil), &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11685
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11918
+  def get_part(params = T.unsafe(nil), options = T.unsafe(nil), &block); end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:12001
   def get_public_access_block(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:11881
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:12197
   def head_bucket(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:12437
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:12753
   def head_object(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:12542
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:12858
   def list_bucket_analytics_configurations(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:12644
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:12960
   def list_bucket_intelligent_tiering_configurations(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:12805
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:13121
   def list_bucket_inventory_configurations(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:12968
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:13284
   def list_bucket_metrics_configurations(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:13111
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:13427
   def list_buckets(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:13204
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:13520
   def list_directory_buckets(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:13658
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:13974
   def list_multipart_uploads(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:13783
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:14099
   def list_object_annotations(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:14030
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:14346
   def list_object_versions(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:14273
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:14589
   def list_objects(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:14627
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:14943
   def list_objects_v2(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:14967
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:15283
   def list_parts(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:15042
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:15358
   def put_bucket_abac(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:15145
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:15461
   def put_bucket_accelerate_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:15459
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:15775
   def put_bucket_acl(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:15599
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:15915
   def put_bucket_analytics_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:15783
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:16099
   def put_bucket_cors(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:16026
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:16188
+  def put_bucket_default_storage_class(params = T.unsafe(nil), options = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:16431
   def put_bucket_encryption(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:16161
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:16566
   def put_bucket_intelligent_tiering_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:16370
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:16775
   def put_bucket_inventory_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:16529
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:16934
   def put_bucket_lifecycle(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:16829
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:17234
   def put_bucket_lifecycle_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:17032
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:17437
   def put_bucket_logging(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:17197
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:17602
   def put_bucket_metrics_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:17283
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:17688
   def put_bucket_notification(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:17471
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:17876
   def put_bucket_notification_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:17561
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:17966
   def put_bucket_ownership_controls(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:17782
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:18187
   def put_bucket_policy(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:18059
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:18464
   def put_bucket_replication(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:18160
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:18565
   def put_bucket_request_payment(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:18322
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:18727
   def put_bucket_tagging(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:18478
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:18883
   def put_bucket_versioning(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:18666
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:19071
   def put_bucket_website(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:19832
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:20242
   def put_object(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:20223
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:20633
   def put_object_acl(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:20420
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:20830
   def put_object_annotation(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:20545
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:20955
   def put_object_legal_hold(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:20672
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:21082
   def put_object_lock_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:20812
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:21222
   def put_object_retention(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:21005
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:21415
   def put_object_tagging(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:21118
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:21528
   def put_public_access_block(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:21295
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:21705
   def rename_object(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:21679
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:22089
   def restore_object(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:22086
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:22496
   def select_object_content(params = T.unsafe(nil), options = T.unsafe(nil), &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:22179
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:22589
   def update_bucket_metadata_annotation_table_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:22282
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:22692
   def update_bucket_metadata_inventory_table_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:22363
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:22773
   def update_bucket_metadata_journal_table_configuration(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:22615
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:23025
   def update_object_encryption(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:23170
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:23580
   def upload_part(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:23775
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24185
   def upload_part_copy(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24376
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24786
   def wait_until(waiter_name, params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24384
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24794
   def waiter_names; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24258
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24668
   def write_get_object_response(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24392
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24802
   def waiter(waiter_name, options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24401
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24811
   def waiters; end
 
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24416
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24826
     def errors_module; end
 
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24413
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client.rb:24823
     def identifier; end
   end
 end
@@ -1287,7 +1296,7 @@ module Aws::S3::ClientApi
   include ::Seahorse::Model
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:3468
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:3536
 Aws::S3::ClientApi::API = T.let(T.unsafe(nil), Seahorse::Model::Api)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:17
@@ -1447,2032 +1456,2102 @@ Aws::S3::ClientApi::BucketAlreadyOwnedByYou = T.let(T.unsafe(nil), Seahorse::Mod
 Aws::S3::ClientApi::BucketCannedACL = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:69
-Aws::S3::ClientApi::BucketInfo = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::BucketDefaultStorageClass = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:70
-Aws::S3::ClientApi::BucketKeyEnabled = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::BucketInfo = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:71
-Aws::S3::ClientApi::BucketLifecycleConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::BucketKeyEnabled = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:72
-Aws::S3::ClientApi::BucketLocationConstraint = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::BucketLifecycleConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:73
-Aws::S3::ClientApi::BucketLocationName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::BucketLocationConstraint = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:74
-Aws::S3::ClientApi::BucketLoggingStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::BucketLocationName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:75
-Aws::S3::ClientApi::BucketLogsPermission = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::BucketLoggingStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:76
-Aws::S3::ClientApi::BucketName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::BucketLogsPermission = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:77
-Aws::S3::ClientApi::BucketNamespace = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::BucketName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:78
-Aws::S3::ClientApi::BucketRegion = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::BucketNamespace = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:79
-Aws::S3::ClientApi::BucketType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::BucketRegion = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:80
-Aws::S3::ClientApi::BucketVersioningStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::BucketType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:81
-Aws::S3::ClientApi::Buckets = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::BucketVersioningStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:82
-Aws::S3::ClientApi::BypassGovernanceRetention = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::Buckets = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:83
-Aws::S3::ClientApi::BytesProcessed = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::BypassGovernanceRetention = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:84
-Aws::S3::ClientApi::BytesReturned = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::BytesProcessed = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:85
-Aws::S3::ClientApi::BytesScanned = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::BytesReturned = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:86
-Aws::S3::ClientApi::CORSConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::BytesScanned = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:87
-Aws::S3::ClientApi::CORSRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CORSConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:88
-Aws::S3::ClientApi::CORSRules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::CORSRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:89
-Aws::S3::ClientApi::CSVInput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CORSRules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:90
-Aws::S3::ClientApi::CSVOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CSVInput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:91
-Aws::S3::ClientApi::CacheControl = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CSVOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:92
-Aws::S3::ClientApi::Checksum = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CacheControl = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:93
-Aws::S3::ClientApi::ChecksumAlgorithm = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Checksum = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:94
-Aws::S3::ClientApi::ChecksumAlgorithmList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::ChecksumAlgorithm = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:95
-Aws::S3::ClientApi::ChecksumCRC32 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumAlgorithmList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:96
-Aws::S3::ClientApi::ChecksumCRC32C = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumCRC32 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:97
-Aws::S3::ClientApi::ChecksumCRC64NVME = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumCRC32C = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:98
-Aws::S3::ClientApi::ChecksumMD5 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumCRC64NVME = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:99
-Aws::S3::ClientApi::ChecksumMode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumMD5 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:100
-Aws::S3::ClientApi::ChecksumSHA1 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumMode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:101
-Aws::S3::ClientApi::ChecksumSHA256 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumSHA1 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:102
-Aws::S3::ClientApi::ChecksumSHA512 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumSHA256 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:103
-Aws::S3::ClientApi::ChecksumType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumSHA512 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:104
-Aws::S3::ClientApi::ChecksumXXHASH128 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:105
-Aws::S3::ClientApi::ChecksumXXHASH3 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumXXHASH128 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:106
-Aws::S3::ClientApi::ChecksumXXHASH64 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumXXHASH3 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:107
-Aws::S3::ClientApi::ClientToken = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ChecksumXXHASH64 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:108
-Aws::S3::ClientApi::CloudFunction = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ClientToken = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:109
-Aws::S3::ClientApi::CloudFunctionConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CloudFunction = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:110
-Aws::S3::ClientApi::CloudFunctionInvocationRole = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CloudFunctionConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:111
-Aws::S3::ClientApi::Code = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CloudFunctionInvocationRole = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:112
-Aws::S3::ClientApi::Comments = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Code = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:113
-Aws::S3::ClientApi::CommonPrefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Comments = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:114
-Aws::S3::ClientApi::CommonPrefixList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::CommonPrefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:115
-Aws::S3::ClientApi::CompleteMultipartUploadOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CommonPrefixList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:116
-Aws::S3::ClientApi::CompleteMultipartUploadRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CompleteMultipartUploadOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:117
-Aws::S3::ClientApi::CompletedMultipartUpload = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CompleteMultipartUploadRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:118
-Aws::S3::ClientApi::CompletedPart = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CompletedMultipartUpload = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:119
-Aws::S3::ClientApi::CompletedPartList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::CompletedPart = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:120
-Aws::S3::ClientApi::CompressionType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CompletedPartList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:121
-Aws::S3::ClientApi::Condition = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CompressionType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:122
-Aws::S3::ClientApi::ConfirmRemoveSelfBucketAccess = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::Condition = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:123
-Aws::S3::ClientApi::ContentDisposition = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ConfirmRemoveSelfBucketAccess = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:124
-Aws::S3::ClientApi::ContentEncoding = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ContentDisposition = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:125
-Aws::S3::ClientApi::ContentLanguage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ContentEncoding = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:126
-Aws::S3::ClientApi::ContentLength = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::ContentLanguage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:127
-Aws::S3::ClientApi::ContentMD5 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ContentLength = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:128
-Aws::S3::ClientApi::ContentRange = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ContentMD5 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:129
-Aws::S3::ClientApi::ContentType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ContentRange = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:130
-Aws::S3::ClientApi::ContinuationEvent = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ContentType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:131
-Aws::S3::ClientApi::CopyObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ContinuationEvent = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:132
-Aws::S3::ClientApi::CopyObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CopyObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:133
-Aws::S3::ClientApi::CopyObjectResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CopyObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:134
-Aws::S3::ClientApi::CopyPartResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CopyObjectResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:135
-Aws::S3::ClientApi::CopySource = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CopyPartResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:136
-Aws::S3::ClientApi::CopySourceIfMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CopySource = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:137
-Aws::S3::ClientApi::CopySourceIfModifiedSince = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::CopySourceIfMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:138
-Aws::S3::ClientApi::CopySourceIfNoneMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CopySourceIfModifiedSince = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:139
-Aws::S3::ClientApi::CopySourceIfUnmodifiedSince = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::CopySourceIfNoneMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:140
-Aws::S3::ClientApi::CopySourceRange = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CopySourceIfUnmodifiedSince = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:141
-Aws::S3::ClientApi::CopySourceSSECustomerAlgorithm = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CopySourceRange = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:142
-Aws::S3::ClientApi::CopySourceSSECustomerKey = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CopySourceSSECustomerAlgorithm = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:143
-Aws::S3::ClientApi::CopySourceSSECustomerKeyMD5 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CopySourceSSECustomerKey = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:144
-Aws::S3::ClientApi::CopySourceVersionId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CopySourceSSECustomerKeyMD5 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:145
-Aws::S3::ClientApi::CreateBucketConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CopySourceVersionId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:146
-Aws::S3::ClientApi::CreateBucketMetadataConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CreateBucketConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:147
-Aws::S3::ClientApi::CreateBucketMetadataTableConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CreateBucketMetadataConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:148
-Aws::S3::ClientApi::CreateBucketOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CreateBucketMetadataTableConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:149
-Aws::S3::ClientApi::CreateBucketRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CreateBucketOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:150
-Aws::S3::ClientApi::CreateMultipartUploadOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CreateBucketRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:151
-Aws::S3::ClientApi::CreateMultipartUploadRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CreateMultipartUploadOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:152
-Aws::S3::ClientApi::CreateSessionOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CreateMultipartUploadRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:153
-Aws::S3::ClientApi::CreateSessionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::CreateSessionOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:154
-Aws::S3::ClientApi::CreationDate = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::CreateSessionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:155
-Aws::S3::ClientApi::DataRedundancy = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::CreationDate = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:156
-Aws::S3::ClientApi::Date = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::DataRedundancy = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:157
-Aws::S3::ClientApi::Days = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::Date = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:158
-Aws::S3::ClientApi::DaysAfterInitiation = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::Days = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:159
-Aws::S3::ClientApi::DefaultRetention = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DaysAfterInitiation = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:160
-Aws::S3::ClientApi::Delete = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DefaultRetention = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:161
-Aws::S3::ClientApi::DeleteBucketAnalyticsConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DefaultStorageClassConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:162
-Aws::S3::ClientApi::DeleteBucketCorsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Delete = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:163
-Aws::S3::ClientApi::DeleteBucketEncryptionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketAnalyticsConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:164
-Aws::S3::ClientApi::DeleteBucketIntelligentTieringConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketCorsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:165
-Aws::S3::ClientApi::DeleteBucketInventoryConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketEncryptionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:166
-Aws::S3::ClientApi::DeleteBucketLifecycleRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketIntelligentTieringConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:167
-Aws::S3::ClientApi::DeleteBucketMetadataConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketInventoryConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:168
-Aws::S3::ClientApi::DeleteBucketMetadataTableConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketLifecycleRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:169
-Aws::S3::ClientApi::DeleteBucketMetricsConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketMetadataConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:170
-Aws::S3::ClientApi::DeleteBucketOwnershipControlsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketMetadataTableConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:171
-Aws::S3::ClientApi::DeleteBucketPolicyRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketMetricsConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:172
-Aws::S3::ClientApi::DeleteBucketReplicationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketOwnershipControlsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:173
-Aws::S3::ClientApi::DeleteBucketRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketPolicyRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:174
-Aws::S3::ClientApi::DeleteBucketTaggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketReplicationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:175
-Aws::S3::ClientApi::DeleteBucketWebsiteRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:176
-Aws::S3::ClientApi::DeleteMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::DeleteBucketTaggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:177
-Aws::S3::ClientApi::DeleteMarkerEntry = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteBucketWebsiteRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:178
-Aws::S3::ClientApi::DeleteMarkerReplication = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:179
-Aws::S3::ClientApi::DeleteMarkerReplicationStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::DeleteMarkerEntry = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:180
-Aws::S3::ClientApi::DeleteMarkerVersionId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::DeleteMarkerReplication = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:181
-Aws::S3::ClientApi::DeleteMarkers = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::DeleteMarkerReplicationStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:182
-Aws::S3::ClientApi::DeleteObjectAnnotationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteMarkerVersionId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:183
-Aws::S3::ClientApi::DeleteObjectAnnotationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteMarkers = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:184
-Aws::S3::ClientApi::DeleteObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteObjectAnnotationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:185
-Aws::S3::ClientApi::DeleteObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteObjectAnnotationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:186
-Aws::S3::ClientApi::DeleteObjectTaggingOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:187
-Aws::S3::ClientApi::DeleteObjectTaggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:188
-Aws::S3::ClientApi::DeleteObjectsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteObjectTaggingOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:189
-Aws::S3::ClientApi::DeleteObjectsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteObjectTaggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:190
-Aws::S3::ClientApi::DeletePublicAccessBlockRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteObjectsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:191
-Aws::S3::ClientApi::DeletedObject = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::DeleteObjectsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:192
-Aws::S3::ClientApi::DeletedObjects = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::DeletePublicAccessBlockRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:193
-Aws::S3::ClientApi::Delimiter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::DeletedObject = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:194
-Aws::S3::ClientApi::Description = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::DeletedObjects = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:195
-Aws::S3::ClientApi::Destination = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Delimiter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:196
-Aws::S3::ClientApi::DestinationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Description = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:197
-Aws::S3::ClientApi::DirectoryBucketToken = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Destination = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:198
-Aws::S3::ClientApi::DisplayName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::DestinationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:199
-Aws::S3::ClientApi::ETag = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::DirectoryBucketToken = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:200
-Aws::S3::ClientApi::EmailAddress = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::DisplayName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:201
-Aws::S3::ClientApi::EnableRequestProgress = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::ETag = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:202
-Aws::S3::ClientApi::EncodingType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::EmailAddress = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:203
-Aws::S3::ClientApi::Encryption = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::EnableRequestProgress = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:204
-Aws::S3::ClientApi::EncryptionConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::EncodingType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:205
-Aws::S3::ClientApi::EncryptionType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Encryption = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:206
-Aws::S3::ClientApi::EncryptionTypeList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::EncryptionConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:207
-Aws::S3::ClientApi::EncryptionTypeMismatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::EncryptionType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:208
-Aws::S3::ClientApi::End = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::EncryptionTypeList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:209
-Aws::S3::ClientApi::EndEvent = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::EncryptionTypeMismatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:210
-Aws::S3::ClientApi::Error = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::End = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:211
-Aws::S3::ClientApi::ErrorCode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::EndEvent = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:212
-Aws::S3::ClientApi::ErrorDetails = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Error = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:213
-Aws::S3::ClientApi::ErrorDocument = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ErrorCode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:214
-Aws::S3::ClientApi::ErrorMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ErrorDetails = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:215
-Aws::S3::ClientApi::Errors = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::ErrorDocument = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:216
-Aws::S3::ClientApi::Event = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ErrorMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:217
-Aws::S3::ClientApi::EventBridgeConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Errors = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:218
-Aws::S3::ClientApi::EventHoldDuration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Event = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:219
-Aws::S3::ClientApi::EventList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::EventBridgeConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:220
-Aws::S3::ClientApi::ExistingObjectReplication = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::EventHoldDuration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:221
-Aws::S3::ClientApi::ExistingObjectReplicationStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::EventList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:222
-Aws::S3::ClientApi::Expiration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ExistingObjectReplication = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:223
-Aws::S3::ClientApi::ExpirationState = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ExistingObjectReplicationStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:224
-Aws::S3::ClientApi::ExpirationStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Expiration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:225
-Aws::S3::ClientApi::ExpiredObjectDeleteMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::ExpirationState = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:226
-Aws::S3::ClientApi::Expires = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::ExpirationStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:227
-Aws::S3::ClientApi::ExpiresString = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ExpiredObjectDeleteMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:228
-Aws::S3::ClientApi::ExposeHeader = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Expires = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:229
-Aws::S3::ClientApi::ExposeHeaders = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::ExpiresString = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:230
-Aws::S3::ClientApi::Expression = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ExposeHeader = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:231
-Aws::S3::ClientApi::ExpressionType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ExposeHeaders = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:232
-Aws::S3::ClientApi::FetchOwner = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::Expression = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:233
-Aws::S3::ClientApi::FieldDelimiter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ExpressionType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:234
-Aws::S3::ClientApi::FileHeaderInfo = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::FetchOwner = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:235
-Aws::S3::ClientApi::FilterRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::FieldDelimiter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:236
-Aws::S3::ClientApi::FilterRuleList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::FileHeaderInfo = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:237
-Aws::S3::ClientApi::FilterRuleName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::FilterRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:238
-Aws::S3::ClientApi::FilterRuleValue = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::FilterRuleList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:239
-Aws::S3::ClientApi::GetBucketAbacOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::FilterRuleName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:240
-Aws::S3::ClientApi::GetBucketAbacRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::FilterRuleValue = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:241
-Aws::S3::ClientApi::GetBucketAccelerateConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketAbacOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:242
-Aws::S3::ClientApi::GetBucketAccelerateConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketAbacRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:243
-Aws::S3::ClientApi::GetBucketAclOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketAccelerateConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:244
-Aws::S3::ClientApi::GetBucketAclRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketAccelerateConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:245
-Aws::S3::ClientApi::GetBucketAnalyticsConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketAclOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:246
-Aws::S3::ClientApi::GetBucketAnalyticsConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketAclRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:247
-Aws::S3::ClientApi::GetBucketCorsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketAnalyticsConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:248
-Aws::S3::ClientApi::GetBucketCorsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketAnalyticsConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:249
-Aws::S3::ClientApi::GetBucketEncryptionOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketCorsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:250
-Aws::S3::ClientApi::GetBucketEncryptionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketCorsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:251
-Aws::S3::ClientApi::GetBucketIntelligentTieringConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketDefaultStorageClassOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:252
-Aws::S3::ClientApi::GetBucketIntelligentTieringConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketDefaultStorageClassRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:253
-Aws::S3::ClientApi::GetBucketInventoryConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketEncryptionOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:254
-Aws::S3::ClientApi::GetBucketInventoryConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketEncryptionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:255
-Aws::S3::ClientApi::GetBucketLifecycleConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketIntelligentTieringConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:256
-Aws::S3::ClientApi::GetBucketLifecycleConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketIntelligentTieringConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:257
-Aws::S3::ClientApi::GetBucketLifecycleOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketInventoryConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:258
-Aws::S3::ClientApi::GetBucketLifecycleRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketInventoryConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:259
-Aws::S3::ClientApi::GetBucketLocationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketLifecycleConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:260
-Aws::S3::ClientApi::GetBucketLocationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketLifecycleConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:261
-Aws::S3::ClientApi::GetBucketLoggingOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketLifecycleOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:262
-Aws::S3::ClientApi::GetBucketLoggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketLifecycleRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:263
-Aws::S3::ClientApi::GetBucketMetadataConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketLocationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:264
-Aws::S3::ClientApi::GetBucketMetadataConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketLocationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:265
-Aws::S3::ClientApi::GetBucketMetadataConfigurationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketLoggingOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:266
-Aws::S3::ClientApi::GetBucketMetadataTableConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketLoggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:267
-Aws::S3::ClientApi::GetBucketMetadataTableConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketMetadataConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:268
-Aws::S3::ClientApi::GetBucketMetadataTableConfigurationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketMetadataConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:269
-Aws::S3::ClientApi::GetBucketMetricsConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketMetadataConfigurationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:270
-Aws::S3::ClientApi::GetBucketMetricsConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketMetadataTableConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:271
-Aws::S3::ClientApi::GetBucketNotificationConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketMetadataTableConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:272
-Aws::S3::ClientApi::GetBucketOwnershipControlsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketMetadataTableConfigurationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:273
-Aws::S3::ClientApi::GetBucketOwnershipControlsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketMetricsConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:274
-Aws::S3::ClientApi::GetBucketPolicyOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketMetricsConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:275
-Aws::S3::ClientApi::GetBucketPolicyRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketNotificationConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:276
-Aws::S3::ClientApi::GetBucketPolicyStatusOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketOwnershipControlsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:277
-Aws::S3::ClientApi::GetBucketPolicyStatusRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketOwnershipControlsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:278
-Aws::S3::ClientApi::GetBucketReplicationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketPolicyOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:279
-Aws::S3::ClientApi::GetBucketReplicationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketPolicyRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:280
-Aws::S3::ClientApi::GetBucketRequestPaymentOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketPolicyStatusOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:281
-Aws::S3::ClientApi::GetBucketRequestPaymentRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketPolicyStatusRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:282
-Aws::S3::ClientApi::GetBucketTaggingOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketReplicationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:283
-Aws::S3::ClientApi::GetBucketTaggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketReplicationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:284
-Aws::S3::ClientApi::GetBucketVersioningOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketRequestPaymentOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:285
-Aws::S3::ClientApi::GetBucketVersioningRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketRequestPaymentRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:286
-Aws::S3::ClientApi::GetBucketWebsiteOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketTaggingOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:287
-Aws::S3::ClientApi::GetBucketWebsiteRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketTaggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:288
-Aws::S3::ClientApi::GetObjectAclOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketVersioningOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:289
-Aws::S3::ClientApi::GetObjectAclRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketVersioningRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:290
-Aws::S3::ClientApi::GetObjectAnnotationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketWebsiteOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:291
-Aws::S3::ClientApi::GetObjectAnnotationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetBucketWebsiteRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:292
-Aws::S3::ClientApi::GetObjectAttributesOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectAclOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:293
-Aws::S3::ClientApi::GetObjectAttributesParts = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectAclRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:294
-Aws::S3::ClientApi::GetObjectAttributesRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectAnnotationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:295
-Aws::S3::ClientApi::GetObjectLegalHoldOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectAnnotationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:296
-Aws::S3::ClientApi::GetObjectLegalHoldRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectAttributesOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:297
-Aws::S3::ClientApi::GetObjectLockConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectAttributesParts = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:298
-Aws::S3::ClientApi::GetObjectLockConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectAttributesRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:299
-Aws::S3::ClientApi::GetObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectLegalHoldOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:300
-Aws::S3::ClientApi::GetObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectLegalHoldRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:301
-Aws::S3::ClientApi::GetObjectResponseStatusCode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::GetObjectLockConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:302
-Aws::S3::ClientApi::GetObjectRetentionOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectLockConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:303
-Aws::S3::ClientApi::GetObjectRetentionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:304
-Aws::S3::ClientApi::GetObjectTaggingOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:305
-Aws::S3::ClientApi::GetObjectTaggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectResponseStatusCode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:306
-Aws::S3::ClientApi::GetObjectTorrentOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectRetentionOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:307
-Aws::S3::ClientApi::GetObjectTorrentRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectRetentionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:308
-Aws::S3::ClientApi::GetPublicAccessBlockOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectTaggingOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:309
-Aws::S3::ClientApi::GetPublicAccessBlockRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectTaggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:310
-Aws::S3::ClientApi::GlacierJobParameters = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectTorrentOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:311
-Aws::S3::ClientApi::Grant = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GetObjectTorrentRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:312
-Aws::S3::ClientApi::GrantFullControl = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::GetPartOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:313
-Aws::S3::ClientApi::GrantRead = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::GetPartRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:314
-Aws::S3::ClientApi::GrantReadACP = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::GetPublicAccessBlockOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:315
-Aws::S3::ClientApi::GrantWrite = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::GetPublicAccessBlockRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:316
-Aws::S3::ClientApi::GrantWriteACP = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::GlacierJobParameters = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:317
-Aws::S3::ClientApi::Grantee = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Grant = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:318
-Aws::S3::ClientApi::Grants = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::GrantFullControl = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:319
-Aws::S3::ClientApi::HeadBucketOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GrantRead = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:320
-Aws::S3::ClientApi::HeadBucketRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GrantReadACP = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:321
-Aws::S3::ClientApi::HeadObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GrantWrite = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:322
-Aws::S3::ClientApi::HeadObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::GrantWriteACP = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:323
-Aws::S3::ClientApi::HostName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Grantee = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:324
-Aws::S3::ClientApi::HttpErrorCodeReturnedEquals = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Grants = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:325
-Aws::S3::ClientApi::HttpRedirectCode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::HeadBucketOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:326
-Aws::S3::ClientApi::ID = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::HeadBucketRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:327
-Aws::S3::ClientApi::IdempotencyParameterMismatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::HeadObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:328
-Aws::S3::ClientApi::IfMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::HeadObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:329
-Aws::S3::ClientApi::IfMatchInitiatedTime = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::HostName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:330
-Aws::S3::ClientApi::IfMatchLastModifiedTime = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::HttpErrorCodeReturnedEquals = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:331
-Aws::S3::ClientApi::IfMatchSize = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::HttpRedirectCode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:332
-Aws::S3::ClientApi::IfModifiedSince = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::ID = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:333
-Aws::S3::ClientApi::IfNoneMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::IdempotencyParameterMismatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:334
-Aws::S3::ClientApi::IfUnmodifiedSince = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::IfMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:335
-Aws::S3::ClientApi::IndexDocument = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IfMatchInitiatedTime = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:336
-Aws::S3::ClientApi::Initiated = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::IfMatchLastModifiedTime = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:337
-Aws::S3::ClientApi::Initiator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IfMatchSize = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:338
-Aws::S3::ClientApi::InputSerialization = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IfModifiedSince = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:339
-Aws::S3::ClientApi::IntelligentTieringAccessTier = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::IfNoneMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:340
-Aws::S3::ClientApi::IntelligentTieringAndOperator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IfUnmodifiedSince = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:341
-Aws::S3::ClientApi::IntelligentTieringConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IndexDocument = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:342
-Aws::S3::ClientApi::IntelligentTieringConfigurationList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::Initiated = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:343
-Aws::S3::ClientApi::IntelligentTieringDays = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::Initiator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:344
-Aws::S3::ClientApi::IntelligentTieringFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::InputSerialization = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:345
-Aws::S3::ClientApi::IntelligentTieringId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::IntelligentTieringAccessTier = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:346
-Aws::S3::ClientApi::IntelligentTieringStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::IntelligentTieringAndOperator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:347
-Aws::S3::ClientApi::InvalidAnnotationName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IntelligentTieringConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:348
-Aws::S3::ClientApi::InvalidObjectState = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IntelligentTieringConfigurationList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:349
-Aws::S3::ClientApi::InvalidPrefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IntelligentTieringDays = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:350
-Aws::S3::ClientApi::InvalidRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IntelligentTieringFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:351
-Aws::S3::ClientApi::InvalidWriteOffset = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IntelligentTieringId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:352
-Aws::S3::ClientApi::InventoryConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IntelligentTieringStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:353
-Aws::S3::ClientApi::InventoryConfigurationList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::InvalidAnnotationName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:354
-Aws::S3::ClientApi::InventoryConfigurationState = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::InvalidObjectState = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:355
-Aws::S3::ClientApi::InventoryDestination = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::InvalidPrefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:356
-Aws::S3::ClientApi::InventoryEncryption = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::InvalidRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:357
-Aws::S3::ClientApi::InventoryFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::InvalidWriteOffset = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:358
-Aws::S3::ClientApi::InventoryFormat = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::InventoryConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:359
-Aws::S3::ClientApi::InventoryFrequency = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::InventoryConfigurationList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:360
-Aws::S3::ClientApi::InventoryId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::InventoryConfigurationState = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:361
-Aws::S3::ClientApi::InventoryIncludedObjectVersions = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::InventoryDestination = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:362
-Aws::S3::ClientApi::InventoryOptionalField = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::InventoryEncryption = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:363
-Aws::S3::ClientApi::InventoryOptionalFields = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::InventoryFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:364
-Aws::S3::ClientApi::InventoryS3BucketDestination = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::InventoryFormat = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:365
-Aws::S3::ClientApi::InventorySchedule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::InventoryFrequency = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:366
-Aws::S3::ClientApi::InventoryTableConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::InventoryId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:367
-Aws::S3::ClientApi::InventoryTableConfigurationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::InventoryIncludedObjectVersions = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:368
-Aws::S3::ClientApi::InventoryTableConfigurationUpdates = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::InventoryOptionalField = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:369
-Aws::S3::ClientApi::IsEnabled = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::InventoryOptionalFields = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:370
-Aws::S3::ClientApi::IsLatest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::InventoryS3BucketDestination = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:371
-Aws::S3::ClientApi::IsPublic = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::InventorySchedule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:372
-Aws::S3::ClientApi::IsRestoreInProgress = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::InventoryTableConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:373
-Aws::S3::ClientApi::IsTruncated = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::InventoryTableConfigurationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:374
-Aws::S3::ClientApi::JSONInput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::InventoryTableConfigurationUpdates = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:375
-Aws::S3::ClientApi::JSONOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IsEnabled = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:376
-Aws::S3::ClientApi::JSONType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::IsLatest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:377
-Aws::S3::ClientApi::JournalTableConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IsPublic = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:378
-Aws::S3::ClientApi::JournalTableConfigurationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IsRestoreInProgress = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:379
-Aws::S3::ClientApi::JournalTableConfigurationUpdates = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::IsTruncated = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:380
-Aws::S3::ClientApi::KMSContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::JSONInput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:381
-Aws::S3::ClientApi::KeyCount = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::JSONOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:382
-Aws::S3::ClientApi::KeyMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::JSONType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:383
-Aws::S3::ClientApi::KeyPrefixEquals = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::JournalTableConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:384
-Aws::S3::ClientApi::KmsKeyArn = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::JournalTableConfigurationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:385
-Aws::S3::ClientApi::LambdaFunctionArn = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::JournalTableConfigurationUpdates = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:386
-Aws::S3::ClientApi::LambdaFunctionConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::KMSContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:387
-Aws::S3::ClientApi::LambdaFunctionConfigurationList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::KeyCount = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:388
-Aws::S3::ClientApi::LastModified = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::KeyMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:389
-Aws::S3::ClientApi::LastModifiedTime = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::KeyPrefixEquals = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:390
-Aws::S3::ClientApi::LifecycleConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::KmsKeyArn = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:391
-Aws::S3::ClientApi::LifecycleExpiration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::LambdaFunctionArn = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:392
-Aws::S3::ClientApi::LifecycleRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::LambdaFunctionConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:393
-Aws::S3::ClientApi::LifecycleRuleAndOperator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::LambdaFunctionConfigurationList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:394
-Aws::S3::ClientApi::LifecycleRuleFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::LastModified = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:395
-Aws::S3::ClientApi::LifecycleRules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::LastModifiedTime = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:396
-Aws::S3::ClientApi::ListBucketAnalyticsConfigurationsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::LifecycleConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:397
-Aws::S3::ClientApi::ListBucketAnalyticsConfigurationsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::LifecycleExpiration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:398
-Aws::S3::ClientApi::ListBucketIntelligentTieringConfigurationsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::LifecycleRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:399
-Aws::S3::ClientApi::ListBucketIntelligentTieringConfigurationsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::LifecycleRuleAndOperator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:400
-Aws::S3::ClientApi::ListBucketInventoryConfigurationsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::LifecycleRuleFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:401
-Aws::S3::ClientApi::ListBucketInventoryConfigurationsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::LifecycleRules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:402
-Aws::S3::ClientApi::ListBucketMetricsConfigurationsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListBucketAnalyticsConfigurationsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:403
-Aws::S3::ClientApi::ListBucketMetricsConfigurationsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListBucketAnalyticsConfigurationsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:404
-Aws::S3::ClientApi::ListBucketsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListBucketIntelligentTieringConfigurationsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:405
-Aws::S3::ClientApi::ListBucketsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListBucketIntelligentTieringConfigurationsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:406
-Aws::S3::ClientApi::ListDirectoryBucketsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListBucketInventoryConfigurationsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:407
-Aws::S3::ClientApi::ListDirectoryBucketsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListBucketInventoryConfigurationsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:408
-Aws::S3::ClientApi::ListMultipartUploadsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListBucketMetricsConfigurationsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:409
-Aws::S3::ClientApi::ListMultipartUploadsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListBucketMetricsConfigurationsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:410
-Aws::S3::ClientApi::ListObjectAnnotationsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListBucketsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:411
-Aws::S3::ClientApi::ListObjectAnnotationsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListBucketsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:412
-Aws::S3::ClientApi::ListObjectVersionsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListDirectoryBucketsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:413
-Aws::S3::ClientApi::ListObjectVersionsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListDirectoryBucketsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:414
-Aws::S3::ClientApi::ListObjectsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListMultipartUploadsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:415
-Aws::S3::ClientApi::ListObjectsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListMultipartUploadsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:416
-Aws::S3::ClientApi::ListObjectsV2Output = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListObjectAnnotationsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:417
-Aws::S3::ClientApi::ListObjectsV2Request = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListObjectAnnotationsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:418
-Aws::S3::ClientApi::ListPartsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListObjectVersionsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:419
-Aws::S3::ClientApi::ListPartsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListObjectVersionsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:420
-Aws::S3::ClientApi::Location = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ListObjectsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:421
-Aws::S3::ClientApi::LocationInfo = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListObjectsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:422
-Aws::S3::ClientApi::LocationNameAsString = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ListObjectsV2Output = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:423
-Aws::S3::ClientApi::LocationPrefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ListObjectsV2Request = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:424
-Aws::S3::ClientApi::LocationType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ListPartsOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:425
-Aws::S3::ClientApi::LoggingEnabled = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ListPartsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:426
-Aws::S3::ClientApi::MFA = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Location = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:427
-Aws::S3::ClientApi::MFADelete = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::LocationInfo = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:428
-Aws::S3::ClientApi::MFADeleteStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::LocationNameAsString = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:429
-Aws::S3::ClientApi::Marker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::LocationPrefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:430
-Aws::S3::ClientApi::MaxAgeSeconds = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::LocationType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:431
-Aws::S3::ClientApi::MaxAnnotationResults = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::LoggingEnabled = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:432
-Aws::S3::ClientApi::MaxBuckets = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::MFA = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:433
-Aws::S3::ClientApi::MaxDirectoryBuckets = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::MFADelete = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:434
-Aws::S3::ClientApi::MaxKeys = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::MFADeleteStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:435
-Aws::S3::ClientApi::MaxParts = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::Marker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:436
-Aws::S3::ClientApi::MaxUploads = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::MaxAgeSeconds = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:437
-Aws::S3::ClientApi::Message = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::MaxAnnotationResults = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:438
-Aws::S3::ClientApi::Metadata = T.let(T.unsafe(nil), Seahorse::Model::Shapes::MapShape)
+Aws::S3::ClientApi::MaxBuckets = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:439
-Aws::S3::ClientApi::MetadataConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::MaxDirectoryBuckets = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:440
-Aws::S3::ClientApi::MetadataConfigurationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::MaxKeys = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:441
-Aws::S3::ClientApi::MetadataDirective = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::MaxParts = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:442
-Aws::S3::ClientApi::MetadataEntry = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::MaxUploads = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:443
-Aws::S3::ClientApi::MetadataKey = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Message = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:444
-Aws::S3::ClientApi::MetadataTableConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Metadata = T.let(T.unsafe(nil), Seahorse::Model::Shapes::MapShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:445
-Aws::S3::ClientApi::MetadataTableConfigurationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::MetadataConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:446
-Aws::S3::ClientApi::MetadataTableEncryptionConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::MetadataConfigurationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:447
-Aws::S3::ClientApi::MetadataTableStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::MetadataDirective = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:448
-Aws::S3::ClientApi::MetadataValue = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::MetadataEntry = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:449
-Aws::S3::ClientApi::Metrics = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::MetadataKey = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:450
-Aws::S3::ClientApi::MetricsAndOperator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::MetadataTableConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:451
-Aws::S3::ClientApi::MetricsConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::MetadataTableConfigurationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:452
-Aws::S3::ClientApi::MetricsConfigurationList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::MetadataTableEncryptionConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:453
-Aws::S3::ClientApi::MetricsFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::MetadataTableStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:454
-Aws::S3::ClientApi::MetricsId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::MetadataValue = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:455
-Aws::S3::ClientApi::MetricsStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Metrics = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:456
-Aws::S3::ClientApi::Minutes = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::MetricsAndOperator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:457
-Aws::S3::ClientApi::MissingMeta = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::MetricsConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:458
-Aws::S3::ClientApi::MpuObjectSize = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::MetricsConfigurationList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:459
-Aws::S3::ClientApi::MultipartUpload = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::MetricsFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:460
-Aws::S3::ClientApi::MultipartUploadId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::MetricsId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:461
-Aws::S3::ClientApi::MultipartUploadList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::MetricsStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:462
-Aws::S3::ClientApi::NextKeyMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Minutes = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:463
-Aws::S3::ClientApi::NextMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::MissingMeta = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:464
-Aws::S3::ClientApi::NextPartNumberMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::MpuObjectSize = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:465
-Aws::S3::ClientApi::NextToken = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::MultipartUpload = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:466
-Aws::S3::ClientApi::NextUploadIdMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::MultipartUploadId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:467
-Aws::S3::ClientApi::NextVersionIdMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::MultipartUploadList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:468
-Aws::S3::ClientApi::NoSuchAnnotation = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::MultipartUploadStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:469
-Aws::S3::ClientApi::NoSuchBucket = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::NextKeyMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:470
-Aws::S3::ClientApi::NoSuchKey = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::NextMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:471
-Aws::S3::ClientApi::NoSuchUpload = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::NextPartNumberMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:472
-Aws::S3::ClientApi::NonEmptyKmsKeyArnString = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::NextToken = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:473
-Aws::S3::ClientApi::NoncurrentVersionExpiration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::NextUploadIdMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:474
-Aws::S3::ClientApi::NoncurrentVersionTransition = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::NextVersionIdMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:475
-Aws::S3::ClientApi::NoncurrentVersionTransitionList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::NoSuchAnnotation = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:476
-Aws::S3::ClientApi::NotificationConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::NoSuchBucket = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:477
-Aws::S3::ClientApi::NotificationConfigurationDeprecated = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::NoSuchKey = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:478
-Aws::S3::ClientApi::NotificationConfigurationFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::NoSuchPart = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:479
-Aws::S3::ClientApi::NotificationId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::NoSuchUpload = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:480
-Aws::S3::ClientApi::Object = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::NonEmptyKmsKeyArnString = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:481
-Aws::S3::ClientApi::ObjectAlreadyInActiveTierError = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::NoncurrentVersionExpiration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:482
-Aws::S3::ClientApi::ObjectAttributes = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::NoncurrentVersionTransition = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:483
-Aws::S3::ClientApi::ObjectAttributesList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::NoncurrentVersionTransitionList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:484
-Aws::S3::ClientApi::ObjectCannedACL = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::NotificationConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:485
-Aws::S3::ClientApi::ObjectEncryption = T.let(T.unsafe(nil), Seahorse::Model::Shapes::UnionShape)
+Aws::S3::ClientApi::NotificationConfigurationDeprecated = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:486
-Aws::S3::ClientApi::ObjectIdentifier = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::NotificationConfigurationFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:487
-Aws::S3::ClientApi::ObjectIdentifierList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::NotificationId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:488
-Aws::S3::ClientApi::ObjectIfMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Object = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:489
-Aws::S3::ClientApi::ObjectKey = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectAlreadyInActiveTierError = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:490
-Aws::S3::ClientApi::ObjectList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::ObjectAttributes = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:491
-Aws::S3::ClientApi::ObjectLockConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ObjectAttributesList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:492
-Aws::S3::ClientApi::ObjectLockEnabled = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectCannedACL = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:493
-Aws::S3::ClientApi::ObjectLockEnabledForBucket = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::ObjectEncryption = T.let(T.unsafe(nil), Seahorse::Model::Shapes::UnionShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:494
-Aws::S3::ClientApi::ObjectLockEventHold = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectIdentifier = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:495
-Aws::S3::ClientApi::ObjectLockEventHoldDurationDays = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::ObjectIdentifierList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:496
-Aws::S3::ClientApi::ObjectLockEventHoldDurationYears = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::ObjectIfMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:497
-Aws::S3::ClientApi::ObjectLockLegalHold = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ObjectKey = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:498
-Aws::S3::ClientApi::ObjectLockLegalHoldStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:499
-Aws::S3::ClientApi::ObjectLockMode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectLockConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:500
-Aws::S3::ClientApi::ObjectLockRetainUntilDate = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::ObjectLockEnabled = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:501
-Aws::S3::ClientApi::ObjectLockRetention = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ObjectLockEnabledForBucket = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:502
-Aws::S3::ClientApi::ObjectLockRetentionMode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectLockEventHold = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:503
-Aws::S3::ClientApi::ObjectLockRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ObjectLockEventHoldDurationDays = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:504
-Aws::S3::ClientApi::ObjectLockToken = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectLockEventHoldDurationYears = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:505
-Aws::S3::ClientApi::ObjectNotInActiveTierError = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ObjectLockLegalHold = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:506
-Aws::S3::ClientApi::ObjectOwnership = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectLockLegalHoldStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:507
-Aws::S3::ClientApi::ObjectPart = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ObjectLockMode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:508
-Aws::S3::ClientApi::ObjectSize = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::ObjectLockRetainUntilDate = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:509
-Aws::S3::ClientApi::ObjectSizeGreaterThanBytes = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::ObjectLockRetention = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:510
-Aws::S3::ClientApi::ObjectSizeLessThanBytes = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::ObjectLockRetentionMode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:511
-Aws::S3::ClientApi::ObjectStorageClass = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectLockRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:512
-Aws::S3::ClientApi::ObjectVersion = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ObjectLockToken = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:513
-Aws::S3::ClientApi::ObjectVersionId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectNotInActiveTierError = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:514
-Aws::S3::ClientApi::ObjectVersionList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::ObjectOwnership = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:515
-Aws::S3::ClientApi::ObjectVersionStorageClass = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectPart = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:516
-Aws::S3::ClientApi::OptionalObjectAttributes = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectSize = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:517
-Aws::S3::ClientApi::OptionalObjectAttributesList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::ObjectSizeGreaterThanBytes = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:518
-Aws::S3::ClientApi::OutputLocation = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ObjectSizeLessThanBytes = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:519
-Aws::S3::ClientApi::OutputSerialization = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ObjectStorageClass = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:520
-Aws::S3::ClientApi::Owner = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ObjectVersion = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:521
-Aws::S3::ClientApi::OwnerOverride = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ObjectVersionId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:522
-Aws::S3::ClientApi::OwnershipControls = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ObjectVersionList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:523
-Aws::S3::ClientApi::OwnershipControlsRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ObjectVersionStorageClass = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:524
-Aws::S3::ClientApi::OwnershipControlsRules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::OptionalObjectAttributes = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:525
-Aws::S3::ClientApi::ParquetInput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::OptionalObjectAttributesList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:526
-Aws::S3::ClientApi::Part = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::OutputLocation = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:527
-Aws::S3::ClientApi::PartNumber = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::OutputSerialization = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:528
-Aws::S3::ClientApi::PartNumberMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::Owner = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:529
-Aws::S3::ClientApi::PartitionDateSource = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::OwnerOverride = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:530
-Aws::S3::ClientApi::PartitionedPrefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::OwnershipControls = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:531
-Aws::S3::ClientApi::Parts = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::OwnershipControlsRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:532
-Aws::S3::ClientApi::PartsCount = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::OwnershipControlsRules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:533
-Aws::S3::ClientApi::PartsList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::ParquetInput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:534
-Aws::S3::ClientApi::Payer = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Part = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:535
-Aws::S3::ClientApi::Permission = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::PartNumber = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:536
-Aws::S3::ClientApi::Policy = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::PartNumberMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:537
-Aws::S3::ClientApi::PolicyStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PartitionDateSource = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:538
-Aws::S3::ClientApi::Prefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::PartitionedPrefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:539
-Aws::S3::ClientApi::Priority = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::Parts = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:540
-Aws::S3::ClientApi::Progress = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PartsCount = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:541
-Aws::S3::ClientApi::ProgressEvent = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PartsList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:542
-Aws::S3::ClientApi::Protocol = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Payer = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:543
-Aws::S3::ClientApi::PublicAccessBlockConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Permission = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:544
-Aws::S3::ClientApi::PutBucketAbacRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Policy = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:545
-Aws::S3::ClientApi::PutBucketAccelerateConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PolicyStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:546
-Aws::S3::ClientApi::PutBucketAclRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Prefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:547
-Aws::S3::ClientApi::PutBucketAnalyticsConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Priority = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:548
-Aws::S3::ClientApi::PutBucketCorsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Progress = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:549
-Aws::S3::ClientApi::PutBucketEncryptionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ProgressEvent = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:550
-Aws::S3::ClientApi::PutBucketIntelligentTieringConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Protocol = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:551
-Aws::S3::ClientApi::PutBucketInventoryConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PublicAccessBlockConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:552
-Aws::S3::ClientApi::PutBucketLifecycleConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketAbacRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:553
-Aws::S3::ClientApi::PutBucketLifecycleConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketAccelerateConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:554
-Aws::S3::ClientApi::PutBucketLifecycleRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketAclRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:555
-Aws::S3::ClientApi::PutBucketLoggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketAnalyticsConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:556
-Aws::S3::ClientApi::PutBucketMetricsConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketCorsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:557
-Aws::S3::ClientApi::PutBucketNotificationConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketDefaultStorageClassRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:558
-Aws::S3::ClientApi::PutBucketNotificationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketEncryptionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:559
-Aws::S3::ClientApi::PutBucketOwnershipControlsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketIntelligentTieringConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:560
-Aws::S3::ClientApi::PutBucketPolicyRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketInventoryConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:561
-Aws::S3::ClientApi::PutBucketReplicationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketLifecycleConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:562
-Aws::S3::ClientApi::PutBucketRequestPaymentRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketLifecycleConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:563
-Aws::S3::ClientApi::PutBucketTaggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketLifecycleRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:564
-Aws::S3::ClientApi::PutBucketVersioningRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketLoggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:565
-Aws::S3::ClientApi::PutBucketWebsiteRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketMetricsConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:566
-Aws::S3::ClientApi::PutObjectAclOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketNotificationConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:567
-Aws::S3::ClientApi::PutObjectAclRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketNotificationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:568
-Aws::S3::ClientApi::PutObjectAnnotationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketOwnershipControlsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:569
-Aws::S3::ClientApi::PutObjectAnnotationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketPolicyRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:570
-Aws::S3::ClientApi::PutObjectLegalHoldOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketReplicationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:571
-Aws::S3::ClientApi::PutObjectLegalHoldRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketRequestPaymentRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:572
-Aws::S3::ClientApi::PutObjectLockConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketTaggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:573
-Aws::S3::ClientApi::PutObjectLockConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketVersioningRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:574
-Aws::S3::ClientApi::PutObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutBucketWebsiteRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:575
-Aws::S3::ClientApi::PutObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutObjectAclOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:576
-Aws::S3::ClientApi::PutObjectRetentionOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutObjectAclRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:577
-Aws::S3::ClientApi::PutObjectRetentionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutObjectAnnotationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:578
-Aws::S3::ClientApi::PutObjectTaggingOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutObjectAnnotationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:579
-Aws::S3::ClientApi::PutObjectTaggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutObjectLegalHoldOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:580
-Aws::S3::ClientApi::PutPublicAccessBlockRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutObjectLegalHoldRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:581
-Aws::S3::ClientApi::QueueArn = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::PutObjectLockConfigurationOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:582
-Aws::S3::ClientApi::QueueConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutObjectLockConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:583
-Aws::S3::ClientApi::QueueConfigurationDeprecated = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::PutObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:584
-Aws::S3::ClientApi::QueueConfigurationList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::PutObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:585
-Aws::S3::ClientApi::Quiet = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::PutObjectRetentionOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:586
-Aws::S3::ClientApi::QuoteCharacter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::PutObjectRetentionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:587
-Aws::S3::ClientApi::QuoteEscapeCharacter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::PutObjectTaggingOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:588
-Aws::S3::ClientApi::QuoteFields = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::PutObjectTaggingRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:589
-Aws::S3::ClientApi::Range = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::PutPublicAccessBlockRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:590
-Aws::S3::ClientApi::RecordDelimiter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::QueueArn = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:591
-Aws::S3::ClientApi::RecordExpiration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::QueueConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:592
-Aws::S3::ClientApi::RecordExpirationDays = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::QueueConfigurationDeprecated = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:593
-Aws::S3::ClientApi::RecordsEvent = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::QueueConfigurationList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:594
-Aws::S3::ClientApi::Redirect = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Quiet = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:595
-Aws::S3::ClientApi::RedirectAllRequestsTo = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::QuoteCharacter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:596
-Aws::S3::ClientApi::Region = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::QuoteEscapeCharacter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:597
-Aws::S3::ClientApi::RenameObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::QuoteFields = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:598
-Aws::S3::ClientApi::RenameObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Range = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:599
-Aws::S3::ClientApi::RenameSource = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::RecordDelimiter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:600
-Aws::S3::ClientApi::RenameSourceIfMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::RecordExpiration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:601
-Aws::S3::ClientApi::RenameSourceIfModifiedSince = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::RecordExpirationDays = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:602
-Aws::S3::ClientApi::RenameSourceIfNoneMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::RecordsEvent = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:603
-Aws::S3::ClientApi::RenameSourceIfUnmodifiedSince = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::Redirect = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:604
-Aws::S3::ClientApi::ReplaceKeyPrefixWith = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::RedirectAllRequestsTo = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:605
-Aws::S3::ClientApi::ReplaceKeyWith = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Region = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:606
-Aws::S3::ClientApi::ReplicaKmsKeyID = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::RenameObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:607
-Aws::S3::ClientApi::ReplicaModifications = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::RenameObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:608
-Aws::S3::ClientApi::ReplicaModificationsStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::RenameSource = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:609
-Aws::S3::ClientApi::ReplicationConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::RenameSourceIfMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:610
-Aws::S3::ClientApi::ReplicationPrefixList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::RenameSourceIfModifiedSince = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:611
-Aws::S3::ClientApi::ReplicationRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::RenameSourceIfNoneMatch = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:612
-Aws::S3::ClientApi::ReplicationRuleAndOperator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::RenameSourceIfUnmodifiedSince = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:613
-Aws::S3::ClientApi::ReplicationRuleFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ReplaceKeyPrefixWith = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:614
-Aws::S3::ClientApi::ReplicationRuleNotOperator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ReplaceKeyWith = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:615
-Aws::S3::ClientApi::ReplicationRuleOrOperator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ReplicaKmsKeyID = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:616
-Aws::S3::ClientApi::ReplicationRuleStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ReplicaModifications = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:617
-Aws::S3::ClientApi::ReplicationRules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::ReplicaModificationsStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:618
-Aws::S3::ClientApi::ReplicationStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ReplicationConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:619
-Aws::S3::ClientApi::ReplicationTime = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ReplicationPrefixList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:620
-Aws::S3::ClientApi::ReplicationTimeStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ReplicationRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:621
-Aws::S3::ClientApi::ReplicationTimeValue = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ReplicationRuleAndOperator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:622
-Aws::S3::ClientApi::RequestCharged = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ReplicationRuleFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:623
-Aws::S3::ClientApi::RequestPayer = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ReplicationRuleNotOperator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:624
-Aws::S3::ClientApi::RequestPaymentConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ReplicationRuleOrOperator = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:625
-Aws::S3::ClientApi::RequestProgress = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ReplicationRuleStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:626
-Aws::S3::ClientApi::RequestRoute = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ReplicationRules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:627
-Aws::S3::ClientApi::RequestToken = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ReplicationStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:628
-Aws::S3::ClientApi::ResponseCacheControl = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ReplicationTime = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:629
-Aws::S3::ClientApi::ResponseContentDisposition = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ReplicationTimeStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:630
-Aws::S3::ClientApi::ResponseContentEncoding = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ReplicationTimeValue = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:631
-Aws::S3::ClientApi::ResponseContentLanguage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::RequestCharged = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:632
-Aws::S3::ClientApi::ResponseContentType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::RequestPayer = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:633
-Aws::S3::ClientApi::ResponseExpires = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::RequestPaymentConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:634
-Aws::S3::ClientApi::Restore = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::RequestProgress = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:635
-Aws::S3::ClientApi::RestoreExpiryDate = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::RequestRoute = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:636
-Aws::S3::ClientApi::RestoreObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::RequestToken = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:637
-Aws::S3::ClientApi::RestoreObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ResponseCacheControl = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:638
-Aws::S3::ClientApi::RestoreOutputPath = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ResponseContentDisposition = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:639
-Aws::S3::ClientApi::RestoreRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ResponseContentEncoding = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:640
-Aws::S3::ClientApi::RestoreRequestType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ResponseContentLanguage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:641
-Aws::S3::ClientApi::RestoreStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ResponseContentType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:642
-Aws::S3::ClientApi::Role = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::ResponseExpires = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:643
-Aws::S3::ClientApi::RoutingRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Restore = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:644
-Aws::S3::ClientApi::RoutingRules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::RestoreExpiryDate = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:645
-Aws::S3::ClientApi::Rule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::RestoreObjectOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:646
-Aws::S3::ClientApi::Rules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::RestoreObjectRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:647
-Aws::S3::ClientApi::S3KeyFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::RestoreOutputPath = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:648
-Aws::S3::ClientApi::S3Location = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::RestoreRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:649
-Aws::S3::ClientApi::S3RegionalOrS3ExpressBucketArnString = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::RestoreRequestType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:650
-Aws::S3::ClientApi::S3TablesArn = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::RestoreStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:651
-Aws::S3::ClientApi::S3TablesBucketArn = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Role = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:652
-Aws::S3::ClientApi::S3TablesBucketType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::RoutingRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:653
-Aws::S3::ClientApi::S3TablesDestination = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::RoutingRules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:654
-Aws::S3::ClientApi::S3TablesDestinationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Rule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:655
-Aws::S3::ClientApi::S3TablesName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Rules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:656
-Aws::S3::ClientApi::S3TablesNamespace = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::S3KeyFilter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:657
-Aws::S3::ClientApi::SSECustomerAlgorithm = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::S3Location = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:658
-Aws::S3::ClientApi::SSECustomerKey = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::S3RegionalOrS3ExpressBucketArnString = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:659
-Aws::S3::ClientApi::SSECustomerKeyMD5 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::S3TablesArn = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:660
-Aws::S3::ClientApi::SSEKMS = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::S3TablesBucketArn = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:661
-Aws::S3::ClientApi::SSEKMSEncryption = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::S3TablesBucketType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:662
-Aws::S3::ClientApi::SSEKMSEncryptionContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::S3TablesDestination = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:663
-Aws::S3::ClientApi::SSEKMSKeyId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::S3TablesDestinationResult = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:664
-Aws::S3::ClientApi::SSES3 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::S3TablesName = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:665
-Aws::S3::ClientApi::ScanRange = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::S3TablesNamespace = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:666
-Aws::S3::ClientApi::SelectObjectContentEventStream = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::SSECustomerAlgorithm = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:667
-Aws::S3::ClientApi::SelectObjectContentOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::SSECustomerKey = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:668
-Aws::S3::ClientApi::SelectObjectContentRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::SSECustomerKeyMD5 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:669
-Aws::S3::ClientApi::SelectParameters = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::SSEKMS = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:670
-Aws::S3::ClientApi::ServerSideEncryption = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::SSEKMSEncryption = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:671
-Aws::S3::ClientApi::ServerSideEncryptionByDefault = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::SSEKMSEncryptionContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:672
-Aws::S3::ClientApi::ServerSideEncryptionConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::SSEKMSKeyId = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:673
-Aws::S3::ClientApi::ServerSideEncryptionRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::SSES3 = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:674
-Aws::S3::ClientApi::ServerSideEncryptionRules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::ScanRange = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:675
-Aws::S3::ClientApi::SessionCredentialValue = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::SelectObjectContentEventStream = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:676
-Aws::S3::ClientApi::SessionCredentials = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::SelectObjectContentOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:677
-Aws::S3::ClientApi::SessionExpiration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
+Aws::S3::ClientApi::SelectObjectContentRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:678
-Aws::S3::ClientApi::SessionMode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::SelectParameters = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:679
-Aws::S3::ClientApi::Setting = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::ServerSideEncryption = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:680
-Aws::S3::ClientApi::SimplePrefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ServerSideEncryptionByDefault = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:681
-Aws::S3::ClientApi::Size = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::ServerSideEncryptionConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:682
-Aws::S3::ClientApi::SkipValidation = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
+Aws::S3::ClientApi::ServerSideEncryptionRule = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:683
-Aws::S3::ClientApi::SourceSelectionCriteria = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::ServerSideEncryptionRules = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:684
-Aws::S3::ClientApi::SseKmsEncryptedObjects = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::SessionCredentialValue = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:685
-Aws::S3::ClientApi::SseKmsEncryptedObjectsStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::SessionCredentials = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:686
-Aws::S3::ClientApi::Start = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::SessionExpiration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::TimestampShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:687
-Aws::S3::ClientApi::StartAfter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::SessionMode = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:688
-Aws::S3::ClientApi::Stats = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Setting = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:689
-Aws::S3::ClientApi::StatsEvent = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::SimplePrefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:690
-Aws::S3::ClientApi::StorageClass = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Size = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:691
-Aws::S3::ClientApi::StorageClassAnalysis = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::SkipValidation = T.let(T.unsafe(nil), Seahorse::Model::Shapes::BooleanShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:692
-Aws::S3::ClientApi::StorageClassAnalysisDataExport = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::SourceSelectionCriteria = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:693
-Aws::S3::ClientApi::StorageClassAnalysisSchemaVersion = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::SseKmsEncryptedObjects = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:694
-Aws::S3::ClientApi::Suffix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::SseKmsEncryptedObjectsStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:695
-Aws::S3::ClientApi::TableSseAlgorithm = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Start = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:696
-Aws::S3::ClientApi::Tag = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::StartAfter = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:697
-Aws::S3::ClientApi::TagCount = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::Stats = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:698
-Aws::S3::ClientApi::TagSet = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::StatsEvent = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:699
-Aws::S3::ClientApi::Tagging = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::StorageClass = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:700
-Aws::S3::ClientApi::TaggingDirective = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::StorageClassAnalysis = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:701
-Aws::S3::ClientApi::TaggingHeader = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::StorageClassAnalysisDataExport = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:702
-Aws::S3::ClientApi::TargetBucket = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::StorageClassAnalysisSchemaVersion = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:703
-Aws::S3::ClientApi::TargetGrant = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Suffix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:704
-Aws::S3::ClientApi::TargetGrants = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::TableSseAlgorithm = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:705
-Aws::S3::ClientApi::TargetObjectKeyFormat = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Tag = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:706
-Aws::S3::ClientApi::TargetPrefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::TagCount = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:707
-Aws::S3::ClientApi::Tier = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::TagSet = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:708
-Aws::S3::ClientApi::Tiering = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Tagging = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:709
-Aws::S3::ClientApi::TieringList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::TaggingDirective = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:710
-Aws::S3::ClientApi::Token = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::TaggingHeader = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:711
-Aws::S3::ClientApi::TooManyParts = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::TargetBucket = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:712
-Aws::S3::ClientApi::TopicArn = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::TargetGrant = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:713
-Aws::S3::ClientApi::TopicConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::TargetGrants = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:714
-Aws::S3::ClientApi::TopicConfigurationDeprecated = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::TargetObjectKeyFormat = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:715
-Aws::S3::ClientApi::TopicConfigurationList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::TargetPrefix = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:716
-Aws::S3::ClientApi::Transition = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Tier = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:717
-Aws::S3::ClientApi::TransitionDefaultMinimumObjectSize = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Tiering = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:718
-Aws::S3::ClientApi::TransitionList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::TieringList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:719
-Aws::S3::ClientApi::TransitionStorageClass = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::Token = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:720
-Aws::S3::ClientApi::Type = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::TooManyParts = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:721
-Aws::S3::ClientApi::URI = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::TopicArn = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:722
-Aws::S3::ClientApi::UnsupportedMediaType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::TopicConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:723
-Aws::S3::ClientApi::UpdateBucketMetadataAnnotationTableConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::TopicConfigurationDeprecated = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:724
-Aws::S3::ClientApi::UpdateBucketMetadataInventoryTableConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::TopicConfigurationList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:725
-Aws::S3::ClientApi::UpdateBucketMetadataJournalTableConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Transition = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:726
-Aws::S3::ClientApi::UpdateObjectEncryptionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::TransitionDefaultMinimumObjectSize = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:727
-Aws::S3::ClientApi::UpdateObjectEncryptionResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::TransitionList = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:728
-Aws::S3::ClientApi::UploadIdMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::TransitionStorageClass = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:729
-Aws::S3::ClientApi::UploadPartCopyOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::Type = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:730
-Aws::S3::ClientApi::UploadPartCopyRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::URI = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:731
-Aws::S3::ClientApi::UploadPartOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::UnsupportedMediaType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:732
-Aws::S3::ClientApi::UploadPartRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::UpdateBucketMetadataAnnotationTableConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:733
-Aws::S3::ClientApi::UseSourceMultiRegionKey = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::UpdateBucketMetadataInventoryTableConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:734
-Aws::S3::ClientApi::UseSourceMultiRegionKeyStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::UpdateBucketMetadataJournalTableConfigurationRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:735
-Aws::S3::ClientApi::UserMetadata = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::S3::ClientApi::UpdateObjectEncryptionRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:736
-Aws::S3::ClientApi::Value = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::UpdateObjectEncryptionResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:737
-Aws::S3::ClientApi::VersionCount = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::UploadIdMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:738
-Aws::S3::ClientApi::VersionIdMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::UploadPartCopyOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:739
-Aws::S3::ClientApi::VersioningConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::UploadPartCopyRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:740
-Aws::S3::ClientApi::WebsiteConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::UploadPartOutput = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:741
-Aws::S3::ClientApi::WebsiteRedirectLocation = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::S3::ClientApi::UploadPartRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:742
-Aws::S3::ClientApi::WriteGetObjectResponseRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::S3::ClientApi::UseSourceMultiRegionKey = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:743
-Aws::S3::ClientApi::WriteOffsetBytes = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::S3::ClientApi::UseSourceMultiRegionKeyStatus = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:744
+Aws::S3::ClientApi::UserMetadata = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:745
+Aws::S3::ClientApi::Value = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:746
+Aws::S3::ClientApi::VersionCount = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:747
+Aws::S3::ClientApi::VersionIdMarker = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:748
+Aws::S3::ClientApi::VersioningConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:749
+Aws::S3::ClientApi::WebsiteConfiguration = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:750
+Aws::S3::ClientApi::WebsiteRedirectLocation = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:751
+Aws::S3::ClientApi::WriteGetObjectResponseRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:752
+Aws::S3::ClientApi::WriteOffsetBytes = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/client_api.rb:753
 Aws::S3::ClientApi::Years = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:12
+module Aws::S3::ConfinedFile
+  class << self
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:42
+    def open(root, relative_path, listed_stat); end
+
+    private
+
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:75
+    def check_directories(root, names); end
+
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:87
+    def check_opened_file(file, path, root, names, listed_stat); end
+
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:53
+    def open_confined(root, relative_path, listed_stat); end
+
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:112
+    def opened_dir_path(root); end
+
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:120
+    def opened_file_path(file, stat); end
+
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:129
+    def opened_path(descriptor); end
+
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:102
+    def same_file?(listed_stat, opened_stat); end
+
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:66
+    def split(relative_path); end
+  end
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:19
+Aws::S3::ConfinedFile::F_GETPATH = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:21
+Aws::S3::ConfinedFile::OPENED_PATH_SOURCE = T.let(T.unsafe(nil), Symbol)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/confined_file.rb:14
+Aws::S3::ConfinedFile::OPEN_FLAGS = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/default_executor.rb:6
 class Aws::S3::DefaultExecutor
@@ -3701,24 +3780,24 @@ class Aws::S3::DirectoryUploader::FileProducer
   def apply_request_callback(file_path, params); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:181
-  def build_upload_entry(file_path, key); end
+  def build_upload_entry(file_path, key, stat); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:187
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:190
   def find_directly; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:207
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:210
   def find_recursively; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:238
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:241
   def get_file_stat(full_path); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:247
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:250
   def handle_directory(dir_path, dir_name, key_prefix, ancestors); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:217
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:220
   def include_file?(file_path, file_name); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:223
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:226
   def scan_directory(dir_path, key_prefix: T.unsafe(nil), ancestors: T.unsafe(nil)); end
 end
 
@@ -3728,16 +3807,19 @@ Aws::S3::DirectoryUploader::FileProducer::DEFAULT_QUEUE_SIZE = T.let(T.unsafe(ni
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:122
 Aws::S3::DirectoryUploader::FileProducer::DONE_MARKER = T.let(T.unsafe(nil), Symbol)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:261
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:264
 class Aws::S3::DirectoryUploader::FileProducer::UploadEntry
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:262
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:265
   def initialize(opts = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:267
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:273
   def params; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:267
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:273
   def path; end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/directory_uploader.rb:275
+  def with_source(&block); end
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/encryption.rb:21
@@ -5161,7 +5243,7 @@ end
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:13
 module Aws::S3::Endpoints
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1387
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1423
     def parameters_for_operation(context); end
   end
 end
@@ -5431,7 +5513,7 @@ class Aws::S3::Endpoints::GetBucketCors
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:410
-class Aws::S3::Endpoints::GetBucketEncryption
+class Aws::S3::Endpoints::GetBucketDefaultStorageClass
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:411
     def build(context); end
@@ -5439,7 +5521,7 @@ class Aws::S3::Endpoints::GetBucketEncryption
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:422
-class Aws::S3::Endpoints::GetBucketIntelligentTieringConfiguration
+class Aws::S3::Endpoints::GetBucketEncryption
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:423
     def build(context); end
@@ -5447,7 +5529,7 @@ class Aws::S3::Endpoints::GetBucketIntelligentTieringConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:434
-class Aws::S3::Endpoints::GetBucketInventoryConfiguration
+class Aws::S3::Endpoints::GetBucketIntelligentTieringConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:435
     def build(context); end
@@ -5455,7 +5537,7 @@ class Aws::S3::Endpoints::GetBucketInventoryConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:446
-class Aws::S3::Endpoints::GetBucketLifecycle
+class Aws::S3::Endpoints::GetBucketInventoryConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:447
     def build(context); end
@@ -5463,7 +5545,7 @@ class Aws::S3::Endpoints::GetBucketLifecycle
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:458
-class Aws::S3::Endpoints::GetBucketLifecycleConfiguration
+class Aws::S3::Endpoints::GetBucketLifecycle
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:459
     def build(context); end
@@ -5471,7 +5553,7 @@ class Aws::S3::Endpoints::GetBucketLifecycleConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:470
-class Aws::S3::Endpoints::GetBucketLocation
+class Aws::S3::Endpoints::GetBucketLifecycleConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:471
     def build(context); end
@@ -5479,7 +5561,7 @@ class Aws::S3::Endpoints::GetBucketLocation
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:482
-class Aws::S3::Endpoints::GetBucketLogging
+class Aws::S3::Endpoints::GetBucketLocation
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:483
     def build(context); end
@@ -5487,7 +5569,7 @@ class Aws::S3::Endpoints::GetBucketLogging
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:494
-class Aws::S3::Endpoints::GetBucketMetadataConfiguration
+class Aws::S3::Endpoints::GetBucketLogging
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:495
     def build(context); end
@@ -5495,7 +5577,7 @@ class Aws::S3::Endpoints::GetBucketMetadataConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:506
-class Aws::S3::Endpoints::GetBucketMetadataTableConfiguration
+class Aws::S3::Endpoints::GetBucketMetadataConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:507
     def build(context); end
@@ -5503,7 +5585,7 @@ class Aws::S3::Endpoints::GetBucketMetadataTableConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:518
-class Aws::S3::Endpoints::GetBucketMetricsConfiguration
+class Aws::S3::Endpoints::GetBucketMetadataTableConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:519
     def build(context); end
@@ -5511,7 +5593,7 @@ class Aws::S3::Endpoints::GetBucketMetricsConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:530
-class Aws::S3::Endpoints::GetBucketNotification
+class Aws::S3::Endpoints::GetBucketMetricsConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:531
     def build(context); end
@@ -5519,7 +5601,7 @@ class Aws::S3::Endpoints::GetBucketNotification
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:542
-class Aws::S3::Endpoints::GetBucketNotificationConfiguration
+class Aws::S3::Endpoints::GetBucketNotification
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:543
     def build(context); end
@@ -5527,7 +5609,7 @@ class Aws::S3::Endpoints::GetBucketNotificationConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:554
-class Aws::S3::Endpoints::GetBucketOwnershipControls
+class Aws::S3::Endpoints::GetBucketNotificationConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:555
     def build(context); end
@@ -5535,7 +5617,7 @@ class Aws::S3::Endpoints::GetBucketOwnershipControls
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:566
-class Aws::S3::Endpoints::GetBucketPolicy
+class Aws::S3::Endpoints::GetBucketOwnershipControls
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:567
     def build(context); end
@@ -5543,7 +5625,7 @@ class Aws::S3::Endpoints::GetBucketPolicy
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:578
-class Aws::S3::Endpoints::GetBucketPolicyStatus
+class Aws::S3::Endpoints::GetBucketPolicy
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:579
     def build(context); end
@@ -5551,7 +5633,7 @@ class Aws::S3::Endpoints::GetBucketPolicyStatus
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:590
-class Aws::S3::Endpoints::GetBucketReplication
+class Aws::S3::Endpoints::GetBucketPolicyStatus
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:591
     def build(context); end
@@ -5559,7 +5641,7 @@ class Aws::S3::Endpoints::GetBucketReplication
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:602
-class Aws::S3::Endpoints::GetBucketRequestPayment
+class Aws::S3::Endpoints::GetBucketReplication
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:603
     def build(context); end
@@ -5567,7 +5649,7 @@ class Aws::S3::Endpoints::GetBucketRequestPayment
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:614
-class Aws::S3::Endpoints::GetBucketTagging
+class Aws::S3::Endpoints::GetBucketRequestPayment
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:615
     def build(context); end
@@ -5575,7 +5657,7 @@ class Aws::S3::Endpoints::GetBucketTagging
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:626
-class Aws::S3::Endpoints::GetBucketVersioning
+class Aws::S3::Endpoints::GetBucketTagging
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:627
     def build(context); end
@@ -5583,7 +5665,7 @@ class Aws::S3::Endpoints::GetBucketVersioning
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:638
-class Aws::S3::Endpoints::GetBucketWebsite
+class Aws::S3::Endpoints::GetBucketVersioning
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:639
     def build(context); end
@@ -5591,7 +5673,7 @@ class Aws::S3::Endpoints::GetBucketWebsite
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:650
-class Aws::S3::Endpoints::GetObject
+class Aws::S3::Endpoints::GetBucketWebsite
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:651
     def build(context); end
@@ -5599,7 +5681,7 @@ class Aws::S3::Endpoints::GetObject
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:662
-class Aws::S3::Endpoints::GetObjectAcl
+class Aws::S3::Endpoints::GetObject
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:663
     def build(context); end
@@ -5607,7 +5689,7 @@ class Aws::S3::Endpoints::GetObjectAcl
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:674
-class Aws::S3::Endpoints::GetObjectAnnotation
+class Aws::S3::Endpoints::GetObjectAcl
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:675
     def build(context); end
@@ -5615,87 +5697,87 @@ class Aws::S3::Endpoints::GetObjectAnnotation
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:686
-class Aws::S3::Endpoints::GetObjectAttributes
+class Aws::S3::Endpoints::GetObjectAnnotation
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:687
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:697
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:698
+class Aws::S3::Endpoints::GetObjectAttributes
+  class << self
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:699
+    def build(context); end
+  end
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:709
 class Aws::S3::Endpoints::GetObjectLegalHold
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:698
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:710
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:708
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:720
 class Aws::S3::Endpoints::GetObjectLockConfiguration
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:709
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:721
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:719
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:731
 class Aws::S3::Endpoints::GetObjectRetention
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:720
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:732
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:730
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:742
 class Aws::S3::Endpoints::GetObjectTagging
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:731
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:743
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:741
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:753
 class Aws::S3::Endpoints::GetObjectTorrent
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:742
-    def build(context); end
-  end
-end
-
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:752
-class Aws::S3::Endpoints::GetPublicAccessBlock
-  class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:753
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:754
     def build(context); end
   end
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:764
-class Aws::S3::Endpoints::HeadBucket
+class Aws::S3::Endpoints::GetPart
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:765
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:775
-class Aws::S3::Endpoints::HeadObject
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:776
+class Aws::S3::Endpoints::GetPublicAccessBlock
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:776
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:777
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:787
-class Aws::S3::Endpoints::ListBucketAnalyticsConfigurations
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:788
+class Aws::S3::Endpoints::HeadBucket
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:788
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:789
     def build(context); end
   end
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:799
-class Aws::S3::Endpoints::ListBucketIntelligentTieringConfigurations
+class Aws::S3::Endpoints::HeadObject
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:800
     def build(context); end
@@ -5703,7 +5785,7 @@ class Aws::S3::Endpoints::ListBucketIntelligentTieringConfigurations
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:811
-class Aws::S3::Endpoints::ListBucketInventoryConfigurations
+class Aws::S3::Endpoints::ListBucketAnalyticsConfigurations
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:812
     def build(context); end
@@ -5711,7 +5793,7 @@ class Aws::S3::Endpoints::ListBucketInventoryConfigurations
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:823
-class Aws::S3::Endpoints::ListBucketMetricsConfigurations
+class Aws::S3::Endpoints::ListBucketIntelligentTieringConfigurations
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:824
     def build(context); end
@@ -5719,55 +5801,55 @@ class Aws::S3::Endpoints::ListBucketMetricsConfigurations
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:835
-class Aws::S3::Endpoints::ListBuckets
+class Aws::S3::Endpoints::ListBucketInventoryConfigurations
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:836
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:845
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:847
+class Aws::S3::Endpoints::ListBucketMetricsConfigurations
+  class << self
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:848
+    def build(context); end
+  end
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:859
+class Aws::S3::Endpoints::ListBuckets
+  class << self
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:860
+    def build(context); end
+  end
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:869
 class Aws::S3::Endpoints::ListDirectoryBuckets
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:846
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:870
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:856
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:880
 class Aws::S3::Endpoints::ListMultipartUploads
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:857
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:881
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:868
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:892
 class Aws::S3::Endpoints::ListObjectAnnotations
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:869
-    def build(context); end
-  end
-end
-
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:879
-class Aws::S3::Endpoints::ListObjectVersions
-  class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:880
-    def build(context); end
-  end
-end
-
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:891
-class Aws::S3::Endpoints::ListObjects
-  class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:892
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:893
     def build(context); end
   end
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:903
-class Aws::S3::Endpoints::ListObjectsV2
+class Aws::S3::Endpoints::ListObjectVersions
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:904
     def build(context); end
@@ -5775,7 +5857,7 @@ class Aws::S3::Endpoints::ListObjectsV2
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:915
-class Aws::S3::Endpoints::ListParts
+class Aws::S3::Endpoints::ListObjects
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:916
     def build(context); end
@@ -5783,31 +5865,31 @@ class Aws::S3::Endpoints::ListParts
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:927
-class Aws::S3::Endpoints::PutBucketAbac
+class Aws::S3::Endpoints::ListObjectsV2
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:928
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:938
-class Aws::S3::Endpoints::PutBucketAccelerateConfiguration
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:939
+class Aws::S3::Endpoints::ListParts
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:939
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:940
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:950
-class Aws::S3::Endpoints::PutBucketAcl
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:951
+class Aws::S3::Endpoints::PutBucketAbac
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:951
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:952
     def build(context); end
   end
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:962
-class Aws::S3::Endpoints::PutBucketAnalyticsConfiguration
+class Aws::S3::Endpoints::PutBucketAccelerateConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:963
     def build(context); end
@@ -5815,7 +5897,7 @@ class Aws::S3::Endpoints::PutBucketAnalyticsConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:974
-class Aws::S3::Endpoints::PutBucketCors
+class Aws::S3::Endpoints::PutBucketAcl
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:975
     def build(context); end
@@ -5823,7 +5905,7 @@ class Aws::S3::Endpoints::PutBucketCors
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:986
-class Aws::S3::Endpoints::PutBucketEncryption
+class Aws::S3::Endpoints::PutBucketAnalyticsConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:987
     def build(context); end
@@ -5831,7 +5913,7 @@ class Aws::S3::Endpoints::PutBucketEncryption
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:998
-class Aws::S3::Endpoints::PutBucketIntelligentTieringConfiguration
+class Aws::S3::Endpoints::PutBucketCors
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:999
     def build(context); end
@@ -5839,7 +5921,7 @@ class Aws::S3::Endpoints::PutBucketIntelligentTieringConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1010
-class Aws::S3::Endpoints::PutBucketInventoryConfiguration
+class Aws::S3::Endpoints::PutBucketDefaultStorageClass
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1011
     def build(context); end
@@ -5847,7 +5929,7 @@ class Aws::S3::Endpoints::PutBucketInventoryConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1022
-class Aws::S3::Endpoints::PutBucketLifecycle
+class Aws::S3::Endpoints::PutBucketEncryption
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1023
     def build(context); end
@@ -5855,7 +5937,7 @@ class Aws::S3::Endpoints::PutBucketLifecycle
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1034
-class Aws::S3::Endpoints::PutBucketLifecycleConfiguration
+class Aws::S3::Endpoints::PutBucketIntelligentTieringConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1035
     def build(context); end
@@ -5863,7 +5945,7 @@ class Aws::S3::Endpoints::PutBucketLifecycleConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1046
-class Aws::S3::Endpoints::PutBucketLogging
+class Aws::S3::Endpoints::PutBucketInventoryConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1047
     def build(context); end
@@ -5871,7 +5953,7 @@ class Aws::S3::Endpoints::PutBucketLogging
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1058
-class Aws::S3::Endpoints::PutBucketMetricsConfiguration
+class Aws::S3::Endpoints::PutBucketLifecycle
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1059
     def build(context); end
@@ -5879,7 +5961,7 @@ class Aws::S3::Endpoints::PutBucketMetricsConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1070
-class Aws::S3::Endpoints::PutBucketNotification
+class Aws::S3::Endpoints::PutBucketLifecycleConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1071
     def build(context); end
@@ -5887,7 +5969,7 @@ class Aws::S3::Endpoints::PutBucketNotification
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1082
-class Aws::S3::Endpoints::PutBucketNotificationConfiguration
+class Aws::S3::Endpoints::PutBucketLogging
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1083
     def build(context); end
@@ -5895,7 +5977,7 @@ class Aws::S3::Endpoints::PutBucketNotificationConfiguration
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1094
-class Aws::S3::Endpoints::PutBucketOwnershipControls
+class Aws::S3::Endpoints::PutBucketMetricsConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1095
     def build(context); end
@@ -5903,7 +5985,7 @@ class Aws::S3::Endpoints::PutBucketOwnershipControls
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1106
-class Aws::S3::Endpoints::PutBucketPolicy
+class Aws::S3::Endpoints::PutBucketNotification
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1107
     def build(context); end
@@ -5911,7 +5993,7 @@ class Aws::S3::Endpoints::PutBucketPolicy
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1118
-class Aws::S3::Endpoints::PutBucketReplication
+class Aws::S3::Endpoints::PutBucketNotificationConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1119
     def build(context); end
@@ -5919,7 +6001,7 @@ class Aws::S3::Endpoints::PutBucketReplication
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1130
-class Aws::S3::Endpoints::PutBucketRequestPayment
+class Aws::S3::Endpoints::PutBucketOwnershipControls
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1131
     def build(context); end
@@ -5927,7 +6009,7 @@ class Aws::S3::Endpoints::PutBucketRequestPayment
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1142
-class Aws::S3::Endpoints::PutBucketTagging
+class Aws::S3::Endpoints::PutBucketPolicy
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1143
     def build(context); end
@@ -5935,7 +6017,7 @@ class Aws::S3::Endpoints::PutBucketTagging
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1154
-class Aws::S3::Endpoints::PutBucketVersioning
+class Aws::S3::Endpoints::PutBucketReplication
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1155
     def build(context); end
@@ -5943,7 +6025,7 @@ class Aws::S3::Endpoints::PutBucketVersioning
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1166
-class Aws::S3::Endpoints::PutBucketWebsite
+class Aws::S3::Endpoints::PutBucketRequestPayment
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1167
     def build(context); end
@@ -5951,7 +6033,7 @@ class Aws::S3::Endpoints::PutBucketWebsite
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1178
-class Aws::S3::Endpoints::PutObject
+class Aws::S3::Endpoints::PutBucketTagging
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1179
     def build(context); end
@@ -5959,7 +6041,7 @@ class Aws::S3::Endpoints::PutObject
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1190
-class Aws::S3::Endpoints::PutObjectAcl
+class Aws::S3::Endpoints::PutBucketVersioning
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1191
     def build(context); end
@@ -5967,7 +6049,7 @@ class Aws::S3::Endpoints::PutObjectAcl
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1202
-class Aws::S3::Endpoints::PutObjectAnnotation
+class Aws::S3::Endpoints::PutBucketWebsite
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1203
     def build(context); end
@@ -5975,163 +6057,187 @@ class Aws::S3::Endpoints::PutObjectAnnotation
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1214
-class Aws::S3::Endpoints::PutObjectLegalHold
+class Aws::S3::Endpoints::PutObject
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1215
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1225
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1226
+class Aws::S3::Endpoints::PutObjectAcl
+  class << self
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1227
+    def build(context); end
+  end
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1238
+class Aws::S3::Endpoints::PutObjectAnnotation
+  class << self
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1239
+    def build(context); end
+  end
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1250
+class Aws::S3::Endpoints::PutObjectLegalHold
+  class << self
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1251
+    def build(context); end
+  end
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1261
 class Aws::S3::Endpoints::PutObjectLockConfiguration
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1226
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1262
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1236
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1272
 class Aws::S3::Endpoints::PutObjectRetention
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1237
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1273
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1247
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1283
 class Aws::S3::Endpoints::PutObjectTagging
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1248
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1284
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1258
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1294
 class Aws::S3::Endpoints::PutPublicAccessBlock
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1259
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1295
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1270
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1306
 class Aws::S3::Endpoints::RenameObject
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1271
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1307
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1282
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1318
 class Aws::S3::Endpoints::RestoreObject
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1283
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1319
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1293
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1329
 class Aws::S3::Endpoints::SelectObjectContent
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1294
-    def build(context); end
-  end
-end
-
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1304
-class Aws::S3::Endpoints::UpdateBucketMetadataAnnotationTableConfiguration
-  class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1305
-    def build(context); end
-  end
-end
-
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1316
-class Aws::S3::Endpoints::UpdateBucketMetadataInventoryTableConfiguration
-  class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1317
-    def build(context); end
-  end
-end
-
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1328
-class Aws::S3::Endpoints::UpdateBucketMetadataJournalTableConfiguration
-  class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1329
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1330
     def build(context); end
   end
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1340
-class Aws::S3::Endpoints::UpdateObjectEncryption
+class Aws::S3::Endpoints::UpdateBucketMetadataAnnotationTableConfiguration
   class << self
     # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1341
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1351
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1352
+class Aws::S3::Endpoints::UpdateBucketMetadataInventoryTableConfiguration
+  class << self
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1353
+    def build(context); end
+  end
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1364
+class Aws::S3::Endpoints::UpdateBucketMetadataJournalTableConfiguration
+  class << self
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1365
+    def build(context); end
+  end
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1376
+class Aws::S3::Endpoints::UpdateObjectEncryption
+  class << self
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1377
+    def build(context); end
+  end
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1387
 class Aws::S3::Endpoints::UploadPart
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1352
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1388
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1363
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1399
 class Aws::S3::Endpoints::UploadPartCopy
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1364
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1400
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1375
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1411
 class Aws::S3::Endpoints::WriteGetObjectResponse
   class << self
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1376
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/endpoints.rb:1412
     def build(context); end
   end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:53
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:54
 module Aws::S3::Errors
   extend ::Aws::Errors::DynamicErrors
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:57
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:58
 class Aws::S3::Errors::AccessDenied < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:62
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:63
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:67
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:68
 class Aws::S3::Errors::AnnotationLimitExceeded < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:72
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:73
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:77
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:78
 class Aws::S3::Errors::AnnotationNameTooLong < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:82
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:83
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:87
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:88
 class Aws::S3::Errors::BucketAlreadyExists < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:92
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:93
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:97
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:98
 class Aws::S3::Errors::BucketAlreadyOwnedByYou < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:102
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:103
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:107
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:108
 class Aws::S3::Errors::EncryptionTypeMismatch < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:112
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:113
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
@@ -6141,81 +6247,87 @@ class Aws::S3::Errors::Http301Error < ::Aws::S3::Errors::ServiceError
   def initialize(context, message, _data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:117
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:118
 class Aws::S3::Errors::IdempotencyParameterMismatch < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:122
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:123
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:127
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:128
 class Aws::S3::Errors::InvalidAnnotationName < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:132
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:133
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:137
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:138
 class Aws::S3::Errors::InvalidObjectState < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:142
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:143
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:152
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:153
   def access_tier; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:147
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:148
   def storage_class; end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:157
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:158
 class Aws::S3::Errors::InvalidPrefix < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:162
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:163
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:167
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:168
 class Aws::S3::Errors::InvalidRequest < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:172
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:173
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:177
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:178
 class Aws::S3::Errors::InvalidWriteOffset < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:182
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:183
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:187
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:188
 class Aws::S3::Errors::NoSuchAnnotation < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:192
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:193
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:197
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:198
 class Aws::S3::Errors::NoSuchBucket < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:202
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:203
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:207
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:208
 class Aws::S3::Errors::NoSuchKey < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:212
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:213
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:217
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:218
+class Aws::S3::Errors::NoSuchPart < ::Aws::S3::Errors::ServiceError
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:223
+  def initialize(context, message, data = T.unsafe(nil)); end
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:228
 class Aws::S3::Errors::NoSuchUpload < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:222
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:233
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:227
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:238
 class Aws::S3::Errors::ObjectAlreadyInActiveTierError < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:232
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:243
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:237
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:248
 class Aws::S3::Errors::ObjectNotInActiveTierError < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:242
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:253
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
@@ -6225,18 +6337,18 @@ class Aws::S3::Errors::PermanentRedirect < ::Aws::S3::Errors::ServiceError
   def initialize(context, message, _data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:55
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:56
 class Aws::S3::Errors::ServiceError < ::Aws::Errors::ServiceError; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:247
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:258
 class Aws::S3::Errors::TooManyParts < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:252
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:263
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:257
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:268
 class Aws::S3::Errors::UnsupportedMediaType < ::Aws::S3::Errors::ServiceError
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:262
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/errors.rb:273
   def initialize(context, message, data = T.unsafe(nil)); end
 end
 
@@ -6309,27 +6421,27 @@ Aws::S3::ExpressCredentials::SYNC_EXPIRATION_LENGTH = T.let(T.unsafe(nil), Integ
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:14
 class Aws::S3::ExpressCredentialsProvider
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:26
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:27
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:44
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:46
   def client; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:44
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:46
   def client=(_arg0); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:35
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:36
   def express_credentials_for(bucket, client = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:52
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:54
   def cache_key(bucket, credentials); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:48
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:50
   def cached_credentials_for(bucket, client, credentials); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:57
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/express_credentials_provider.rb:59
   def new_credentials_for(bucket, client, credentials); end
 end
 
@@ -6467,41 +6579,47 @@ end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:9
 class Aws::S3::FilePart
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:19
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:23
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:52
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:56
   def close; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:31
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:35
   def first_byte; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:34
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:38
   def last_byte; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:39
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:43
   def read(bytes = T.unsafe(nil), output_buffer = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:44
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:48
   def rewind; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:37
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:41
   def size; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:28
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:32
   def source; end
 
   private
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:58
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:73
+  def check_same_file; end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:62
   def open_file; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:63
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:87
   def read_from_file(bytes, output_buffer); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:72
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:96
   def remaining_bytes; end
 end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_part.rb:12
+Aws::S3::FilePart::REOPEN_FLAGS = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/file_uploader.rb:8
 class Aws::S3::FileUploader
@@ -6537,46 +6655,46 @@ Aws::S3::GEM_VERSION = T.let(T.unsafe(nil), String)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:13
 class Aws::S3::LegacySigner
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:37
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:41
   def initialize(credentials, params, force_path_style); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:55
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:59
   def authorization(request); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:107
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:111
   def canonicalized_headers(request); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:124
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:128
   def canonicalized_resource(endpoint); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:46
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:50
   def credentials; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:65
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:69
   def digest(secret, string_to_sign); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:69
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:73
   def hmac(key, value); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:46
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:50
   def params; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:48
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:52
   def sign(request); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:59
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:63
   def signature(request); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:153
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:157
   def signed_querystring_params(endpoint); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:92
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:96
   def signing_string_date(request); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:82
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:86
   def string_to_sign(request); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:159
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/legacy_signer.rb:163
   def uri_escape(s); end
 
   class << self
@@ -7000,13 +7118,13 @@ class Aws::S3::Object
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:59
   def accept_ranges; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3697
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3713
   def acl; end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:122
   def archive_status; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3706
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3722
   def bucket; end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:439
@@ -7072,7 +7190,7 @@ class Aws::S3::Object
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:352
   def content_type; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:1654
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:1660
   def copy_from(source, options = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:142
@@ -7084,25 +7202,25 @@ class Aws::S3::Object
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:672
   def data_loaded?; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:1761
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:1767
   def delete(options = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:53
   def delete_marker; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:584
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:598
   def deprecated_download_file(destination, options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3743
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3759
   def deprecated_identifiers; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:504
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:518
   def deprecated_upload_file(source, options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:427
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:441
   def deprecated_upload_stream(options = T.unsafe(nil), &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:571
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:585
   def download_file(*args, &block); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:296
@@ -7120,16 +7238,16 @@ class Aws::S3::Object
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:370
   def expires_string; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:2017
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:2023
   def get(options = T.unsafe(nil), &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3683
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3699
   def head(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3737
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3753
   def identifiers(*args, &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:2625
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:2636
   def initiate_multipart_upload(options = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:41
@@ -7147,10 +7265,10 @@ class Aws::S3::Object
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:310
   def missing_meta; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:156
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:164
   def move_to(target, options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3715
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3731
   def multipart_upload(id); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:610
@@ -7174,19 +7292,19 @@ class Aws::S3::Object
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:534
   def parts_count; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:170
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:184
   def presigned_post(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:314
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:328
   def presigned_request(method, params = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:241
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:255
   def presigned_url(method, params = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:349
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:363
   def public_url(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3343
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3359
   def put(options = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:659
@@ -7201,7 +7319,7 @@ class Aws::S3::Object
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:112
   def restore; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3484
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3500
   def restore_object(options = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:394
@@ -7225,13 +7343,13 @@ class Aws::S3::Object
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:552
   def tag_count; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:486
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:500
   def upload_file(*args, &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:408
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:422
   def upload_stream(*args, &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3726
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3742
   def version(id); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:320
@@ -7251,28 +7369,28 @@ class Aws::S3::Object
 
   private
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3747
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3763
   def extract_bucket_name(args, options); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3758
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3774
   def extract_key(args, options); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3779
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3795
   def separate_params_and_options(options); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3769
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3785
   def yield_waiter_and_warn(waiter, &block); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3796
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3812
 class Aws::S3::Object::Collection < ::Aws::Resources::Collection
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3906
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object.rb:3922
   def batch_delete!(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:587
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:601
   def delete(*args, &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:589
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object.rb:603
   def deprecated_delete(options = T.unsafe(nil)); end
 end
 
@@ -7345,31 +7463,33 @@ class Aws::S3::ObjectCopier
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:8
   def initialize(object, options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:13
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:24
   def copy_from(source, options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:17
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:28
   def copy_to(target, options = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:74
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:75
   def apply_source_client(source, options); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:23
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:34
   def copy_object(source, target, options); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:38
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:49
   def copy_source(source); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:54
-  def copy_target(target); end
-
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:87
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:88
   def escape(str); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:64
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:65
   def merge_options(source_or_target, options); end
+
+  class << self
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_copier.rb:14
+    def copy_target(target); end
+  end
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_multipart_copier.rb:10
@@ -7474,10 +7594,10 @@ class Aws::S3::ObjectSummary
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:24
   def initialize(*args); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3002
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3018
   def acl; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3011
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3027
   def bucket; end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:36
@@ -7495,7 +7615,7 @@ class Aws::S3::ObjectSummary
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object_summary.rb:7
   def content_length; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:1158
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:1164
   def copy_from(source, options = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object_summary.rb:24
@@ -7507,10 +7627,10 @@ class Aws::S3::ObjectSummary
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:176
   def data_loaded?; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:1265
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:1271
   def delete(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3057
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3073
   def deprecated_identifiers; end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object_summary.rb:79
@@ -7522,13 +7642,13 @@ class Aws::S3::ObjectSummary
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:183
   def exists?(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:1521
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:1527
   def get(options = T.unsafe(nil), &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3051
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3067
   def identifiers(*args, &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:2129
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:2140
   def initiate_multipart_upload(options = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:41
@@ -7543,10 +7663,10 @@ class Aws::S3::ObjectSummary
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object_summary.rb:32
   def move_to(target, options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3020
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3036
   def multipart_upload(id); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3030
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3046
   def object; end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:125
@@ -7561,13 +7681,13 @@ class Aws::S3::ObjectSummary
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object_summary.rb:56
   def public_url(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:2847
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:2863
   def put(options = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:163
   def reload; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:2988
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3004
   def restore_object(options = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:146
@@ -7585,7 +7705,7 @@ class Aws::S3::ObjectSummary
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object_summary.rb:71
   def upload_stream(options = T.unsafe(nil), &block); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3040
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3056
   def version(id); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:316
@@ -7599,22 +7719,22 @@ class Aws::S3::ObjectSummary
 
   private
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3061
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3077
   def extract_bucket_name(args, options); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3072
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3088
   def extract_key(args, options); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3093
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3109
   def separate_params_and_options(options); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3083
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3099
   def yield_waiter_and_warn(waiter, &block); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3110
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3126
 class Aws::S3::ObjectSummary::Collection < ::Aws::Resources::Collection
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3220
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/object_summary.rb:3236
   def batch_delete!(options = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/object_summary.rb:84
@@ -7861,6 +7981,20 @@ class Aws::S3::Plugins::Dualstack::OptionHandler < ::Seahorse::Client::Handler
   def call(context); end
 end
 
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/endpoint_config_validation.rb:9
+class Aws::S3::Plugins::EndpointConfigValidation < ::Seahorse::Client::Plugin
+  class << self
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/endpoint_config_validation.rb:24
+    def validate!(config, force_shape_check: T.unsafe(nil)); end
+  end
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/endpoint_config_validation.rb:11
+class Aws::S3::Plugins::EndpointConfigValidation::Handler < ::Seahorse::Client::Handler
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/endpoint_config_validation.rb:12
+  def call(context); end
+end
+
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/endpoints.rb:13
 class Aws::S3::Plugins::Endpoints < ::Seahorse::Client::Plugin
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/endpoints.rb:81
@@ -7895,13 +8029,13 @@ end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/express_session_auth.rb:7
 class Aws::S3::Plugins::ExpressSessionAuth < ::Seahorse::Client::Plugin
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/express_session_auth.rb:70
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/express_session_auth.rb:75
   def after_initialize(client); end
 
   class << self
     private
 
-    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/express_session_auth.rb:78
+    # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/express_session_auth.rb:83
     def resolve_disable_s3_express_session_auth(cfg); end
   end
 end
@@ -7913,13 +8047,13 @@ class Aws::S3::Plugins::ExpressSessionAuth::Handler < ::Seahorse::Client::Handle
 
   private
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/express_session_auth.rb:47
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/express_session_auth.rb:53
   def express_credentials_for(context, bucket); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/express_session_auth.rb:62
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/express_session_auth.rb:67
   def s3_express_endpoint?(context); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/express_session_auth.rb:56
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/express_session_auth.rb:61
   def with_metric(credentials, &block); end
 end
 
@@ -8018,15 +8152,47 @@ end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:6
 class Aws::S3::Plugins::Redirects < ::Seahorse::Client::Plugin
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:35
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:135
   def add_handlers(handlers, config); end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:17
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:21
 class Aws::S3::Plugins::Redirects::Handler < ::Seahorse::Client::Handler
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:19
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:35
   def call(context); end
+
+  private
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:79
+  def allowed?(config, current, target); end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:47
+  def follow(context, target); end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:115
+  def host_partition_name(match); end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:66
+  def parse_location(current, location); end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:57
+  def redirect_target(context); end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:124
+  def region_partition_name(label); end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:87
+  def s3_host?(region, uri); end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:97
+  def s3_hostname?(region, host); end
+
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:91
+  def same_origin?(uri, other); end
 end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/redirects.rb:27
+Aws::S3::Plugins::Redirects::Handler::S3_HOST_PREFIX = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/plugins/streaming_retry.rb:11
 class Aws::S3::Plugins::RetryableBlockIO
@@ -8333,7 +8499,7 @@ class Aws::S3::PresignedPost
 
   private
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:751
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:755
   def base64(str); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:689
@@ -8342,22 +8508,22 @@ class Aws::S3::PresignedPost
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:681
   def check_required_values!; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:741
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:745
   def credential_scope(datetime); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:737
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:741
   def hexhmac(key, value); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:733
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:737
   def hmac(key, value); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:702
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:706
   def policy(datetime); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:724
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:728
   def signature(datetime, string_to_sign); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:713
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:717
   def signature_fields(datetime); end
 
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/presigned_post.rb:676
@@ -8460,18 +8626,18 @@ class Aws::S3::TransferManager
   # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/transfer_manager.rb:78
   def logger; end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/transfer_manager.rb:368
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/transfer_manager.rb:374
   def upload_directory(source, bucket:, **options); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/transfer_manager.rb:453
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/transfer_manager.rb:459
   def upload_file(source, bucket:, key:, **options); end
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/transfer_manager.rb:528
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/transfer_manager.rb:534
   def upload_stream(bucket:, key:, **options, &block); end
 
   private
 
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/transfer_manager.rb:548
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/transfer_manager.rb:554
   def resolve_http_chunk_size(opts); end
 end
 
@@ -8773,1404 +8939,1444 @@ end
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:2090
 Aws::S3::Types::CopyObjectOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3032
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3038
 class Aws::S3::Types::CopyObjectRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3080
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3086
 Aws::S3::Types::CopyObjectRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3219
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3225
 class Aws::S3::Types::CopyObjectResult < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3233
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3239
 Aws::S3::Types::CopyObjectResult::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3359
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3365
 class Aws::S3::Types::CopyPartResult < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3372
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3378
 Aws::S3::Types::CopyPartResult::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3449
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3455
 class Aws::S3::Types::CreateBucketConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3454
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3460
 Aws::S3::Types::CreateBucketConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3482
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3488
 class Aws::S3::Types::CreateBucketMetadataConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3488
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3494
 Aws::S3::Types::CreateBucketMetadataConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3517
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3523
 class Aws::S3::Types::CreateBucketMetadataTableConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3523
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3529
 Aws::S3::Types::CreateBucketMetadataTableConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3553
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3559
 class Aws::S3::Types::CreateBucketOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3556
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3562
 Aws::S3::Types::CreateBucketOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3718
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3724
 class Aws::S3::Types::CreateBucketRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3730
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3736
 Aws::S3::Types::CreateBucketRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3875
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3881
 class Aws::S3::Types::CreateMultipartUploadOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3891
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:3897
 Aws::S3::Types::CreateMultipartUploadOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4576
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4587
 class Aws::S3::Types::CreateMultipartUploadRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4611
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4622
 Aws::S3::Types::CreateMultipartUploadRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4653
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4664
 class Aws::S3::Types::CreateSessionOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4659
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4670
 Aws::S3::Types::CreateSessionOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4774
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4785
 class Aws::S3::Types::CreateSessionRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4781
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4792
 Aws::S3::Types::CreateSessionRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4821
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4832
 class Aws::S3::Types::DefaultRetention < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4826
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4837
 Aws::S3::Types::DefaultRetention::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4851
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4859
+class Aws::S3::Types::DefaultStorageClassConfiguration < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4861
+Aws::S3::Types::DefaultStorageClassConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4886
 class Aws::S3::Types::Delete < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4854
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4889
 Aws::S3::Types::Delete::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4876
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4911
 class Aws::S3::Types::DeleteBucketAnalyticsConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4880
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4915
 Aws::S3::Types::DeleteBucketAnalyticsConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4897
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4932
 class Aws::S3::Types::DeleteBucketCorsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4900
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4935
 Aws::S3::Types::DeleteBucketCorsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4939
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4974
 class Aws::S3::Types::DeleteBucketEncryptionRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4942
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4977
 Aws::S3::Types::DeleteBucketEncryptionRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4964
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4999
 class Aws::S3::Types::DeleteBucketIntelligentTieringConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:4968
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5003
 Aws::S3::Types::DeleteBucketIntelligentTieringConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5011
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5046
 class Aws::S3::Types::DeleteBucketInventoryConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5015
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5050
 Aws::S3::Types::DeleteBucketInventoryConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5037
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5072
 class Aws::S3::Types::DeleteBucketLifecycleRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5040
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5075
 Aws::S3::Types::DeleteBucketLifecycleRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5056
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5091
 class Aws::S3::Types::DeleteBucketMetadataConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5059
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5094
 Aws::S3::Types::DeleteBucketMetadataConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5075
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5110
 class Aws::S3::Types::DeleteBucketMetadataTableConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5078
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5113
 Aws::S3::Types::DeleteBucketMetadataTableConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5123
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5158
 class Aws::S3::Types::DeleteBucketMetricsConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5127
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5162
 Aws::S3::Types::DeleteBucketMetricsConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5144
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5179
 class Aws::S3::Types::DeleteBucketOwnershipControlsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5147
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5182
 Aws::S3::Types::DeleteBucketOwnershipControlsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5185
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5220
 class Aws::S3::Types::DeleteBucketPolicyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5188
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5223
 Aws::S3::Types::DeleteBucketPolicyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5205
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5240
 class Aws::S3::Types::DeleteBucketReplicationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5208
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5243
 Aws::S3::Types::DeleteBucketReplicationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5246
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5281
 class Aws::S3::Types::DeleteBucketRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5249
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5284
 Aws::S3::Types::DeleteBucketRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5266
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5301
 class Aws::S3::Types::DeleteBucketTaggingRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5269
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5304
 Aws::S3::Types::DeleteBucketTaggingRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5287
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5322
 class Aws::S3::Types::DeleteBucketWebsiteRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5290
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5325
 Aws::S3::Types::DeleteBucketWebsiteRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5319
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5354
 class Aws::S3::Types::DeleteMarkerEntry < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5325
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5360
 Aws::S3::Types::DeleteMarkerEntry::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5363
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5398
 class Aws::S3::Types::DeleteMarkerReplication < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5365
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5400
 Aws::S3::Types::DeleteMarkerReplication::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5390
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5425
 class Aws::S3::Types::DeleteObjectAnnotationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5393
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5428
 Aws::S3::Types::DeleteObjectAnnotationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5446
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5481
 class Aws::S3::Types::DeleteObjectAnnotationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5454
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5489
 Aws::S3::Types::DeleteObjectAnnotationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5501
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5536
 class Aws::S3::Types::DeleteObjectOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5505
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5540
 Aws::S3::Types::DeleteObjectOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5662
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5697
 class Aws::S3::Types::DeleteObjectRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5673
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5708
 Aws::S3::Types::DeleteObjectRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5683
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5718
 class Aws::S3::Types::DeleteObjectTaggingOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5685
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5720
 Aws::S3::Types::DeleteObjectTaggingOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5740
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5775
 class Aws::S3::Types::DeleteObjectTaggingRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5745
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5780
 Aws::S3::Types::DeleteObjectTaggingRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5776
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5811
 class Aws::S3::Types::DeleteObjectsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5780
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5815
 Aws::S3::Types::DeleteObjectsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5944
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5979
 class Aws::S3::Types::DeleteObjectsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5952
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5987
 Aws::S3::Types::DeleteObjectsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5970
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6005
 class Aws::S3::Types::DeletePublicAccessBlockRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:5973
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6008
 Aws::S3::Types::DeletePublicAccessBlockRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6021
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6056
 class Aws::S3::Types::DeletedObject < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6026
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6061
 Aws::S3::Types::DeletedObject::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6097
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6132
 class Aws::S3::Types::Destination < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6105
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6140
 Aws::S3::Types::Destination::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6132
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6167
 class Aws::S3::Types::DestinationResult < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6136
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6171
 Aws::S3::Types::DestinationResult::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6167
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6202
 class Aws::S3::Types::Encryption < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6171
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6206
 Aws::S3::Types::Encryption::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6207
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6242
 class Aws::S3::Types::EncryptionConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6210
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6245
 Aws::S3::Types::EncryptionConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6220
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6255
 class Aws::S3::Types::EncryptionTypeMismatch < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6228
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6263
 class Aws::S3::Types::EndEvent < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6230
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6265
 Aws::S3::Types::EndEvent::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6804
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6839
 class Aws::S3::Types::Error < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6809
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:6844
 Aws::S3::Types::Error::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7025
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7060
 class Aws::S3::Types::ErrorDetails < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7028
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7063
 Aws::S3::Types::ErrorDetails::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7048
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7083
 class Aws::S3::Types::ErrorDocument < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7050
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7085
 Aws::S3::Types::ErrorDocument::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7060
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7095
 class Aws::S3::Types::EventBridgeConfiguration < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7077
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7112
 class Aws::S3::Types::EventHoldDuration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7080
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7115
 Aws::S3::Types::EventHoldDuration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7103
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7138
 class Aws::S3::Types::ExistingObjectReplication < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7105
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7140
 Aws::S3::Types::ExistingObjectReplication::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7138
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7173
 class Aws::S3::Types::FilterRule < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7141
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7176
 Aws::S3::Types::FilterRule::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7151
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7186
 class Aws::S3::Types::GetBucketAbacOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7153
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7188
 Aws::S3::Types::GetBucketAbacOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7168
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7203
 class Aws::S3::Types::GetBucketAbacRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7171
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7206
 Aws::S3::Types::GetBucketAbacRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7196
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7231
 class Aws::S3::Types::GetBucketAccelerateConfigurationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7199
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7234
 Aws::S3::Types::GetBucketAccelerateConfigurationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7235
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7270
 class Aws::S3::Types::GetBucketAccelerateConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7239
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7274
 Aws::S3::Types::GetBucketAccelerateConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7253
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7288
 class Aws::S3::Types::GetBucketAclOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7256
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7291
 Aws::S3::Types::GetBucketAclOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7287
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7322
 class Aws::S3::Types::GetBucketAclRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7290
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7325
 Aws::S3::Types::GetBucketAclRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7300
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7335
 class Aws::S3::Types::GetBucketAnalyticsConfigurationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7302
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7337
 Aws::S3::Types::GetBucketAnalyticsConfigurationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7324
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7359
 class Aws::S3::Types::GetBucketAnalyticsConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7328
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7363
 Aws::S3::Types::GetBucketAnalyticsConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7339
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7374
 class Aws::S3::Types::GetBucketCorsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7341
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7376
 Aws::S3::Types::GetBucketCorsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7372
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7407
 class Aws::S3::Types::GetBucketCorsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7375
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7410
 Aws::S3::Types::GetBucketCorsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7385
-class Aws::S3::Types::GetBucketEncryptionOutput < ::Struct
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7421
+class Aws::S3::Types::GetBucketDefaultStorageClassOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7387
-Aws::S3::Types::GetBucketEncryptionOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7423
+Aws::S3::Types::GetBucketDefaultStorageClassOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7426
-class Aws::S3::Types::GetBucketEncryptionRequest < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7429
-Aws::S3::Types::GetBucketEncryptionRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7439
-class Aws::S3::Types::GetBucketIntelligentTieringConfigurationOutput < ::Struct
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7438
+class Aws::S3::Types::GetBucketDefaultStorageClassRequest < ::Struct
   include ::Aws::Structure
 end
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7441
+Aws::S3::Types::GetBucketDefaultStorageClassRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7451
+class Aws::S3::Types::GetBucketEncryptionOutput < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7453
+Aws::S3::Types::GetBucketEncryptionOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7492
+class Aws::S3::Types::GetBucketEncryptionRequest < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7495
+Aws::S3::Types::GetBucketEncryptionRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7505
+class Aws::S3::Types::GetBucketIntelligentTieringConfigurationOutput < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7507
 Aws::S3::Types::GetBucketIntelligentTieringConfigurationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7463
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7529
 class Aws::S3::Types::GetBucketIntelligentTieringConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7467
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7533
 Aws::S3::Types::GetBucketIntelligentTieringConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7477
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7543
 class Aws::S3::Types::GetBucketInventoryConfigurationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7479
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7545
 Aws::S3::Types::GetBucketInventoryConfigurationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7522
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7588
 class Aws::S3::Types::GetBucketInventoryConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7526
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7592
 Aws::S3::Types::GetBucketInventoryConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7559
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7625
 class Aws::S3::Types::GetBucketLifecycleConfigurationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7562
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7628
 Aws::S3::Types::GetBucketLifecycleConfigurationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7584
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7650
 class Aws::S3::Types::GetBucketLifecycleConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7587
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7653
 Aws::S3::Types::GetBucketLifecycleConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7597
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7663
 class Aws::S3::Types::GetBucketLifecycleOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7599
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7665
 Aws::S3::Types::GetBucketLifecycleOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7616
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7682
 class Aws::S3::Types::GetBucketLifecycleRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7619
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7685
 Aws::S3::Types::GetBucketLifecycleRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7638
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7704
 class Aws::S3::Types::GetBucketLocationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7640
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7706
 Aws::S3::Types::GetBucketLocationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7671
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7737
 class Aws::S3::Types::GetBucketLocationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7674
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7740
 Aws::S3::Types::GetBucketLocationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7690
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7756
 class Aws::S3::Types::GetBucketLoggingOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7692
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7758
 Aws::S3::Types::GetBucketLoggingOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7709
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7775
 class Aws::S3::Types::GetBucketLoggingRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7712
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7778
 Aws::S3::Types::GetBucketLoggingRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7722
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7788
 class Aws::S3::Types::GetBucketMetadataConfigurationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7724
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7790
 Aws::S3::Types::GetBucketMetadataConfigurationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7740
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7806
 class Aws::S3::Types::GetBucketMetadataConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7743
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7809
 Aws::S3::Types::GetBucketMetadataConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7755
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7821
 class Aws::S3::Types::GetBucketMetadataConfigurationResult < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7757
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7823
 Aws::S3::Types::GetBucketMetadataConfigurationResult::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7767
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7833
 class Aws::S3::Types::GetBucketMetadataTableConfigurationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7769
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7835
 Aws::S3::Types::GetBucketMetadataTableConfigurationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7785
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7851
 class Aws::S3::Types::GetBucketMetadataTableConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7788
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7854
 Aws::S3::Types::GetBucketMetadataTableConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7831
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7897
 class Aws::S3::Types::GetBucketMetadataTableConfigurationResult < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7835
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7901
 Aws::S3::Types::GetBucketMetadataTableConfigurationResult::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7845
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7911
 class Aws::S3::Types::GetBucketMetricsConfigurationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7847
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7913
 Aws::S3::Types::GetBucketMetricsConfigurationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7892
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7958
 class Aws::S3::Types::GetBucketMetricsConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7896
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7962
 Aws::S3::Types::GetBucketMetricsConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7928
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7994
 class Aws::S3::Types::GetBucketNotificationConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7931
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7997
 Aws::S3::Types::GetBucketNotificationConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7942
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8008
 class Aws::S3::Types::GetBucketOwnershipControlsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7944
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8010
 Aws::S3::Types::GetBucketOwnershipControlsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7962
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8028
 class Aws::S3::Types::GetBucketOwnershipControlsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7965
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8031
 Aws::S3::Types::GetBucketOwnershipControlsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7975
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8041
 class Aws::S3::Types::GetBucketPolicyOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:7977
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8043
 Aws::S3::Types::GetBucketPolicyOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8031
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8097
 class Aws::S3::Types::GetBucketPolicyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8034
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8100
 Aws::S3::Types::GetBucketPolicyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8044
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8110
 class Aws::S3::Types::GetBucketPolicyStatusOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8046
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8112
 Aws::S3::Types::GetBucketPolicyStatusOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8064
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8130
 class Aws::S3::Types::GetBucketPolicyStatusRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8067
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8133
 Aws::S3::Types::GetBucketPolicyStatusRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8078
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8144
 class Aws::S3::Types::GetBucketReplicationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8080
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8146
 Aws::S3::Types::GetBucketReplicationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8097
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8163
 class Aws::S3::Types::GetBucketReplicationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8100
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8166
 Aws::S3::Types::GetBucketReplicationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8110
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8176
 class Aws::S3::Types::GetBucketRequestPaymentOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8112
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8178
 Aws::S3::Types::GetBucketRequestPaymentOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8130
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8196
 class Aws::S3::Types::GetBucketRequestPaymentRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8133
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8199
 Aws::S3::Types::GetBucketRequestPaymentRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8143
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8209
 class Aws::S3::Types::GetBucketTaggingOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8145
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8211
 Aws::S3::Types::GetBucketTaggingOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8162
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8228
 class Aws::S3::Types::GetBucketTaggingRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8165
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8231
 Aws::S3::Types::GetBucketTaggingRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8182
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8248
 class Aws::S3::Types::GetBucketVersioningOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8185
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8251
 Aws::S3::Types::GetBucketVersioningOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8202
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8268
 class Aws::S3::Types::GetBucketVersioningRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8205
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8271
 Aws::S3::Types::GetBucketVersioningRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8231
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8297
 class Aws::S3::Types::GetBucketWebsiteOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8236
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8302
 Aws::S3::Types::GetBucketWebsiteOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8253
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8319
 class Aws::S3::Types::GetBucketWebsiteRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8256
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8322
 Aws::S3::Types::GetBucketWebsiteRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8285
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8351
 class Aws::S3::Types::GetObjectAclOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8289
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8355
 Aws::S3::Types::GetObjectAclOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8355
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8421
 class Aws::S3::Types::GetObjectAclRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8361
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8427
 Aws::S3::Types::GetObjectAclRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8455
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8521
 class Aws::S3::Types::GetObjectAnnotationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8475
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8541
 Aws::S3::Types::GetObjectAnnotationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8529
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8595
 class Aws::S3::Types::GetObjectAnnotationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8537
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8603
 Aws::S3::Types::GetObjectAnnotationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8621
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8687
 class Aws::S3::Types::GetObjectAttributesOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8631
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8697
 Aws::S3::Types::GetObjectAttributesOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8681
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8747
 class Aws::S3::Types::GetObjectAttributesParts < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8688
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8754
 Aws::S3::Types::GetObjectAttributesParts::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8838
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8904
 class Aws::S3::Types::GetObjectAttributesRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8850
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8916
 Aws::S3::Types::GetObjectAttributesRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8860
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8926
 class Aws::S3::Types::GetObjectLegalHoldOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8862
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8928
 Aws::S3::Types::GetObjectLegalHoldOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8926
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8992
 class Aws::S3::Types::GetObjectLegalHoldRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8932
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8998
 Aws::S3::Types::GetObjectLegalHoldRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8942
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9008
 class Aws::S3::Types::GetObjectLockConfigurationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8944
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9010
 Aws::S3::Types::GetObjectLockConfigurationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8979
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9045
 class Aws::S3::Types::GetObjectLockConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:8982
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9048
 Aws::S3::Types::GetObjectLockConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9399
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9465
 class Aws::S3::Types::GetObjectOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9447
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9513
 Aws::S3::Types::GetObjectOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9773
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9839
 class Aws::S3::Types::GetObjectRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9795
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9861
 Aws::S3::Types::GetObjectRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9805
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9871
 class Aws::S3::Types::GetObjectRetentionOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9807
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9873
 Aws::S3::Types::GetObjectRetentionOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9871
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9937
 class Aws::S3::Types::GetObjectRetentionRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9877
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9943
 Aws::S3::Types::GetObjectRetentionRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9892
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9958
 class Aws::S3::Types::GetObjectTaggingOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9895
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9961
 Aws::S3::Types::GetObjectTaggingOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9968
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10034
 class Aws::S3::Types::GetObjectTaggingRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9974
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10040
 Aws::S3::Types::GetObjectTaggingRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:9999
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10065
 class Aws::S3::Types::GetObjectTorrentOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10002
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10068
 Aws::S3::Types::GetObjectTorrentOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10042
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10108
 class Aws::S3::Types::GetObjectTorrentRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10047
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10113
 Aws::S3::Types::GetObjectTorrentRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10058
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10303
+class Aws::S3::Types::GetPartOutput < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10326
+Aws::S3::Types::GetPartOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10394
+class Aws::S3::Types::GetPartRequest < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10403
+Aws::S3::Types::GetPartRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10414
 class Aws::S3::Types::GetPublicAccessBlockOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10060
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10416
 Aws::S3::Types::GetPublicAccessBlockOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10078
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10434
 class Aws::S3::Types::GetPublicAccessBlockRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10081
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10437
 Aws::S3::Types::GetPublicAccessBlockRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10093
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10449
 class Aws::S3::Types::GlacierJobParameters < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10095
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10451
 Aws::S3::Types::GlacierJobParameters::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10111
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10467
 class Aws::S3::Types::Grant < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10114
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10470
 Aws::S3::Types::Grant::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10140
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10496
 class Aws::S3::Types::Grantee < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10146
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10502
 Aws::S3::Types::Grantee::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10200
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10556
 class Aws::S3::Types::HeadBucketOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10206
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10562
 Aws::S3::Types::HeadBucketOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10274
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10630
 class Aws::S3::Types::HeadBucketRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10277
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10633
 Aws::S3::Types::HeadBucketRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10785
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11141
 class Aws::S3::Types::HeadObjectOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:10833
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11189
 Aws::S3::Types::HeadObjectOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11092
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11448
 class Aws::S3::Types::HeadObjectRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11114
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11470
 Aws::S3::Types::HeadObjectRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11137
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11493
 class Aws::S3::Types::IdempotencyParameterMismatch < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11160
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11516
 class Aws::S3::Types::IndexDocument < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11162
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11518
 Aws::S3::Types::IndexDocument::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11188
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11544
 class Aws::S3::Types::Initiator < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11191
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11547
 Aws::S3::Types::Initiator::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11216
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11572
 class Aws::S3::Types::InputSerialization < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11221
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11577
 Aws::S3::Types::InputSerialization::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11240
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11596
 class Aws::S3::Types::IntelligentTieringAndOperator < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11243
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11599
 Aws::S3::Types::IntelligentTieringAndOperator::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11278
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11634
 class Aws::S3::Types::IntelligentTieringConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11283
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11639
 Aws::S3::Types::IntelligentTieringConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11316
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11672
 class Aws::S3::Types::IntelligentTieringFilter < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11320
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11676
 Aws::S3::Types::IntelligentTieringFilter::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11328
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11684
 class Aws::S3::Types::InvalidAnnotationName < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11354
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11711
 class Aws::S3::Types::InvalidObjectState < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11357
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11714
 Aws::S3::Types::InvalidObjectState::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11365
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11722
 class Aws::S3::Types::InvalidPrefix < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11372
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11729
 class Aws::S3::Types::InvalidRequest < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11379
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11736
 class Aws::S3::Types::InvalidWriteOffset < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11435
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11792
 class Aws::S3::Types::InventoryConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11443
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11800
 Aws::S3::Types::InventoryConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11456
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11813
 class Aws::S3::Types::InventoryDestination < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11458
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11815
 Aws::S3::Types::InventoryDestination::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11475
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11832
 class Aws::S3::Types::InventoryEncryption < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11478
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11835
 Aws::S3::Types::InventoryEncryption::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11492
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11849
 class Aws::S3::Types::InventoryFilter < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11494
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11851
 Aws::S3::Types::InventoryFilter::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11532
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11889
 class Aws::S3::Types::InventoryS3BucketDestination < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11538
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11895
 Aws::S3::Types::InventoryS3BucketDestination::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11550
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11907
 class Aws::S3::Types::InventorySchedule < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11552
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11909
 Aws::S3::Types::InventorySchedule::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11569
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11926
 class Aws::S3::Types::InventoryTableConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11572
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11929
 Aws::S3::Types::InventoryTableConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11636
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11993
 class Aws::S3::Types::InventoryTableConfigurationResult < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11642
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11999
 Aws::S3::Types::InventoryTableConfigurationResult::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11660
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12017
 class Aws::S3::Types::InventoryTableConfigurationUpdates < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11663
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12020
 Aws::S3::Types::InventoryTableConfigurationUpdates::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11675
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12032
 class Aws::S3::Types::JSONInput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11677
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12034
 Aws::S3::Types::JSONInput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11690
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12047
 class Aws::S3::Types::JSONOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11692
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12049
 Aws::S3::Types::JSONOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11708
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12065
 class Aws::S3::Types::JournalTableConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11711
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12068
 Aws::S3::Types::JournalTableConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11762
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12119
 class Aws::S3::Types::JournalTableConfigurationResult < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11768
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12125
 Aws::S3::Types::JournalTableConfigurationResult::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11780
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12137
 class Aws::S3::Types::JournalTableConfigurationUpdates < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11782
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12139
 Aws::S3::Types::JournalTableConfigurationUpdates::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11821
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12178
 class Aws::S3::Types::LambdaFunctionConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11826
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12183
 Aws::S3::Types::LambdaFunctionConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11845
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12202
 class Aws::S3::Types::LifecycleConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11847
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12204
 Aws::S3::Types::LifecycleConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11890
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12247
 class Aws::S3::Types::LifecycleExpiration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:11894
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12251
 Aws::S3::Types::LifecycleExpiration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12008
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12365
 class Aws::S3::Types::LifecycleRule < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12018
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12375
 Aws::S3::Types::LifecycleRule::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12045
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12402
 class Aws::S3::Types::LifecycleRuleAndOperator < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12050
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12407
 Aws::S3::Types::LifecycleRuleAndOperator::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12098
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12455
 class Aws::S3::Types::LifecycleRuleFilter < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12104
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12461
 Aws::S3::Types::LifecycleRuleFilter::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12134
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12491
 class Aws::S3::Types::ListBucketAnalyticsConfigurationsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12139
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12496
 Aws::S3::Types::ListBucketAnalyticsConfigurationsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12162
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12519
 class Aws::S3::Types::ListBucketAnalyticsConfigurationsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12166
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12523
 Aws::S3::Types::ListBucketAnalyticsConfigurationsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12195
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12552
 class Aws::S3::Types::ListBucketIntelligentTieringConfigurationsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12200
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12557
 Aws::S3::Types::ListBucketIntelligentTieringConfigurationsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12223
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12580
 class Aws::S3::Types::ListBucketIntelligentTieringConfigurationsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12227
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12584
 Aws::S3::Types::ListBucketIntelligentTieringConfigurationsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12255
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12612
 class Aws::S3::Types::ListBucketInventoryConfigurationsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12260
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12617
 Aws::S3::Types::ListBucketInventoryConfigurationsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12306
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12663
 class Aws::S3::Types::ListBucketInventoryConfigurationsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12310
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12667
 Aws::S3::Types::ListBucketInventoryConfigurationsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12340
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12697
 class Aws::S3::Types::ListBucketMetricsConfigurationsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12345
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12702
 Aws::S3::Types::ListBucketMetricsConfigurationsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12391
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12748
 class Aws::S3::Types::ListBucketMetricsConfigurationsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12395
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12752
 Aws::S3::Types::ListBucketMetricsConfigurationsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12424
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12781
 class Aws::S3::Types::ListBucketsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12429
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12786
 Aws::S3::Types::ListBucketsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12485
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12842
 class Aws::S3::Types::ListBucketsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12490
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12847
 Aws::S3::Types::ListBucketsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12506
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12863
 class Aws::S3::Types::ListDirectoryBucketsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12509
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12866
 Aws::S3::Types::ListDirectoryBucketsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12529
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12886
 class Aws::S3::Types::ListDirectoryBucketsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12532
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12889
 Aws::S3::Types::ListDirectoryBucketsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12653
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13010
 class Aws::S3::Types::ListMultipartUploadsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12667
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13024
 Aws::S3::Types::ListMultipartUploadsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12849
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13206
 class Aws::S3::Types::ListMultipartUploadsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12859
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13216
 Aws::S3::Types::ListMultipartUploadsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12916
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13273
 class Aws::S3::Types::ListObjectAnnotationsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12927
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13284
 Aws::S3::Types::ListObjectAnnotationsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12982
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13339
 class Aws::S3::Types::ListObjectAnnotationsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:12991
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13348
 Aws::S3::Types::ListObjectAnnotationsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13093
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13450
 class Aws::S3::Types::ListObjectVersionsOutput < ::Struct
   include ::Aws::Structure
 
@@ -10178,363 +10384,366 @@ class Aws::S3::Types::ListObjectVersionsOutput < ::Struct
   def versions_delete_markers; end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13108
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13465
 Aws::S3::Types::ListObjectVersionsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13210
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13567
 class Aws::S3::Types::ListObjectVersionsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13221
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13578
 Aws::S3::Types::ListObjectVersionsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13334
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13691
 class Aws::S3::Types::ListObjectsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13346
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13703
 Aws::S3::Types::ListObjectsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13463
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13820
 class Aws::S3::Types::ListObjectsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13473
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13830
 Aws::S3::Types::ListObjectsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13615
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13972
 class Aws::S3::Types::ListObjectsV2Output < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13629
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13986
 Aws::S3::Types::ListObjectsV2Output::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13795
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14152
 class Aws::S3::Types::ListObjectsV2Request < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13807
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14164
 Aws::S3::Types::ListObjectsV2Request::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13958
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14315
 class Aws::S3::Types::ListPartsOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:13976
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14333
 Aws::S3::Types::ListPartsOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14117
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14474
 class Aws::S3::Types::ListPartsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14128
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14485
 Aws::S3::Types::ListPartsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14160
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14517
 class Aws::S3::Types::LocationInfo < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14163
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14520
 Aws::S3::Types::LocationInfo::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14210
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14567
 class Aws::S3::Types::LoggingEnabled < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14215
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14572
 Aws::S3::Types::LoggingEnabled::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14236
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14593
 class Aws::S3::Types::MetadataConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14240
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14597
 Aws::S3::Types::MetadataConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14265
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14622
 class Aws::S3::Types::MetadataConfigurationResult < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14270
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14627
 Aws::S3::Types::MetadataConfigurationResult::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14286
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14643
 class Aws::S3::Types::MetadataEntry < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14289
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14646
 Aws::S3::Types::MetadataEntry::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14316
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14673
 class Aws::S3::Types::MetadataTableConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14318
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14675
 Aws::S3::Types::MetadataTableConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14349
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14706
 class Aws::S3::Types::MetadataTableConfigurationResult < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14351
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14708
 Aws::S3::Types::MetadataTableConfigurationResult::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14376
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14733
 class Aws::S3::Types::MetadataTableEncryptionConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14379
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14736
 Aws::S3::Types::MetadataTableEncryptionConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14397
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14754
 class Aws::S3::Types::Metrics < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14400
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14757
 Aws::S3::Types::Metrics::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14427
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14784
 class Aws::S3::Types::MetricsAndOperator < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14431
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14788
 Aws::S3::Types::MetricsAndOperator::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14466
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14823
 class Aws::S3::Types::MetricsConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14469
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14826
 Aws::S3::Types::MetricsConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14508
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14865
 class Aws::S3::Types::MetricsFilter < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14513
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14870
 Aws::S3::Types::MetricsFilter::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14583
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14940
 class Aws::S3::Types::MultipartUpload < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14593
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14950
 Aws::S3::Types::MultipartUpload::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14601
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14958
 class Aws::S3::Types::NoSuchAnnotation < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14607
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14964
 class Aws::S3::Types::NoSuchBucket < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14613
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14970
 class Aws::S3::Types::NoSuchKey < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14619
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14978
+class Aws::S3::Types::NoSuchPart < ::Aws::EmptyStructure; end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14985
 class Aws::S3::Types::NoSuchUpload < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14669
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15035
 class Aws::S3::Types::NoncurrentVersionExpiration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14672
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15038
 Aws::S3::Types::NoncurrentVersionExpiration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14716
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15082
 class Aws::S3::Types::NoncurrentVersionTransition < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14720
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15086
 Aws::S3::Types::NoncurrentVersionTransition::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14749
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15115
 class Aws::S3::Types::NotificationConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14754
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15120
 Aws::S3::Types::NotificationConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14777
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15143
 class Aws::S3::Types::NotificationConfigurationDeprecated < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14781
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15147
 Aws::S3::Types::NotificationConfigurationDeprecated::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14799
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15165
 class Aws::S3::Types::NotificationConfigurationFilter < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14801
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15167
 Aws::S3::Types::NotificationConfigurationFilter::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14904
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15270
 class Aws::S3::Types::Object < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14914
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15280
 Aws::S3::Types::Object::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14922
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15288
 class Aws::S3::Types::ObjectAlreadyInActiveTierError < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14939
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15305
 class Aws::S3::Types::ObjectEncryption < ::Struct
   include ::Aws::Structure
   include ::Aws::Structure::Union
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14942
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15308
 Aws::S3::Types::ObjectEncryption::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14946
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15312
 class Aws::S3::Types::ObjectEncryption::Ssekms < ::Aws::S3::Types::ObjectEncryption; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:14947
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15313
 class Aws::S3::Types::ObjectEncryption::Unknown < ::Aws::S3::Types::ObjectEncryption; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15003
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15369
 class Aws::S3::Types::ObjectIdentifier < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15009
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15375
 Aws::S3::Types::ObjectIdentifier::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15031
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15397
 class Aws::S3::Types::ObjectLockConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15034
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15400
 Aws::S3::Types::ObjectLockConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15046
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15412
 class Aws::S3::Types::ObjectLockLegalHold < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15048
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15414
 Aws::S3::Types::ObjectLockLegalHold::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15074
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15440
 class Aws::S3::Types::ObjectLockRetention < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15079
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15445
 Aws::S3::Types::ObjectLockRetention::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15100
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15466
 class Aws::S3::Types::ObjectLockRule < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15102
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15468
 Aws::S3::Types::ObjectLockRule::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15111
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15477
 class Aws::S3::Types::ObjectNotInActiveTierError < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15238
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15604
 class Aws::S3::Types::ObjectPart < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15251
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15617
 Aws::S3::Types::ObjectPart::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15318
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15684
 class Aws::S3::Types::ObjectVersion < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15330
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15696
 Aws::S3::Types::ObjectVersion::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15343
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15709
 class Aws::S3::Types::OutputLocation < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15345
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15711
 Aws::S3::Types::OutputLocation::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15361
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15727
 class Aws::S3::Types::OutputSerialization < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15364
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15730
 Aws::S3::Types::OutputSerialization::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15379
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15745
 class Aws::S3::Types::Owner < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15382
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15748
 Aws::S3::Types::Owner::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15394
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15760
 class Aws::S3::Types::OwnershipControls < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15396
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15762
 Aws::S3::Types::OwnershipControls::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15441
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15807
 class Aws::S3::Types::OwnershipControlsRule < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15443
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15809
 Aws::S3::Types::OwnershipControlsRule::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15453
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15819
 class Aws::S3::Types::ParquetInput < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15588
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15954
 class Aws::S3::Types::Part < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15603
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15969
 Aws::S3::Types::Part::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15630
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15996
 class Aws::S3::Types::PartitionedPrefix < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15632
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15998
 Aws::S3::Types::PartitionedPrefix::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/types/permanent_redirect.rb:20
@@ -10545,873 +10754,881 @@ end
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/customizations/types/permanent_redirect.rb:21
 Aws::S3::Types::PermanentRedirect::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15645
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16011
 class Aws::S3::Types::PolicyStatus < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15647
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16013
 Aws::S3::Types::PolicyStatus::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15667
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16033
 class Aws::S3::Types::Progress < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15671
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16037
 Aws::S3::Types::Progress::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15684
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16050
 class Aws::S3::Types::ProgressEvent < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15687
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16053
 Aws::S3::Types::ProgressEvent::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15752
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16118
 class Aws::S3::Types::PublicAccessBlockConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15757
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16123
 Aws::S3::Types::PublicAccessBlockConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15803
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16169
 class Aws::S3::Types::PutBucketAbacRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15809
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16175
 Aws::S3::Types::PutBucketAbacRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15848
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16214
 class Aws::S3::Types::PutBucketAccelerateConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15853
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16219
 Aws::S3::Types::PutBucketAccelerateConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15935
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16301
 class Aws::S3::Types::PutBucketAclRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15947
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16313
 Aws::S3::Types::PutBucketAclRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15973
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16339
 class Aws::S3::Types::PutBucketAnalyticsConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:15978
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16344
 Aws::S3::Types::PutBucketAnalyticsConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16037
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16403
 class Aws::S3::Types::PutBucketCorsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16043
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16409
 Aws::S3::Types::PutBucketCorsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16122
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16447
+class Aws::S3::Types::PutBucketDefaultStorageClassRequest < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16453
+Aws::S3::Types::PutBucketDefaultStorageClassRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16532
 class Aws::S3::Types::PutBucketEncryptionRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16128
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16538
 Aws::S3::Types::PutBucketEncryptionRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16154
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16564
 class Aws::S3::Types::PutBucketIntelligentTieringConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16159
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16569
 Aws::S3::Types::PutBucketIntelligentTieringConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16206
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16616
 class Aws::S3::Types::PutBucketInventoryConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16211
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16621
 Aws::S3::Types::PutBucketInventoryConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16240
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16650
 class Aws::S3::Types::PutBucketLifecycleConfigurationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16242
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16652
 Aws::S3::Types::PutBucketLifecycleConfigurationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16308
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16718
 class Aws::S3::Types::PutBucketLifecycleConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16314
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16724
 Aws::S3::Types::PutBucketLifecycleConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16356
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16766
 class Aws::S3::Types::PutBucketLifecycleRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16362
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16772
 Aws::S3::Types::PutBucketLifecycleRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16408
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16818
 class Aws::S3::Types::PutBucketLoggingRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16414
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16824
 Aws::S3::Types::PutBucketLoggingRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16462
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16872
 class Aws::S3::Types::PutBucketMetricsConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16467
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16877
 Aws::S3::Types::PutBucketMetricsConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16495
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16905
 class Aws::S3::Types::PutBucketNotificationConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16500
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16910
 Aws::S3::Types::PutBucketNotificationConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16546
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16956
 class Aws::S3::Types::PutBucketNotificationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16552
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16962
 Aws::S3::Types::PutBucketNotificationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16600
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17010
 class Aws::S3::Types::PutBucketOwnershipControlsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16606
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17016
 Aws::S3::Types::PutBucketOwnershipControlsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16722
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17132
 class Aws::S3::Types::PutBucketPolicyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16729
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17139
 Aws::S3::Types::PutBucketPolicyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16787
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17197
 class Aws::S3::Types::PutBucketReplicationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16794
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17204
 Aws::S3::Types::PutBucketReplicationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16847
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17257
 class Aws::S3::Types::PutBucketRequestPaymentRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16853
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17263
 Aws::S3::Types::PutBucketRequestPaymentRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16906
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17316
 class Aws::S3::Types::PutBucketTaggingRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16912
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17322
 Aws::S3::Types::PutBucketTaggingRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16981
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17391
 class Aws::S3::Types::PutBucketVersioningRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:16988
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17398
 Aws::S3::Types::PutBucketVersioningRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17041
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17451
 class Aws::S3::Types::PutBucketWebsiteRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17047
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17457
 Aws::S3::Types::PutBucketWebsiteRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17068
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17478
 class Aws::S3::Types::PutObjectAclOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17070
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17480
 Aws::S3::Types::PutObjectAclOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17224
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17634
 class Aws::S3::Types::PutObjectAclRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17239
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17649
 Aws::S3::Types::PutObjectAclRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17324
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17734
 class Aws::S3::Types::PutObjectAnnotationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17342
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17752
 Aws::S3::Types::PutObjectAnnotationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17454
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17864
 class Aws::S3::Types::PutObjectAnnotationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17475
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17885
 Aws::S3::Types::PutObjectAnnotationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17496
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17906
 class Aws::S3::Types::PutObjectLegalHoldOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17498
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17908
 Aws::S3::Types::PutObjectLegalHoldOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17590
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18000
 class Aws::S3::Types::PutObjectLegalHoldRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17599
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18009
 Aws::S3::Types::PutObjectLegalHoldRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17620
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18030
 class Aws::S3::Types::PutObjectLockConfigurationOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17622
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18032
 Aws::S3::Types::PutObjectLockConfigurationOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17692
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18102
 class Aws::S3::Types::PutObjectLockConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17700
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18110
 Aws::S3::Types::PutObjectLockConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:17982
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18392
 class Aws::S3::Types::PutObjectOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18005
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18415
 Aws::S3::Types::PutObjectOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18810
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19225
 class Aws::S3::Types::PutObjectRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18860
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19275
 Aws::S3::Types::PutObjectRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18881
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19296
 class Aws::S3::Types::PutObjectRetentionOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18883
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19298
 Aws::S3::Types::PutObjectRetentionOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18981
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19396
 class Aws::S3::Types::PutObjectRetentionRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:18991
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19406
 Aws::S3::Types::PutObjectRetentionRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19001
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19416
 class Aws::S3::Types::PutObjectTaggingOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19003
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19418
 Aws::S3::Types::PutObjectTaggingOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19091
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19506
 class Aws::S3::Types::PutObjectTaggingRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19100
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19515
 Aws::S3::Types::PutObjectTaggingRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19155
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19570
 class Aws::S3::Types::PutPublicAccessBlockRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19161
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19576
 Aws::S3::Types::PutPublicAccessBlockRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19197
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19612
 class Aws::S3::Types::QueueConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19202
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19617
 Aws::S3::Types::QueueConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19237
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19652
 class Aws::S3::Types::QueueConfigurationDeprecated < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19242
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19657
 Aws::S3::Types::QueueConfigurationDeprecated::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19265
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19680
 class Aws::S3::Types::RecordExpiration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19268
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19683
 Aws::S3::Types::RecordExpiration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19288
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19703
 class Aws::S3::Types::RecordsEvent < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19291
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19706
 Aws::S3::Types::RecordsEvent::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19347
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19762
 class Aws::S3::Types::Redirect < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19353
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19768
 Aws::S3::Types::Redirect::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19371
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19786
 class Aws::S3::Types::RedirectAllRequestsTo < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19374
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19789
 Aws::S3::Types::RedirectAllRequestsTo::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19380
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19795
 class Aws::S3::Types::RenameObjectOutput < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19484
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19899
 class Aws::S3::Types::RenameObjectRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19497
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19912
 Aws::S3::Types::RenameObjectRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19519
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19934
 class Aws::S3::Types::ReplicaModifications < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19521
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19936
 Aws::S3::Types::ReplicaModifications::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19547
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19962
 class Aws::S3::Types::ReplicationConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19550
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19965
 Aws::S3::Types::ReplicationConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19660
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20075
 class Aws::S3::Types::ReplicationRule < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19670
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20085
 Aws::S3::Types::ReplicationRule::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19702
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20117
 class Aws::S3::Types::ReplicationRuleAndOperator < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19706
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20121
 Aws::S3::Types::ReplicationRuleAndOperator::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19752
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20167
 class Aws::S3::Types::ReplicationRuleFilter < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19757
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20172
 Aws::S3::Types::ReplicationRuleFilter::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19783
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20198
 class Aws::S3::Types::ReplicationRuleNotOperator < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19787
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20202
 Aws::S3::Types::ReplicationRuleNotOperator::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19803
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20218
 class Aws::S3::Types::ReplicationRuleOrOperator < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19806
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20221
 Aws::S3::Types::ReplicationRuleOrOperator::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19826
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20241
 class Aws::S3::Types::ReplicationTime < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19829
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20244
 Aws::S3::Types::ReplicationTime::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19844
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20259
 class Aws::S3::Types::ReplicationTimeValue < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19846
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20261
 Aws::S3::Types::ReplicationTimeValue::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19858
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20273
 class Aws::S3::Types::RequestPaymentConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19860
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20275
 Aws::S3::Types::RequestPaymentConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19874
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20289
 class Aws::S3::Types::RequestProgress < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19876
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20291
 Aws::S3::Types::RequestProgress::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19902
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20317
 class Aws::S3::Types::RestoreObjectOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19905
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20320
 Aws::S3::Types::RestoreObjectOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:19997
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20412
 class Aws::S3::Types::RestoreObjectRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20005
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20420
 Aws::S3::Types::RestoreObjectRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20062
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20477
 class Aws::S3::Types::RestoreRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20070
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20485
 Aws::S3::Types::RestoreRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20117
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20532
 class Aws::S3::Types::RestoreStatus < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20120
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20535
 Aws::S3::Types::RestoreStatus::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20148
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20563
 class Aws::S3::Types::RoutingRule < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20151
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20566
 Aws::S3::Types::RoutingRule::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20243
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20658
 class Aws::S3::Types::Rule < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20252
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20667
 Aws::S3::Types::Rule::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20265
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20680
 class Aws::S3::Types::S3KeyFilter < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20267
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20682
 Aws::S3::Types::S3KeyFilter::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20309
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20724
 class Aws::S3::Types::S3Location < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20318
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20733
 Aws::S3::Types::S3Location::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20355
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20770
 class Aws::S3::Types::S3TablesDestination < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20358
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20773
 Aws::S3::Types::S3TablesDestination::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20407
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20822
 class Aws::S3::Types::S3TablesDestinationResult < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20412
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20827
 Aws::S3::Types::S3TablesDestinationResult::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20426
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20841
 class Aws::S3::Types::SSEKMS < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20428
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20843
 Aws::S3::Types::SSEKMS::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20467
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20882
 class Aws::S3::Types::SSEKMSEncryption < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20470
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20885
 Aws::S3::Types::SSEKMSEncryption::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20480
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20895
 class Aws::S3::Types::SSES3 < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20507
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20922
 class Aws::S3::Types::ScanRange < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20510
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20925
 Aws::S3::Types::ScanRange::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:23072
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:23487
 class Aws::S3::Types::SelectObjectContentEventStream < ::Enumerator
-  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:23074
+  # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:23489
   def event_types; end
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20520
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20935
 class Aws::S3::Types::SelectObjectContentOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20522
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20937
 Aws::S3::Types::SelectObjectContentOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20639
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21054
 class Aws::S3::Types::SelectObjectContentRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20652
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21067
 Aws::S3::Types::SelectObjectContentRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20697
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21112
 class Aws::S3::Types::SelectParameters < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20702
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21117
 Aws::S3::Types::SelectParameters::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20797
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21212
 class Aws::S3::Types::ServerSideEncryptionByDefault < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20800
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21215
 Aws::S3::Types::ServerSideEncryptionByDefault::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20813
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21228
 class Aws::S3::Types::ServerSideEncryptionConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20815
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21230
 Aws::S3::Types::ServerSideEncryptionConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20902
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21317
 class Aws::S3::Types::ServerSideEncryptionRule < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20906
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21321
 Aws::S3::Types::ServerSideEncryptionRule::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20945
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21360
 class Aws::S3::Types::SessionCredentials < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20950
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21365
 Aws::S3::Types::SessionCredentials::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20963
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21378
 class Aws::S3::Types::SimplePrefix < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20995
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21410
 class Aws::S3::Types::SourceSelectionCriteria < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:20998
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21413
 Aws::S3::Types::SourceSelectionCriteria::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21013
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21428
 class Aws::S3::Types::SseKmsEncryptedObjects < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21015
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21430
 Aws::S3::Types::SseKmsEncryptedObjects::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21035
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21450
 class Aws::S3::Types::Stats < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21039
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21454
 Aws::S3::Types::Stats::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21051
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21466
 class Aws::S3::Types::StatsEvent < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21054
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21469
 Aws::S3::Types::StatsEvent::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21069
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21484
 class Aws::S3::Types::StorageClassAnalysis < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21071
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21486
 Aws::S3::Types::StorageClassAnalysis::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21089
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21504
 class Aws::S3::Types::StorageClassAnalysisDataExport < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21092
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21507
 Aws::S3::Types::StorageClassAnalysisDataExport::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21108
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21523
 class Aws::S3::Types::Tag < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21111
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21526
 Aws::S3::Types::Tag::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21123
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21538
 class Aws::S3::Types::Tagging < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21125
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21540
 Aws::S3::Types::Tagging::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21150
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21565
 class Aws::S3::Types::TargetGrant < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21153
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21568
 Aws::S3::Types::TargetGrant::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21171
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21586
 class Aws::S3::Types::TargetObjectKeyFormat < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21174
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21589
 Aws::S3::Types::TargetObjectKeyFormat::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21203
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21618
 class Aws::S3::Types::Tiering < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21206
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21621
 Aws::S3::Types::Tiering::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21217
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21632
 class Aws::S3::Types::TooManyParts < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21257
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21672
 class Aws::S3::Types::TopicConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21262
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21677
 Aws::S3::Types::TopicConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21296
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21711
 class Aws::S3::Types::TopicConfigurationDeprecated < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21301
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21716
 Aws::S3::Types::TopicConfigurationDeprecated::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21340
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21755
 class Aws::S3::Types::Transition < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21344
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21759
 Aws::S3::Types::Transition::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21352
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21767
 class Aws::S3::Types::UnsupportedMediaType < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21377
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21792
 class Aws::S3::Types::UpdateBucketMetadataAnnotationTableConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21383
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21798
 Aws::S3::Types::UpdateBucketMetadataAnnotationTableConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21414
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21829
 class Aws::S3::Types::UpdateBucketMetadataInventoryTableConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21420
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21835
 Aws::S3::Types::UpdateBucketMetadataInventoryTableConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21450
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21865
 class Aws::S3::Types::UpdateBucketMetadataJournalTableConfigurationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21456
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21871
 Aws::S3::Types::UpdateBucketMetadataJournalTableConfigurationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21550
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21965
 class Aws::S3::Types::UpdateObjectEncryptionRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21559
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21974
 Aws::S3::Types::UpdateObjectEncryptionRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21580
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21995
 class Aws::S3::Types::UpdateObjectEncryptionResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21582
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21997
 Aws::S3::Types::UpdateObjectEncryptionResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21671
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22086
 class Aws::S3::Types::UploadPartCopyOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21681
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22096
 Aws::S3::Types::UploadPartCopyOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:21992
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22407
 class Aws::S3::Types::UploadPartCopyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22012
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22427
 Aws::S3::Types::UploadPartCopyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22201
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22616
 class Aws::S3::Types::UploadPartOutput < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22220
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22635
 Aws::S3::Types::UploadPartOutput::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22504
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22919
 class Aws::S3::Types::UploadPartRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22528
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22943
 Aws::S3::Types::UploadPartRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22542
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22957
 class Aws::S3::Types::UseSourceMultiRegionKey < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22544
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22959
 Aws::S3::Types::UseSourceMultiRegionKey::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22569
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22984
 class Aws::S3::Types::VersioningConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22572
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22987
 Aws::S3::Types::VersioningConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22600
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:23015
 class Aws::S3::Types::WebsiteConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:22605
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:23020
 Aws::S3::Types::WebsiteConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:23014
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:23429
 class Aws::S3::Types::WriteGetObjectResponseRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:23061
+# pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/types.rb:23476
 Aws::S3::Types::WriteGetObjectResponseRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-s3#lib/aws-sdk-s3/waiters.rb:77
