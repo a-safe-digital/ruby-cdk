@@ -143,9 +143,9 @@ module RubyCdk
           cycle = cycle_from(node, [ node ], deps)
           return cycle if cycle
         end
-        # :nocov: internal invariant guard; caller peels all zero-out-degree nodes first so a cycle always exists
+        # simplecov:disable internal invariant guard; caller peels all zero-out-degree nodes first so a cycle always exists
         Kernel.raise AssertionError, "No cycle found. Assertion failure!"
-        # :nocov:
+        # simplecov:enable
       end
 
       def cycle_from(node, path, deps)
@@ -155,9 +155,9 @@ module RubyCdk
           cycle = cycle_from(dependency, path + [ dependency ], deps)
           return cycle if cycle
         end
-        # :nocov: every remaining node in deps has out-degree >= 1 so the first DFS branch always closes a cycle
+        # simplecov:disable every remaining node in deps has out-degree >= 1 so the first DFS branch always closes a cycle
         nil
-        # :nocov:
+        # simplecov:enable
       end
     end
   end
