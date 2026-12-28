@@ -2383,6 +2383,9 @@ class Aws::Log::ParamFilter
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_filter.rb:69
   def filter_map(values, shape); end
 
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_filter.rb:136
+  def filter_name(key); end
+
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_filter.rb:44
   def filter_ref(value, ref, root: T.unsafe(nil)); end
 
@@ -3267,7 +3270,7 @@ class Aws::Plugins::ParamValidator::Handler < ::Seahorse::Client::Handler
   def call(context); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/protocols/query.rb:5
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/protocols/json_rpc.rb:5
 module Aws::Plugins::Protocols; end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/protocols/ec2.rb:6
@@ -6128,47 +6131,56 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1322
   def assume_role_with_saml(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1716
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1757
   def assume_role_with_web_identity(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1856
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1897
   def assume_root(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2914
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3395
   def build_request(operation_name, params = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1937
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1978
   def decode_authorization_message(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:1998
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2039
   def get_access_key_info(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2082
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2123
   def get_caller_identity(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2122
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2243
+  def get_certificate(params = T.unsafe(nil), options = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2283
   def get_delegated_access_token(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2456
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2617
   def get_federation_token(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2598
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2760
   def get_scoped_credentials(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2768
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2930
   def get_session_token(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2905
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3014
+  def get_trust_bundles(params = T.unsafe(nil), options = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3235
   def get_web_identity_token(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2934
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3386
+  def issue_workload_identity_context(params = T.unsafe(nil), options = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3415
   def waiter_names; end
 
   class << self
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2944
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3425
     def errors_module; end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2941
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3422
     def identifier; end
   end
 end
@@ -6178,7 +6190,7 @@ module Aws::STS::ClientApi
   include ::Seahorse::Model
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:404
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:500
 Aws::STS::ClientApi::API = T.let(T.unsafe(nil), Seahorse::Model::Api)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:17
@@ -6242,123 +6254,162 @@ Aws::STS::ClientApi::GetCallerIdentityRequest = T.let(T.unsafe(nil), Seahorse::M
 Aws::STS::ClientApi::GetCallerIdentityResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:37
-Aws::STS::ClientApi::GetDelegatedAccessTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetCertificateRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:38
-Aws::STS::ClientApi::GetDelegatedAccessTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetCertificateResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:39
-Aws::STS::ClientApi::GetFederationTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetDelegatedAccessTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:40
-Aws::STS::ClientApi::GetFederationTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetDelegatedAccessTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:41
-Aws::STS::ClientApi::GetScopedCredentialsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetFederationTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:42
-Aws::STS::ClientApi::GetScopedCredentialsResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetFederationTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:43
-Aws::STS::ClientApi::GetSessionTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetScopedCredentialsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:44
-Aws::STS::ClientApi::GetSessionTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetScopedCredentialsResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:45
-Aws::STS::ClientApi::GetWebIdentityTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetSessionTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:46
-Aws::STS::ClientApi::GetWebIdentityTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetSessionTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:47
-Aws::STS::ClientApi::IDPCommunicationErrorException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetTrustBundlesRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:48
-Aws::STS::ClientApi::IDPRejectedClaimException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetTrustBundlesResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:49
-Aws::STS::ClientApi::InsufficientSessionLifetimeException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetWebIdentityTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:50
-Aws::STS::ClientApi::InvalidAuthorizationMessageException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetWebIdentityTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:51
-Aws::STS::ClientApi::InvalidContextAssertionException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::IDPCommunicationErrorException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:52
-Aws::STS::ClientApi::InvalidContextAssertionMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::IDPRejectedClaimException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:53
-Aws::STS::ClientApi::InvalidIdentityTokenException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InsufficientSessionLifetimeException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:54
-Aws::STS::ClientApi::InvalidSubjectCredentialsException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidAttestationDocumentException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:55
-Aws::STS::ClientApi::InvalidSubjectCredentialsMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::InvalidAuthorizationMessageException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:56
-Aws::STS::ClientApi::Issuer = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::InvalidContextAssertionException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:57
-Aws::STS::ClientApi::JWTPayloadSizeExceededException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidContextAssertionMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:58
-Aws::STS::ClientApi::MalformedPolicyDocumentException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidIdentityTokenException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:59
-Aws::STS::ClientApi::NameQualifier = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::InvalidSubjectCredentialsException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:60
-Aws::STS::ClientApi::OriginIdentity = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidSubjectCredentialsMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:61
-Aws::STS::ClientApi::OutboundWebIdentityFederationDisabledException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidWorkloadIdentityConfigurationException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:62
-Aws::STS::ClientApi::PackedPolicyTooLargeException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::IssueWorkloadIdentityContextRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:63
-Aws::STS::ClientApi::PolicyDescriptorType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::IssueWorkloadIdentityContextResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:64
-Aws::STS::ClientApi::ProvidedContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::Issuer = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:65
-Aws::STS::ClientApi::ProvidedContextsListType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::STS::ClientApi::JWTPayloadSizeExceededException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:66
-Aws::STS::ClientApi::RegionDisabledException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::MalformedCertificateSigningRequestException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:67
-Aws::STS::ClientApi::RootDurationSecondsType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::STS::ClientApi::MalformedPolicyDocumentException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:68
-Aws::STS::ClientApi::SAMLAssertionType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::NameQualifier = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:69
-Aws::STS::ClientApi::ScopedSession = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::OriginIdentity = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:70
-Aws::STS::ClientApi::SessionDurationEscalationException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::OutboundWebIdentityFederationDisabledException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:71
-Aws::STS::ClientApi::Subject = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::PackedPolicyTooLargeException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:72
-Aws::STS::ClientApi::SubjectType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::PolicyDescriptorType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:73
-Aws::STS::ClientApi::Tag = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::ProvidedContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:74
-Aws::STS::ClientApi::TargetPrincipalType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::ProvidedContextsListType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:75
-Aws::STS::ClientApi::TransactionContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::RegionDisabledException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:76
+Aws::STS::ClientApi::RegionalSignerUnavailableException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:77
+Aws::STS::ClientApi::ResourceNotFoundException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:78
+Aws::STS::ClientApi::RootDurationSecondsType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:79
+Aws::STS::ClientApi::SAMLAssertionType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:80
+Aws::STS::ClientApi::ScopedSession = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:81
+Aws::STS::ClientApi::SessionDurationEscalationException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:82
+Aws::STS::ClientApi::SignerNotConfiguredException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:83
+Aws::STS::ClientApi::Subject = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:84
+Aws::STS::ClientApi::SubjectType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:85
+Aws::STS::ClientApi::Tag = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:86
+Aws::STS::ClientApi::TargetPrincipalType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:87
+Aws::STS::ClientApi::TransactionContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:88
+Aws::STS::ClientApi::TrustBundleEntry = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:89
 Aws::STS::ClientApi::TrustedIdentityPropagationContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/endpoint_parameters.rb:38
@@ -6433,146 +6484,212 @@ module Aws::STS::Endpoints
   end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:56
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:64
 module Aws::STS::Errors
   extend ::Aws::Errors::DynamicErrors
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:60
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:68
 class Aws::STS::Errors::ExpiredTokenException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:65
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:73
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:70
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:78
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:75
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:83
 class Aws::STS::Errors::ExpiredTradeInTokenException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:80
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:88
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:85
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:93
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:92
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:100
 class Aws::STS::Errors::IDPCommunicationErrorException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:97
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:105
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:102
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:110
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:109
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:117
 class Aws::STS::Errors::IDPRejectedClaimException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:114
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:122
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:119
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:127
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:126
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:134
 class Aws::STS::Errors::InsufficientSessionLifetimeException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:131
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:139
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:136
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:144
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:141
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:151
+class Aws::STS::Errors::InvalidAttestationDocumentException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:156
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:161
+  def message; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:166
+  def reason; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:171
 class Aws::STS::Errors::InvalidAuthorizationMessageException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:146
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:176
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:151
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:181
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:158
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:188
 class Aws::STS::Errors::InvalidContextAssertionException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:163
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:193
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:168
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:198
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:175
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:205
 class Aws::STS::Errors::InvalidIdentityTokenException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:180
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:210
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:185
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:215
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:192
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:222
 class Aws::STS::Errors::InvalidSubjectCredentialsException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:197
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:227
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:202
-  def message; end
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:207
-class Aws::STS::Errors::JWTPayloadSizeExceededException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:212
-  def initialize(context, message, data = T.unsafe(nil)); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:217
-  def message; end
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:224
-class Aws::STS::Errors::MalformedPolicyDocumentException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:229
-  def initialize(context, message, data = T.unsafe(nil)); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:234
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:232
   def message; end
 end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:239
-class Aws::STS::Errors::OutboundWebIdentityFederationDisabledException < ::Aws::STS::Errors::ServiceError
+class Aws::STS::Errors::InvalidWorkloadIdentityConfigurationException < ::Aws::STS::Errors::ServiceError
   # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:244
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:249
   def message; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:254
+  def reason; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:256
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:259
+class Aws::STS::Errors::JWTPayloadSizeExceededException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:264
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:269
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:274
+class Aws::STS::Errors::MalformedCertificateSigningRequestException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:279
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:284
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:291
+class Aws::STS::Errors::MalformedPolicyDocumentException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:296
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:301
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:306
+class Aws::STS::Errors::OutboundWebIdentityFederationDisabledException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:311
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:316
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:323
 class Aws::STS::Errors::PackedPolicyTooLargeException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:261
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:328
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:266
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:333
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:271
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:338
 class Aws::STS::Errors::RegionDisabledException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:276
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:343
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:281
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:348
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:58
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:353
+class Aws::STS::Errors::RegionalSignerUnavailableException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:358
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:363
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:368
+class Aws::STS::Errors::ResourceNotFoundException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:373
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:378
+  def message; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:383
+  def resource_id; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:388
+  def resource_type; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:66
 class Aws::STS::Errors::ServiceError < ::Aws::Errors::ServiceError; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:286
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:393
 class Aws::STS::Errors::SessionDurationEscalationException < ::Aws::STS::Errors::ServiceError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:291
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:398
   def initialize(context, message, data = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:296
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:403
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:408
+class Aws::STS::Errors::SignerNotConfiguredException < ::Aws::STS::Errors::ServiceError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:413
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:418
   def message; end
 end
 
@@ -6663,359 +6780,463 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:695
 Aws::STS::Types::AssumeRoleWithSAMLResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:866
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:909
 class Aws::STS::Types::AssumeRoleWithWebIdentityRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:875
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:918
 Aws::STS::Types::AssumeRoleWithWebIdentityRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:995
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1038
 class Aws::STS::Types::AssumeRoleWithWebIdentityResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1006
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1049
 Aws::STS::Types::AssumeRoleWithWebIdentityResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1057
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1100
 class Aws::STS::Types::AssumeRootRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1062
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1105
 Aws::STS::Types::AssumeRootRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1108
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1151
 class Aws::STS::Types::AssumeRootResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1113
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1156
 Aws::STS::Types::AssumeRootResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1139
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1182
 class Aws::STS::Types::AssumedRoleUser < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1142
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1185
 Aws::STS::Types::AssumedRoleUser::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1168
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1211
 class Aws::STS::Types::Credentials < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1173
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1216
 Aws::STS::Types::Credentials::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1183
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1226
 class Aws::STS::Types::DecodeAuthorizationMessageRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1185
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1228
 Aws::STS::Types::DecodeAuthorizationMessageRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1199
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1242
 class Aws::STS::Types::DecodeAuthorizationMessageResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1201
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1244
 Aws::STS::Types::DecodeAuthorizationMessageResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1214
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1257
 class Aws::STS::Types::ExpiredTokenException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1216
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1259
 Aws::STS::Types::ExpiredTokenException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1229
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1272
 class Aws::STS::Types::ExpiredTradeInTokenException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1231
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1274
 Aws::STS::Types::ExpiredTradeInTokenException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1255
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1298
 class Aws::STS::Types::FederatedUser < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1258
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1301
 Aws::STS::Types::FederatedUser::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1272
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1315
 class Aws::STS::Types::GetAccessKeyInfoRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1274
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1317
 Aws::STS::Types::GetAccessKeyInfoRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1284
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1327
 class Aws::STS::Types::GetAccessKeyInfoResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1286
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1329
 Aws::STS::Types::GetAccessKeyInfoResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1294
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1337
 class Aws::STS::Types::GetCallerIdentityRequest < ::Aws::EmptyStructure; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1322
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1365
 class Aws::STS::Types::GetCallerIdentityResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1326
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1369
 Aws::STS::Types::GetCallerIdentityResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1337
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1404
+class Aws::STS::Types::GetCertificateRequest < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1407
+Aws::STS::Types::GetCertificateRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1451
+class Aws::STS::Types::GetCertificateResponse < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1457
+Aws::STS::Types::GetCertificateResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1468
 class Aws::STS::Types::GetDelegatedAccessTokenRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1339
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1470
 Aws::STS::Types::GetDelegatedAccessTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1361
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1492
 class Aws::STS::Types::GetDelegatedAccessTokenResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1365
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1496
 Aws::STS::Types::GetDelegatedAccessTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1510
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1641
 class Aws::STS::Types::GetFederationTokenRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1517
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1648
 Aws::STS::Types::GetFederationTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1562
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1693
 class Aws::STS::Types::GetFederationTokenResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1568
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1699
 Aws::STS::Types::GetFederationTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1627
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1758
 class Aws::STS::Types::GetScopedCredentialsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1632
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1763
 Aws::STS::Types::GetScopedCredentialsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1694
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1825
 class Aws::STS::Types::GetScopedCredentialsResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1701
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1832
 Aws::STS::Types::GetScopedCredentialsResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1753
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1884
 class Aws::STS::Types::GetSessionTokenRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1758
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1889
 Aws::STS::Types::GetSessionTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1789
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1920
 class Aws::STS::Types::GetSessionTokenResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1793
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1924
 Aws::STS::Types::GetSessionTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1890
-class Aws::STS::Types::GetWebIdentityTokenRequest < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1897
-Aws::STS::Types::GetWebIdentityTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1925
-class Aws::STS::Types::GetWebIdentityTokenResponse < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1928
-Aws::STS::Types::GetWebIdentityTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
-
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1944
-class Aws::STS::Types::IDPCommunicationErrorException < ::Struct
+class Aws::STS::Types::GetTrustBundlesRequest < ::Struct
   include ::Aws::Structure
 end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1946
-Aws::STS::Types::IDPCommunicationErrorException::SENSITIVE = T.let(T.unsafe(nil), Array)
+Aws::STS::Types::GetTrustBundlesRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1960
+class Aws::STS::Types::GetTrustBundlesResponse < ::Struct
+  include ::Aws::Structure
+end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1962
-class Aws::STS::Types::IDPRejectedClaimException < ::Struct
+Aws::STS::Types::GetTrustBundlesResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2116
+class Aws::STS::Types::GetWebIdentityTokenRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1964
-Aws::STS::Types::IDPRejectedClaimException::SENSITIVE = T.let(T.unsafe(nil), Array)
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2124
+Aws::STS::Types::GetWebIdentityTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1980
-class Aws::STS::Types::InsufficientSessionLifetimeException < ::Struct
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2158
+class Aws::STS::Types::GetWebIdentityTokenResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1982
-Aws::STS::Types::InsufficientSessionLifetimeException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1996
-class Aws::STS::Types::InvalidAuthorizationMessageException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1998
-Aws::STS::Types::InvalidAuthorizationMessageException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2012
-class Aws::STS::Types::InvalidContextAssertionException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2014
-Aws::STS::Types::InvalidContextAssertionException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2027
-class Aws::STS::Types::InvalidIdentityTokenException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2029
-Aws::STS::Types::InvalidIdentityTokenException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2042
-class Aws::STS::Types::InvalidSubjectCredentialsException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2044
-Aws::STS::Types::InvalidSubjectCredentialsException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2057
-class Aws::STS::Types::JWTPayloadSizeExceededException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2059
-Aws::STS::Types::JWTPayloadSizeExceededException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2071
-class Aws::STS::Types::MalformedPolicyDocumentException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2073
-Aws::STS::Types::MalformedPolicyDocumentException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2109
-class Aws::STS::Types::OriginIdentity < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2114
-Aws::STS::Types::OriginIdentity::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2127
-class Aws::STS::Types::OutboundWebIdentityFederationDisabledException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2129
-Aws::STS::Types::OutboundWebIdentityFederationDisabledException::SENSITIVE = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2155
-class Aws::STS::Types::PackedPolicyTooLargeException < ::Struct
-  include ::Aws::Structure
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2157
-Aws::STS::Types::PackedPolicyTooLargeException::SENSITIVE = T.let(T.unsafe(nil), Array)
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2161
+Aws::STS::Types::GetWebIdentityTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2177
-class Aws::STS::Types::PolicyDescriptorType < ::Struct
+class Aws::STS::Types::IDPCommunicationErrorException < ::Struct
   include ::Aws::Structure
 end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2179
+Aws::STS::Types::IDPCommunicationErrorException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2195
+class Aws::STS::Types::IDPRejectedClaimException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2197
+Aws::STS::Types::IDPRejectedClaimException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2213
+class Aws::STS::Types::InsufficientSessionLifetimeException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2215
+Aws::STS::Types::InsufficientSessionLifetimeException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2260
+class Aws::STS::Types::InvalidAttestationDocumentException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2263
+Aws::STS::Types::InvalidAttestationDocumentException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2277
+class Aws::STS::Types::InvalidAuthorizationMessageException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2279
+Aws::STS::Types::InvalidAuthorizationMessageException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2293
+class Aws::STS::Types::InvalidContextAssertionException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2295
+Aws::STS::Types::InvalidContextAssertionException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2308
+class Aws::STS::Types::InvalidIdentityTokenException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2310
+Aws::STS::Types::InvalidIdentityTokenException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2323
+class Aws::STS::Types::InvalidSubjectCredentialsException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2325
+Aws::STS::Types::InvalidSubjectCredentialsException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2362
+class Aws::STS::Types::InvalidWorkloadIdentityConfigurationException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2365
+Aws::STS::Types::InvalidWorkloadIdentityConfigurationException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2426
+class Aws::STS::Types::IssueWorkloadIdentityContextRequest < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2432
+Aws::STS::Types::IssueWorkloadIdentityContextRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2478
+class Aws::STS::Types::IssueWorkloadIdentityContextResponse < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2484
+Aws::STS::Types::IssueWorkloadIdentityContextResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2497
+class Aws::STS::Types::JWTPayloadSizeExceededException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2499
+Aws::STS::Types::JWTPayloadSizeExceededException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2513
+class Aws::STS::Types::MalformedCertificateSigningRequestException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2515
+Aws::STS::Types::MalformedCertificateSigningRequestException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2527
+class Aws::STS::Types::MalformedPolicyDocumentException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2529
+Aws::STS::Types::MalformedPolicyDocumentException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2565
+class Aws::STS::Types::OriginIdentity < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2570
+Aws::STS::Types::OriginIdentity::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2583
+class Aws::STS::Types::OutboundWebIdentityFederationDisabledException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2585
+Aws::STS::Types::OutboundWebIdentityFederationDisabledException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2611
+class Aws::STS::Types::PackedPolicyTooLargeException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2613
+Aws::STS::Types::PackedPolicyTooLargeException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2633
+class Aws::STS::Types::PolicyDescriptorType < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2635
 Aws::STS::Types::PolicyDescriptorType::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2200
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2656
 class Aws::STS::Types::ProvidedContext < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2203
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2659
 Aws::STS::Types::ProvidedContext::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2222
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2678
 class Aws::STS::Types::RegionDisabledException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2224
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2680
 Aws::STS::Types::RegionDisabledException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2250
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2707
+class Aws::STS::Types::RegionalSignerUnavailableException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2709
+Aws::STS::Types::RegionalSignerUnavailableException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2731
+class Aws::STS::Types::ResourceNotFoundException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2735
+Aws::STS::Types::ResourceNotFoundException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2761
 class Aws::STS::Types::ScopedSession < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2253
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2764
 Aws::STS::Types::ScopedSession::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2267
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2778
 class Aws::STS::Types::SessionDurationEscalationException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2269
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2780
 Aws::STS::Types::SessionDurationEscalationException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2309
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2796
+class Aws::STS::Types::SignerNotConfiguredException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2798
+Aws::STS::Types::SignerNotConfiguredException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2838
 class Aws::STS::Types::Tag < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2312
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2841
 Aws::STS::Types::Tag::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2332
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2861
 class Aws::STS::Types::TransactionContext < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2334
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2863
 Aws::STS::Types::TransactionContext::SENSITIVE = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2353
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2899
+class Aws::STS::Types::TrustBundleEntry < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2902
+Aws::STS::Types::TrustBundleEntry::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2921
 class Aws::STS::Types::TrustedIdentityPropagationContext < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2356
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2924
 Aws::STS::Types::TrustedIdentityPropagationContext::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/shared_config.rb:5

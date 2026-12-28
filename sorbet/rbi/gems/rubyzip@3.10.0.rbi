@@ -10,6 +10,12 @@ module Zip
   extend ::Zip
 
   # pkg:gem/rubyzip#lib/zip.rb:48
+  def allow_duplicate_entry_names; end
+
+  # pkg:gem/rubyzip#lib/zip.rb:48
+  def allow_duplicate_entry_names=(_arg0); end
+
+  # pkg:gem/rubyzip#lib/zip.rb:48
   def case_insensitive_match; end
 
   # pkg:gem/rubyzip#lib/zip.rb:48
@@ -34,15 +40,21 @@ module Zip
   def force_entry_names_encoding=(_arg0); end
 
   # pkg:gem/rubyzip#lib/zip.rb:48
+  def inflater_chunk_size; end
+
+  # pkg:gem/rubyzip#lib/zip.rb:48
+  def inflater_chunk_size=(_arg0); end
+
+  # pkg:gem/rubyzip#lib/zip.rb:48
   def on_exists_proc; end
 
   # pkg:gem/rubyzip#lib/zip.rb:48
   def on_exists_proc=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip.rb:70
+  # pkg:gem/rubyzip#lib/zip.rb:73
   def reset!; end
 
-  # pkg:gem/rubyzip#lib/zip.rb:86
+  # pkg:gem/rubyzip#lib/zip.rb:92
   def setup; end
 
   # pkg:gem/rubyzip#lib/zip.rb:48
@@ -74,6 +86,12 @@ module Zip
 
   # pkg:gem/rubyzip#lib/zip.rb:48
   def warn_invalid_date=(_arg0); end
+
+  # pkg:gem/rubyzip#lib/zip.rb:48
+  def warn_invalid_extra_fields; end
+
+  # pkg:gem/rubyzip#lib/zip.rb:48
+  def warn_invalid_extra_fields=(_arg0); end
 
   # pkg:gem/rubyzip#lib/zip.rb:48
   def write_zip64_support; end
@@ -182,6 +200,18 @@ Zip::AESEncryption::VERSION_AE_1 = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/rubyzip#lib/zip/crypto/aes_encryption.rb:12
 Zip::AESEncryption::VERSION_AE_2 = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/rubyzip#lib/zip/ioextras/bounded_io.rb:6
+class Zip::BoundedIo
+  # pkg:gem/rubyzip#lib/zip/ioextras/bounded_io.rb:7
+  def initialize(io, size); end
+
+  # pkg:gem/rubyzip#lib/zip/ioextras/bounded_io.rb:24
+  def eof?; end
+
+  # pkg:gem/rubyzip#lib/zip/ioextras/bounded_io.rb:15
+  def read(maxlen = T.unsafe(nil)); end
+end
 
 # pkg:gem/rubyzip#lib/zip/constants.rb:9
 Zip::CDIR_ENTRY_STATIC_HEADER_LENGTH = T.let(T.unsafe(nil), Integer)
@@ -308,28 +338,40 @@ class Zip::CentralDirectory
 
   private
 
-  # pkg:gem/rubyzip#lib/zip/central_directory.rb:258
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:235
+  def check_for_overlapping_local_entries(local_entries); end
+
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:255
+  def consume_local_header_budget(length); end
+
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:340
   def eocd_data(io); end
 
-  # pkg:gem/rubyzip#lib/zip/central_directory.rb:175
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:248
+  def init_local_header_budget(io); end
+
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:191
   def read_central_directory_entries(io); end
 
-  # pkg:gem/rubyzip#lib/zip/central_directory.rb:219
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:294
   def read_eocds(io); end
 
-  # pkg:gem/rubyzip#lib/zip/central_directory.rb:208
-  def read_local_extra_field(io); end
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:264
+  def read_local_header(io, offset); end
+
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:286
+  def read_local_static_header(io); end
 
   # pkg:gem/rubyzip#lib/zip/central_directory.rb:115
   def unpack_64_e_o_c_d(buffer); end
 
-  # pkg:gem/rubyzip#lib/zip/central_directory.rb:141
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:151
   def unpack_64_eocd_locator(buffer); end
 
-  # pkg:gem/rubyzip#lib/zip/central_directory.rb:150
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:160
   def unpack_e_o_c_d(buffer); end
 
-  # pkg:gem/rubyzip#lib/zip/central_directory.rb:268
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:350
   def validate_size!(size, size_in_bytes); end
 
   # pkg:gem/rubyzip#lib/zip/central_directory.rb:89
@@ -384,13 +426,11 @@ class Zip::Compressor
   def finish; end
 end
 
-# pkg:gem/rubyzip#lib/zip.rb:60
+# pkg:gem/rubyzip#lib/zip.rb:63
 Zip::DEFAULT_RESTORE_OPTIONS = T.let(T.unsafe(nil), Hash)
 
 # pkg:gem/rubyzip#lib/zip/dos_time.rb:6
 class Zip::DOSTime < ::Time
-  include ::Zip::DOSTime::JRubyCMP
-
   # pkg:gem/rubyzip#lib/zip/dos_time.rb:64
   def <=>(other); end
 
@@ -413,7 +453,7 @@ class Zip::DOSTime < ::Time
     # pkg:gem/rubyzip#lib/zip/dos_time.rb:71
     def from_time(time); end
 
-    # pkg:gem/rubyzip#lib/zip/dos_time.rb:75
+    # pkg:gem/rubyzip#lib/zip/dos_time.rb:77
     def parse_binary_dos_format(bin_dos_date, bin_dos_time); end
   end
 end
@@ -435,24 +475,6 @@ Zip::DOSTime::DOS_MIN_DATE = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/rubyzip#lib/zip/dos_time.rb:28
 Zip::DOSTime::DOS_MIN_TIME = T.let(T.unsafe(nil), Integer)
-
-# pkg:gem/rubyzip#lib/zip/dos_time.rb:89
-module Zip::DOSTime::JRubyCMP
-  # pkg:gem/rubyzip#lib/zip/dos_time.rb:94
-  def <(other); end
-
-  # pkg:gem/rubyzip#lib/zip/dos_time.rb:98
-  def <=(other); end
-
-  # pkg:gem/rubyzip#lib/zip/dos_time.rb:90
-  def ==(other); end
-
-  # pkg:gem/rubyzip#lib/zip/dos_time.rb:102
-  def >(other); end
-
-  # pkg:gem/rubyzip#lib/zip/dos_time.rb:106
-  def >=(other); end
-end
 
 # pkg:gem/rubyzip#lib/zip/errors.rb:27
 class Zip::DecompressionError < ::Zip::Error
@@ -497,18 +519,21 @@ class Zip::DecryptedIo
   # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:7
   def initialize(io, decrypter, compressed_size); end
 
+  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:45
+  def finish!; end
+
   # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:17
   def read(maxlen = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:36
+  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:55
   def eof?; end
 
-  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:40
+  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:59
   def input_finished?; end
 
-  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:44
+  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:63
   def produce_input; end
 end
 
@@ -587,10 +612,10 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:76
   def initialize(zipfile = T.unsafe(nil), name = T.unsafe(nil), comment: T.unsafe(nil), size: T.unsafe(nil), compressed_size: T.unsafe(nil), crc: T.unsafe(nil), compression_method: T.unsafe(nil), compression_level: T.unsafe(nil), time: T.unsafe(nil), extra: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:662
+  # pkg:gem/rubyzip#lib/zip/entry.rb:696
   def <=>(other); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:653
+  # pkg:gem/rubyzip#lib/zip/entry.rb:687
   def ==(other); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:181
@@ -611,19 +636,19 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:290
   def cdir_header_size; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:518
+  # pkg:gem/rubyzip#lib/zip/entry.rb:548
   def check_c_dir_entry_comment_size; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:512
+  # pkg:gem/rubyzip#lib/zip/entry.rb:542
   def check_c_dir_entry_signature; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:506
+  # pkg:gem/rubyzip#lib/zip/entry.rb:536
   def check_c_dir_entry_static_header_length(buf); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:70
   def check_name(name); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:757
+  # pkg:gem/rubyzip#lib/zip/entry.rb:804
   def clean_up; end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:27
@@ -680,13 +705,13 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:266
   def extra_size; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:312
+  # pkg:gem/rubyzip#lib/zip/entry.rb:315
   def extract(entry_path = T.unsafe(nil), destination_directory: T.unsafe(nil), create_parent_directories: T.unsafe(nil), &block); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:236
   def file?; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:554
+  # pkg:gem/rubyzip#lib/zip/entry.rb:590
   def file_stat(path); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:226
@@ -710,16 +735,16 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:230
   def ftype; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:701
+  # pkg:gem/rubyzip#lib/zip/entry.rb:748
   def gather_fileinfo_from_srcpath(src_path); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:562
+  # pkg:gem/rubyzip#lib/zip/entry.rb:598
   def get_extra_attributes_from_path(path); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:669
+  # pkg:gem/rubyzip#lib/zip/entry.rb:716
   def get_input_stream(decrypter: T.unsafe(nil), &block); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:749
+  # pkg:gem/rubyzip#lib/zip/entry.rb:796
   def get_raw_input_stream(&block); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:31
@@ -800,25 +825,25 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:38
   def orig_unix_uid=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:599
+  # pkg:gem/rubyzip#lib/zip/entry.rb:635
   def pack_c_dir_entry; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:420
+  # pkg:gem/rubyzip#lib/zip/entry.rb:449
   def pack_local_entry; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:743
+  # pkg:gem/rubyzip#lib/zip/entry.rb:790
   def parent_as_string; end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:214
   def prep_aes_extra(vendor_version, strength); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:532
+  # pkg:gem/rubyzip#lib/zip/entry.rb:568
   def read_c_dir_entry(io); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:524
+  # pkg:gem/rubyzip#lib/zip/entry.rb:554
   def read_extra_field(buf, local: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:376
+  # pkg:gem/rubyzip#lib/zip/entry.rb:401
   def read_local_entry(io); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:27
@@ -839,16 +864,19 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:27
   def restore_times=(_arg0); end
 
+  # pkg:gem/rubyzip#lib/zip/entry.rb:343
+  def safe_extract_path(destination_directory = T.unsafe(nil), entry_path = T.unsafe(nil)); end
+
   # pkg:gem/rubyzip#lib/zip/entry.rb:42
   def set_default_vars_values; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:585
+  # pkg:gem/rubyzip#lib/zip/entry.rb:621
   def set_extra_attributes_on_path(dest_path); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:476
+  # pkg:gem/rubyzip#lib/zip/entry.rb:506
   def set_ftype_from_c_dir_entry; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:573
+  # pkg:gem/rubyzip#lib/zip/entry.rb:609
   def set_unix_attributes_on_path(dest_path); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:121
@@ -866,7 +894,7 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:156
   def time=(value, component: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:332
+  # pkg:gem/rubyzip#lib/zip/entry.rb:350
   def to_s; end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:27
@@ -874,6 +902,9 @@ class Zip::Entry
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:27
   def unix_gid=(param); end
+
+  # pkg:gem/rubyzip#lib/zip/entry.rb:663
+  def unix_mode; end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:27
   def unix_perms; end
@@ -887,67 +918,79 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:27
   def unix_uid=(param); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:455
+  # pkg:gem/rubyzip#lib/zip/entry.rb:485
   def unpack_c_dir_entry(buf); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:361
+  # pkg:gem/rubyzip#lib/zip/entry.rb:386
   def unpack_local_entry(buf); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:280
   def verify_local_header_size!; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:623
+  # pkg:gem/rubyzip#lib/zip/entry.rb:670
   def write_c_dir_entry(io, suppress_extra_fields: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:435
+  # pkg:gem/rubyzip#lib/zip/entry.rb:464
   def write_local_entry(io, suppress_extra_fields: T.unsafe(nil), rewrite: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:730
+  # pkg:gem/rubyzip#lib/zip/entry.rb:777
   def write_to_zip_output_stream(zip_output_stream); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:202
   def zip64?; end
 
+  # pkg:gem/rubyzip#lib/zip/entry.rb:34
+  def zipfile; end
+
   private
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:805
+  # pkg:gem/rubyzip#lib/zip/entry.rb:865
   def create_directory(dest_path); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:779
+  # pkg:gem/rubyzip#lib/zip/entry.rb:826
   def create_file(dest_path, _continue_on_exists_proc = T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:819
+  # pkg:gem/rubyzip#lib/zip/entry.rb:879
   def create_symlink(dest_path); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:839
+  # pkg:gem/rubyzip#lib/zip/entry.rb:989
+  def default_unix_perms; end
+
+  # pkg:gem/rubyzip#lib/zip/entry.rb:909
   def parse_aes_extra; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:827
+  # pkg:gem/rubyzip#lib/zip/entry.rb:890
   def parse_zip64_extra(for_local_header); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:899
+  # pkg:gem/rubyzip#lib/zip/entry.rb:993
   def prep_cdir_zip64_extra; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:882
+  # pkg:gem/rubyzip#lib/zip/entry.rb:961
   def prep_local_zip64_extra; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:763
+  # pkg:gem/rubyzip#lib/zip/entry.rb:810
   def read_local_header_fields(io); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:868
+  # pkg:gem/rubyzip#lib/zip/entry.rb:947
   def set_compression_level_flags; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:773
+  # pkg:gem/rubyzip#lib/zip/entry.rb:820
   def set_time(binary_dos_date, binary_dos_time); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:856
+  # pkg:gem/rubyzip#lib/zip/entry.rb:935
   def stored_compression_method; end
 
+  # pkg:gem/rubyzip#lib/zip/entry.rb:981
+  def unix_file_type; end
+
+  # pkg:gem/rubyzip#lib/zip/entry.rb:847
+  def write_file_data(os); end
+
   class << self
-    # pkg:gem/rubyzip#lib/zip/entry.rb:337
+    # pkg:gem/rubyzip#lib/zip/entry.rb:359
     def read_c_dir_entry(io); end
 
-    # pkg:gem/rubyzip#lib/zip/entry.rb:350
+    # pkg:gem/rubyzip#lib/zip/entry.rb:375
     def read_local_entry(io); end
   end
 end
@@ -970,6 +1013,27 @@ Zip::Entry::EFS = T.let(T.unsafe(nil), Integer)
 # pkg:gem/rubyzip#lib/zip/entry.rb:14
 Zip::Entry::STORED = T.let(T.unsafe(nil), Integer)
 
+# pkg:gem/rubyzip#lib/zip/entry.rb:887
+Zip::Entry::ZIP64_VALUE_NAMES = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/rubyzip#lib/zip/errors.rb:113
+class Zip::EntryCRCError < ::Zip::Error
+  # pkg:gem/rubyzip#lib/zip/errors.rb:124
+  def initialize(entry, expected_crc, actual_crc); end
+
+  # pkg:gem/rubyzip#lib/zip/errors.rb:121
+  def actual_crc; end
+
+  # pkg:gem/rubyzip#lib/zip/errors.rb:115
+  def entry; end
+
+  # pkg:gem/rubyzip#lib/zip/errors.rb:118
+  def expected_crc; end
+
+  # pkg:gem/rubyzip#lib/zip/errors.rb:132
+  def message; end
+end
+
 # pkg:gem/rubyzip#lib/zip/errors.rb:62
 class Zip::EntryExistsError < ::Zip::Error
   # pkg:gem/rubyzip#lib/zip/errors.rb:64
@@ -988,12 +1052,12 @@ class Zip::EntryNameError < ::Zip::Error
   def message; end
 end
 
-# pkg:gem/rubyzip#lib/zip/errors.rb:112
+# pkg:gem/rubyzip#lib/zip/errors.rb:141
 class Zip::EntryNumberMismatchError < ::Zip::Error
-  # pkg:gem/rubyzip#lib/zip/errors.rb:114
+  # pkg:gem/rubyzip#lib/zip/errors.rb:143
   def initialize(size, size_in_bytes); end
 
-  # pkg:gem/rubyzip#lib/zip/errors.rb:121
+  # pkg:gem/rubyzip#lib/zip/errors.rb:150
   def message; end
 end
 
@@ -1004,43 +1068,43 @@ class Zip::EntrySet
   # pkg:gem/rubyzip#lib/zip/entry_set.rb:10
   def initialize(an_enumerable = T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:24
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:34
   def <<(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:53
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:95
   def ==(other); end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:36
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:53
   def delete(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:49
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:87
   def dup; end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:40
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:78
   def each(&block); end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:44
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:82
   def entries; end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:20
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:24
   def find_entry(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:63
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:108
   def glob(pattern, flags = T.unsafe(nil)); end
 
   # pkg:gem/rubyzip#lib/zip/entry_set.rb:16
   def include?(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:34
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:51
   def length; end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:59
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:101
   def parent(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:28
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:45
   def push(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:30
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:47
   def size; end
 
   protected
@@ -1048,12 +1112,12 @@ class Zip::EntrySet
   # pkg:gem/rubyzip#lib/zip/entry_set.rb:7
   def entry_set; end
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:74
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:119
   def sorted_entries; end
 
   private
 
-  # pkg:gem/rubyzip#lib/zip/entry_set.rb:80
+  # pkg:gem/rubyzip#lib/zip/entry_set.rb:125
   def to_key(entry); end
 end
 
@@ -1077,7 +1141,7 @@ class Zip::ExtraField < ::Hash
   # pkg:gem/rubyzip#lib/zip/extra_field.rb:7
   def initialize(binstr = T.unsafe(nil), local: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field.rb:81
+  # pkg:gem/rubyzip#lib/zip/extra_field.rb:95
   def c_dir_size; end
 
   # pkg:gem/rubyzip#lib/zip/extra_field.rb:48
@@ -1089,10 +1153,10 @@ class Zip::ExtraField < ::Hash
   # pkg:gem/rubyzip#lib/zip/extra_field.rb:21
   def extra_field_type_unknown(binstr, len, index, local); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field.rb:89
+  # pkg:gem/rubyzip#lib/zip/extra_field.rb:103
   def length; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field.rb:85
+  # pkg:gem/rubyzip#lib/zip/extra_field.rb:99
   def local_size; end
 
   # pkg:gem/rubyzip#lib/zip/extra_field.rb:32
@@ -1101,20 +1165,28 @@ class Zip::ExtraField < ::Hash
   # pkg:gem/rubyzip#lib/zip/extra_field.rb:58
   def ordered_values; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field.rb:90
+  # pkg:gem/rubyzip#lib/zip/extra_field.rb:104
   def size; end
 
   # pkg:gem/rubyzip#lib/zip/extra_field.rb:65
   def suppress_fields!(fields); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field.rb:77
+  # pkg:gem/rubyzip#lib/zip/extra_field.rb:91
   def to_c_dir_bin; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field.rb:71
+  # pkg:gem/rubyzip#lib/zip/extra_field.rb:85
   def to_local_bin; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field.rb:75
+  # pkg:gem/rubyzip#lib/zip/extra_field.rb:89
   def to_s; end
+
+  # pkg:gem/rubyzip#lib/zip/extra_field.rb:73
+  def warn_invalid_fields(entry_name); end
+
+  private
+
+  # pkg:gem/rubyzip#lib/zip/extra_field.rb:110
+  def valid_values; end
 end
 
 # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:5
@@ -1122,7 +1194,7 @@ class Zip::ExtraField::AES < ::Zip::ExtraField::Generic
   # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:11
   def initialize(binstr = T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:19
+  # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:20
   def ==(other); end
 
   # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:6
@@ -1137,17 +1209,23 @@ class Zip::ExtraField::AES < ::Zip::ExtraField::Generic
   # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:6
   def encryption_strength=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:26
+  # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:46
+  def malformed?; end
+
+  # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:31
   def merge(binstr); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:46
+  # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:68
   def pack_for_c_dir; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:41
+  # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:63
   def pack_for_local; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:37
+  # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:51
   def suppress?; end
+
+  # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:59
+  def valid?; end
 
   # pkg:gem/rubyzip#lib/zip/extra_field/aes.rb:6
   def vendor_id; end
@@ -1173,11 +1251,19 @@ class Zip::ExtraField::Generic
   # pkg:gem/rubyzip#lib/zip/extra_field/generic.rb:29
   def suppress?; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/generic.rb:38
+  # pkg:gem/rubyzip#lib/zip/extra_field/generic.rb:46
   def to_c_dir_bin; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/generic.rb:33
+  # pkg:gem/rubyzip#lib/zip/extra_field/generic.rb:41
   def to_local_bin; end
+
+  # pkg:gem/rubyzip#lib/zip/extra_field/generic.rb:37
+  def valid?; end
+
+  private
+
+  # pkg:gem/rubyzip#lib/zip/extra_field/generic.rb:56
+  def merge_value(current, value); end
 
   class << self
     # pkg:gem/rubyzip#lib/zip/extra_field/generic.rb:11
@@ -1193,81 +1279,93 @@ Zip::ExtraField::ID_MAP = T.let(T.unsafe(nil), Hash)
 
 # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:5
 class Zip::ExtraField::IUnix < ::Zip::ExtraField::Generic
-  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:9
+  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:12
   def initialize(binstr = T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:29
+  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:43
   def ==(other); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:15
+  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:19
   def gid; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:15
+  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:19
   def gid=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:17
+  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:21
   def merge(binstr); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:37
+  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:51
   def pack_for_c_dir; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:33
+  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:47
   def pack_for_local; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:15
+  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:19
   def uid; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:15
+  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:19
   def uid=(_arg0); end
+
+  # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:37
+  def valid?; end
 end
 
 # pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:6
 Zip::ExtraField::IUnix::HEADER_ID = T.let(T.unsafe(nil), String)
 
+# pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:10
+Zip::ExtraField::IUnix::ID_RANGE = T.let(T.unsafe(nil), Range)
+
+# pkg:gem/rubyzip#lib/zip/extra_field/unix.rb:9
+Zip::ExtraField::IUnix::OWNER_SIZE = T.let(T.unsafe(nil), Integer)
+
 # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:6
 class Zip::ExtraField::NTFS < ::Zip::ExtraField::Generic
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:13
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:14
   def initialize(binstr = T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:40
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:59
   def ==(other); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:20
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:25
   def atime; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:20
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:25
   def atime=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:20
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:25
   def ctime; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:20
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:25
   def ctime=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:22
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:27
   def merge(binstr); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:20
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:25
   def mtime; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:20
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:25
   def mtime=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:52
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:71
   def pack_for_c_dir; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:47
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:66
   def pack_for_local; end
+
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:53
+  def valid?; end
 
   private
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:88
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:107
   def from_ntfs_time(ntfs_time); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:70
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:89
   def parse_tags(content); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:92
+  # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:111
   def to_ntfs_time(time); end
 end
 
@@ -1277,91 +1375,120 @@ Zip::ExtraField::NTFS::HEADER_ID = T.let(T.unsafe(nil), String)
 # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:11
 Zip::ExtraField::NTFS::SEC_TO_UNIX_EPOCH = T.let(T.unsafe(nil), Integer)
 
+# pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:12
+Zip::ExtraField::NTFS::TAG1_SIZE = T.let(T.unsafe(nil), Integer)
+
 # pkg:gem/rubyzip#lib/zip/extra_field/ntfs.rb:10
 Zip::ExtraField::NTFS::WINDOWS_TICK = T.let(T.unsafe(nil), Float)
 
 # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:5
 class Zip::ExtraField::OldUnix < ::Zip::ExtraField::Generic
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:9
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:13
   def initialize(binstr = T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:33
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:58
   def ==(other); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:17
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:22
   def atime; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:17
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:22
   def atime=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:17
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:22
   def gid; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:17
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:22
   def gid=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:19
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:24
   def merge(binstr); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:17
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:22
   def mtime; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:17
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:22
   def mtime=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:44
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:73
   def pack_for_c_dir; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:40
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:67
   def pack_for_local; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:17
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:22
   def uid; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:17
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:22
   def uid=(_arg0); end
+
+  # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:51
+  def valid?; end
 end
 
 # pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:6
 Zip::ExtraField::OldUnix::HEADER_ID = T.let(T.unsafe(nil), String)
 
+# pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:11
+Zip::ExtraField::OldUnix::ID_RANGE = T.let(T.unsafe(nil), Range)
+
+# pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:10
+Zip::ExtraField::OldUnix::OWNER_SIZE = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/rubyzip#lib/zip/extra_field/old_unix.rb:9
+Zip::ExtraField::OldUnix::TIMES_SIZE = T.let(T.unsafe(nil), Integer)
+
 # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:5
 class Zip::ExtraField::UniversalTime < ::Zip::ExtraField::Generic
-  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:13
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:15
   def initialize(binstr = T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:59
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:84
   def ==(other); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:22
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:28
   def atime; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:24
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:30
   def atime=(time); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:22
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:28
   def ctime; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:29
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:35
   def ctime=(time); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:22
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:28
   def flag; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:39
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:49
   def merge(binstr); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:22
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:28
   def mtime; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:34
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:40
   def mtime=(time); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:73
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:99
   def pack_for_c_dir; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:65
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:90
   def pack_for_local; end
+
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:78
+  def valid?; end
+
+  private
+
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:112
+  def merge_flag(flag); end
+
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:122
+  def merge_time(current, seconds); end
+
+  # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:131
+  def present_flag; end
 end
 
 # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:9
@@ -1376,22 +1503,28 @@ Zip::ExtraField::UniversalTime::HEADER_ID = T.let(T.unsafe(nil), String)
 # pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:11
 Zip::ExtraField::UniversalTime::MTIME_MASK = T.let(T.unsafe(nil), Integer)
 
+# pkg:gem/rubyzip#lib/zip/extra_field/universal_time.rb:13
+Zip::ExtraField::UniversalTime::TIME_MASK = T.let(T.unsafe(nil), Integer)
+
 # pkg:gem/rubyzip#lib/zip/extra_field/unknown.rb:7
 class Zip::ExtraField::Unknown < ::Zip::ExtraField::Generic
   # pkg:gem/rubyzip#lib/zip/extra_field/unknown.rb:8
   def initialize; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/unknown.rb:31
+  # pkg:gem/rubyzip#lib/zip/extra_field/unknown.rb:37
   def ==(other); end
 
   # pkg:gem/rubyzip#lib/zip/extra_field/unknown.rb:13
   def merge(binstr, local: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/unknown.rb:27
+  # pkg:gem/rubyzip#lib/zip/extra_field/unknown.rb:33
   def to_c_dir_bin; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/unknown.rb:23
+  # pkg:gem/rubyzip#lib/zip/extra_field/unknown.rb:29
   def to_local_bin; end
+
+  # pkg:gem/rubyzip#lib/zip/extra_field/unknown.rb:25
+  def valid?; end
 end
 
 # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:5
@@ -1423,13 +1556,13 @@ class Zip::ExtraField::Zip64 < ::Zip::ExtraField::Generic
   # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:6
   def original_size=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:74
+  # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:82
   def pack_for_c_dir; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:66
+  # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:74
   def pack_for_local; end
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:40
+  # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:41
   def parse(original_size, compressed_size, relative_header_offset = T.unsafe(nil), disk_start_number = T.unsafe(nil)); end
 
   # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:6
@@ -1441,9 +1574,12 @@ class Zip::ExtraField::Zip64 < ::Zip::ExtraField::Generic
   # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:61
   def suppress?; end
 
+  # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:70
+  def valid?; end
+
   private
 
-  # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:54
+  # pkg:gem/rubyzip#lib/zip/extra_field/zip64.rb:52
   def extract(size, format); end
 end
 
@@ -1531,19 +1667,19 @@ class Zip::File
   extend ::Forwardable
   extend ::Zip::FileSplit
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:76
+  # pkg:gem/rubyzip#lib/zip/file.rb:84
   def initialize(path_or_io, create: T.unsafe(nil), buffer: T.unsafe(nil), restore_ownership: T.unsafe(nil), restore_permissions: T.unsafe(nil), restore_times: T.unsafe(nil), compression_level: T.unsafe(nil), suppress_extra_fields: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:254
+  # pkg:gem/rubyzip#lib/zip/file.rb:288
   def add(entry, src_path, &continue_on_exists_proc); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:286
+  # pkg:gem/rubyzip#lib/zip/file.rb:320
   def add_recursive(src_dir, prefix: T.unsafe(nil), max_depth: T.unsafe(nil), &continue_on_exists_proc); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:271
+  # pkg:gem/rubyzip#lib/zip/file.rb:305
   def add_stored(entry, src_path, &continue_on_exists_proc); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:387
+  # pkg:gem/rubyzip#lib/zip/file.rb:462
   def close; end
 
   # pkg:gem/rubyzip#lib/zip/file.rb:72
@@ -1552,10 +1688,10 @@ class Zip::File
   # pkg:gem/rubyzip#lib/zip/file.rb:72
   def comment=(*, **, &); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:360
+  # pkg:gem/rubyzip#lib/zip/file.rb:430
   def commit; end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:393
+  # pkg:gem/rubyzip#lib/zip/file.rb:468
   def commit_required?; end
 
   # pkg:gem/rubyzip#lib/zip/file.rb:72
@@ -1564,43 +1700,43 @@ class Zip::File
   # pkg:gem/rubyzip#lib/zip/file.rb:72
   def entries(*, **, &); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:324
+  # pkg:gem/rubyzip#lib/zip/file.rb:378
   def extract(entry, entry_path = T.unsafe(nil), destination_directory: T.unsafe(nil), &block); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:340
+  # pkg:gem/rubyzip#lib/zip/file.rb:396
   def extract_all(destination_directory = T.unsafe(nil), &block); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:405
+  # pkg:gem/rubyzip#lib/zip/file.rb:482
   def find_entry(entry_name); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:417
+  # pkg:gem/rubyzip#lib/zip/file.rb:496
   def get_entry(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:209
+  # pkg:gem/rubyzip#lib/zip/file.rb:225
   def get_input_stream(entry, &a_proc); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:218
+  # pkg:gem/rubyzip#lib/zip/file.rb:239
   def get_output_stream(entry, permissions: T.unsafe(nil), comment: T.unsafe(nil), extra: T.unsafe(nil), compressed_size: T.unsafe(nil), crc: T.unsafe(nil), compression_method: T.unsafe(nil), compression_level: T.unsafe(nil), size: T.unsafe(nil), time: T.unsafe(nil), &a_proc); end
 
   # pkg:gem/rubyzip#lib/zip/file.rb:72
   def glob(*, **, &); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:425
+  # pkg:gem/rubyzip#lib/zip/file.rb:505
   def mkdir(entry_name, permission = T.unsafe(nil)); end
 
   # pkg:gem/rubyzip#lib/zip/file.rb:61
   def name; end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:249
+  # pkg:gem/rubyzip#lib/zip/file.rb:283
   def read(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:298
+  # pkg:gem/rubyzip#lib/zip/file.rb:335
   def remove(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:303
+  # pkg:gem/rubyzip#lib/zip/file.rb:349
   def rename(entry, new_name, &continue_on_exists_proc); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:313
+  # pkg:gem/rubyzip#lib/zip/file.rb:361
   def replace(entry, src_path); end
 
   # pkg:gem/rubyzip#lib/zip/file.rb:64
@@ -1624,46 +1760,64 @@ class Zip::File
   # pkg:gem/rubyzip#lib/zip/file.rb:72
   def size(*, **, &); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:244
+  # pkg:gem/rubyzip#lib/zip/file.rb:270
   def to_s; end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:377
+  # pkg:gem/rubyzip#lib/zip/file.rb:454
   def write_buffer(io = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:435
+  # pkg:gem/rubyzip#lib/zip/file.rb:547
   def add_recursive_dir(entry_prefix, src_dir, depth, max_depth, continue_on_exists_proc); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:490
+  # pkg:gem/rubyzip#lib/zip/file.rb:515
+  def apply_restore_options(entry); end
+
+  # pkg:gem/rubyzip#lib/zip/file.rb:641
   def check_entry_exists(entry_name, continue_on_exists_proc, proc_name); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:499
+  # pkg:gem/rubyzip#lib/zip/file.rb:653
   def check_file(path); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:458
+  # pkg:gem/rubyzip#lib/zip/file.rb:526
+  def extract_all_directory(entry, destination_directory, created_dirs, &block); end
+
+  # pkg:gem/rubyzip#lib/zip/file.rb:570
   def initialize_cdir(path_or_io, buffer: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:503
+  # pkg:gem/rubyzip#lib/zip/file.rb:657
   def on_success_replace; end
 
+  # pkg:gem/rubyzip#lib/zip/file.rb:627
+  def overwrite_source(io); end
+
+  # pkg:gem/rubyzip#lib/zip/file.rb:540
+  def resolve_entries(entry); end
+
+  # pkg:gem/rubyzip#lib/zip/file.rb:607
+  def source?(io); end
+
+  # pkg:gem/rubyzip#lib/zip/file.rb:616
+  def write_to_buffer(io); end
+
   class << self
-    # pkg:gem/rubyzip#lib/zip/file.rb:191
+    # pkg:gem/rubyzip#lib/zip/file.rb:199
     def add_recursive(zip_file_name, src_dir, prefix: T.unsafe(nil), max_depth: T.unsafe(nil), &continue_on_exists_proc); end
 
-    # pkg:gem/rubyzip#lib/zip/file.rb:171
+    # pkg:gem/rubyzip#lib/zip/file.rb:179
     def count_entries(path_or_io); end
 
-    # pkg:gem/rubyzip#lib/zip/file.rb:199
+    # pkg:gem/rubyzip#lib/zip/file.rb:207
     def extract_all(zip_file_name, destination_directory = T.unsafe(nil), &block); end
 
-    # pkg:gem/rubyzip#lib/zip/file.rb:163
+    # pkg:gem/rubyzip#lib/zip/file.rb:171
     def foreach(zip_file_name, &block); end
 
-    # pkg:gem/rubyzip#lib/zip/file.rb:100
+    # pkg:gem/rubyzip#lib/zip/file.rb:108
     def open(file_name, create: T.unsafe(nil), restore_ownership: T.unsafe(nil), restore_permissions: T.unsafe(nil), restore_times: T.unsafe(nil), compression_level: T.unsafe(nil), suppress_extra_fields: T.unsafe(nil)); end
 
-    # pkg:gem/rubyzip#lib/zip/file.rb:126
+    # pkg:gem/rubyzip#lib/zip/file.rb:134
     def open_buffer(io = T.unsafe(nil), create: T.unsafe(nil), restore_ownership: T.unsafe(nil), restore_permissions: T.unsafe(nil), restore_times: T.unsafe(nil), compression_level: T.unsafe(nil), suppress_extra_fields: T.unsafe(nil)); end
   end
 end
@@ -1676,19 +1830,19 @@ module Zip::FileSplit
   # pkg:gem/rubyzip#lib/zip/file_split.rb:13
   def get_partial_zip_file_name(zip_file_name, partial_zip_file_name); end
 
-  # pkg:gem/rubyzip#lib/zip/file_split.rb:24
+  # pkg:gem/rubyzip#lib/zip/file_split.rb:23
   def get_segment_count_for_split(zip_file_size, segment_size); end
 
   # pkg:gem/rubyzip#lib/zip/file_split.rb:9
   def get_segment_size_for_split(segment_size); end
 
-  # pkg:gem/rubyzip#lib/zip/file_split.rb:29
+  # pkg:gem/rubyzip#lib/zip/file_split.rb:28
   def put_split_signature(szip_file, segment_size); end
 
-  # pkg:gem/rubyzip#lib/zip/file_split.rb:38
+  # pkg:gem/rubyzip#lib/zip/file_split.rb:37
   def save_splited_part(zip_file, partial_zip_file_name, zip_file_size, szip_file_index, segment_size, segment_count); end
 
-  # pkg:gem/rubyzip#lib/zip/file_split.rb:63
+  # pkg:gem/rubyzip#lib/zip/file_split.rb:62
   def split(zip_file_name, segment_size: T.unsafe(nil), delete_original: T.unsafe(nil), partial_zip_file_name: T.unsafe(nil)); end
 end
 
@@ -1720,44 +1874,55 @@ module Zip::IOExtras::AbstractInputStream
   # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:18
   def initialize(**opts); end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:199
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:215
   def each(sep = T.unsafe(nil), limit = T.unsafe(nil), chomp: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:207
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:226
   def each_line(sep = T.unsafe(nil), limit = T.unsafe(nil), chomp: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:217
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:236
   def eof; end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:212
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:231
   def eof?; end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:164
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:179
   def flush; end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:118
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:125
   def gets(sep = T.unsafe(nil), limit = T.unsafe(nil), chomp: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:28
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:29
   def lineno; end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:28
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:29
   def lineno=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:32
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:33
   def pos; end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:42
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:43
   def read(maxlen = T.unsafe(nil), out_string = T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:173
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:189
   def readline(sep = T.unsafe(nil), limit = T.unsafe(nil), chomp: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:95
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:102
   def readlines(sep = T.unsafe(nil), limit = T.unsafe(nil), chomp: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:160
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:174
   def ungetc(byte); end
+
+  private
+
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:265
+  def compact_output_buffer; end
+
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:250
+  def consume_buffer(length); end
+
+  # pkg:gem/rubyzip#lib/zip/ioextras/abstract_input_stream.rb:240
+  def index_in_output_buffer(sep, start); end
 end
 
 # pkg:gem/rubyzip#lib/zip/ioextras/abstract_output_stream.rb:9
@@ -1803,82 +1968,135 @@ end
 
 # pkg:gem/rubyzip#lib/zip/inflater.rb:4
 class Zip::Inflater < ::Zip::Decompressor
-  # pkg:gem/rubyzip#lib/zip/inflater.rb:5
+  # pkg:gem/rubyzip#lib/zip/inflater.rb:9
   def initialize(*args); end
 
-  # pkg:gem/rubyzip#lib/zip/inflater.rb:29
+  # pkg:gem/rubyzip#lib/zip/inflater.rb:38
   def eof; end
 
-  # pkg:gem/rubyzip#lib/zip/inflater.rb:24
+  # pkg:gem/rubyzip#lib/zip/inflater.rb:29
   def eof?; end
 
-  # pkg:gem/rubyzip#lib/zip/inflater.rb:12
+  # pkg:gem/rubyzip#lib/zip/inflater.rb:16
   def read(maxlen = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/rubyzip#lib/zip/inflater.rb:47
+  # pkg:gem/rubyzip#lib/zip/inflater.rb:64
+  def finish_input; end
+
+  # pkg:gem/rubyzip#lib/zip/inflater.rb:76
   def input_finished?; end
 
-  # pkg:gem/rubyzip#lib/zip/inflater.rb:33
+  # pkg:gem/rubyzip#lib/zip/inflater.rb:42
   def produce_input; end
 end
 
-# pkg:gem/rubyzip#lib/zip/input_stream.rb:43
+# pkg:gem/rubyzip#lib/zip/inflater.rb:7
+Zip::Inflater::LOOKAHEAD_BYTE = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubyzip#lib/zip/input_stream.rb:47
 class Zip::InputStream
   include ::Enumerable
   include ::Zip::IOExtras::FakeIO
   include ::Zip::IOExtras::AbstractInputStream
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:56
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:60
   def initialize(context, offset: T.unsafe(nil), decrypter: T.unsafe(nil), **opts); end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:66
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:70
   def close; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:74
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:89
   def get_next_entry; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:85
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:103
   def rewind; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:120
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:138
   def size; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:105
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:123
   def sysread(maxlen = T.unsafe(nil), out_string = T.unsafe(nil)); end
 
   protected
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:169
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:205
   def assemble_io; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:201
-  def get_decompressor(io); end
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:196
+  def check_compression_methods; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:181
-  def get_decrypted_io; end
-
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:144
-  def get_io(io_or_file, offset = T.unsafe(nil)); end
-
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:226
-  def input_finished?; end
-
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:156
-  def open_entry; end
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:259
+  def decompressed_size; end
 
   # pkg:gem/rubyzip#lib/zip/input_stream.rb:222
+  def entry_compressed_size; end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:245
+  def get_decompressor(io); end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:226
+  def get_decrypted_io; end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:162
+  def get_io(io_or_file, offset = T.unsafe(nil)); end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:272
+  def input_finished?; end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:174
+  def open_entry; end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:263
   def produce_input(maxlen = T.unsafe(nil)); end
 
+  private
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:318
+  def check_aes_sizes(payload_size); end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:292
+  def check_entry_size(output); end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:367
+  def entry_crc_known?; end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:306
+  def entry_size_limit; end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:283
+  def limit_to_entry_size(maxlen); end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:348
+  def verify_entry_crc; end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:338
+  def verify_entry_integrity; end
+
   class << self
-    # pkg:gem/rubyzip#lib/zip/input_stream.rb:130
+    # pkg:gem/rubyzip#lib/zip/input_stream.rb:148
     def open(filename_or_io, offset: T.unsafe(nil), decrypter: T.unsafe(nil), **opts); end
   end
 end
 
-# pkg:gem/rubyzip#lib/zip/input_stream.rb:44
+# pkg:gem/rubyzip#lib/zip/input_stream.rb:48
 Zip::InputStream::CHUNK_SIZE = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/rubyzip#lib/zip/errors.rb:160
+class Zip::InvalidEntryError < ::Zip::Error
+  # pkg:gem/rubyzip#lib/zip/errors.rb:168
+  def initialize(entry_name, reason); end
+
+  # pkg:gem/rubyzip#lib/zip/errors.rb:162
+  def entry_name; end
+
+  # pkg:gem/rubyzip#lib/zip/errors.rb:175
+  def message; end
+
+  # pkg:gem/rubyzip#lib/zip/errors.rb:165
+  def reason; end
+end
 
 # pkg:gem/rubyzip#lib/zip/constants.rb:11
 Zip::LOCAL_ENTRY_SIGNATURE = T.let(T.unsafe(nil), Integer)
@@ -1980,13 +2198,13 @@ class Zip::OutputStream
   # pkg:gem/rubyzip#lib/zip/output_stream.rb:32
   def initialize(file_name, stream: T.unsafe(nil), encrypter: T.unsafe(nil), suppress_extra_fields: T.unsafe(nil), **opts); end
 
-  # pkg:gem/rubyzip#lib/zip/output_stream.rb:208
+  # pkg:gem/rubyzip#lib/zip/output_stream.rb:246
   def <<(data); end
 
-  # pkg:gem/rubyzip#lib/zip/output_stream.rb:83
+  # pkg:gem/rubyzip#lib/zip/output_stream.rb:85
   def close; end
 
-  # pkg:gem/rubyzip#lib/zip/output_stream.rb:94
+  # pkg:gem/rubyzip#lib/zip/output_stream.rb:96
   def close_buffer; end
 
   # pkg:gem/rubyzip#lib/zip/output_stream.rb:28
@@ -1995,36 +2213,45 @@ class Zip::OutputStream
   # pkg:gem/rubyzip#lib/zip/output_stream.rb:28
   def comment=(*, **, &); end
 
-  # pkg:gem/rubyzip#lib/zip/output_stream.rb:127
+  # pkg:gem/rubyzip#lib/zip/output_stream.rb:133
   def copy_raw_entry(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/output_stream.rb:107
+  # pkg:gem/rubyzip#lib/zip/output_stream.rb:113
   def put_next_entry(entry_name, comment = T.unsafe(nil), extra = T.unsafe(nil), compression_method = T.unsafe(nil), level = T.unsafe(nil)); end
+
+  # pkg:gem/rubyzip#lib/zip/output_stream.rb:156
+  def with_raw_source(source_path); end
 
   protected
 
-  # pkg:gem/rubyzip#lib/zip/output_stream.rb:201
+  # pkg:gem/rubyzip#lib/zip/output_stream.rb:239
   def finish; end
 
   private
 
-  # pkg:gem/rubyzip#lib/zip/output_stream.rb:148
-  def finalize_current_entry; end
+  # pkg:gem/rubyzip#lib/zip/output_stream.rb:209
+  def check_duplicate_name(entry, proc_name); end
+
+  # pkg:gem/rubyzip#lib/zip/output_stream.rb:172
+  def copy_raw_entry_data(entry, io, src_pos); end
 
   # pkg:gem/rubyzip#lib/zip/output_stream.rb:178
+  def finalize_current_entry; end
+
+  # pkg:gem/rubyzip#lib/zip/output_stream.rb:216
   def get_compressor(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/output_stream.rb:168
+  # pkg:gem/rubyzip#lib/zip/output_stream.rb:198
   def init_next_entry(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/output_stream.rb:189
+  # pkg:gem/rubyzip#lib/zip/output_stream.rb:227
   def update_local_headers; end
 
   class << self
-    # pkg:gem/rubyzip#lib/zip/output_stream.rb:55
+    # pkg:gem/rubyzip#lib/zip/output_stream.rb:57
     def open(file_name, encrypter: T.unsafe(nil), suppress_extra_fields: T.unsafe(nil), **opts); end
 
-    # pkg:gem/rubyzip#lib/zip/output_stream.rb:73
+    # pkg:gem/rubyzip#lib/zip/output_stream.rb:75
     def write_buffer(io = T.unsafe(nil), encrypter: T.unsafe(nil), suppress_extra_fields: T.unsafe(nil), **opts); end
   end
 end
@@ -2049,10 +2276,10 @@ class Zip::PassThruDecompressor < ::Zip::Decompressor
   # pkg:gem/rubyzip#lib/zip/pass_thru_decompressor.rb:5
   def initialize(*args); end
 
-  # pkg:gem/rubyzip#lib/zip/pass_thru_decompressor.rb:26
+  # pkg:gem/rubyzip#lib/zip/pass_thru_decompressor.rb:32
   def eof; end
 
-  # pkg:gem/rubyzip#lib/zip/pass_thru_decompressor.rb:21
+  # pkg:gem/rubyzip#lib/zip/pass_thru_decompressor.rb:27
   def eof?; end
 
   # pkg:gem/rubyzip#lib/zip/pass_thru_decompressor.rb:10
@@ -2065,9 +2292,9 @@ Zip::RUNNING_ON_WINDOWS = T.let(T.unsafe(nil), T.untyped)
 # pkg:gem/rubyzip#lib/zip/constants.rb:19
 Zip::SPLIT_FILE_SIGNATURE = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/rubyzip#lib/zip/errors.rb:130
+# pkg:gem/rubyzip#lib/zip/errors.rb:182
 class Zip::SplitArchiveError < ::Zip::Error
-  # pkg:gem/rubyzip#lib/zip/errors.rb:132
+  # pkg:gem/rubyzip#lib/zip/errors.rb:184
   def message; end
 end
 
@@ -2095,57 +2322,47 @@ class Zip::StreamableStream
   def write_to_zip_output_stream(output_stream); end
 end
 
-# pkg:gem/rubyzip#lib/zip/errors.rb:138
+# pkg:gem/rubyzip#lib/zip/errors.rb:190
 class Zip::StreamingError < ::Zip::Error
-  # pkg:gem/rubyzip#lib/zip/errors.rb:143
+  # pkg:gem/rubyzip#lib/zip/errors.rb:195
   def initialize(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/errors.rb:140
+  # pkg:gem/rubyzip#lib/zip/errors.rb:192
   def entry; end
 
-  # pkg:gem/rubyzip#lib/zip/errors.rb:149
+  # pkg:gem/rubyzip#lib/zip/errors.rb:201
   def message; end
 end
 
-# pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:77
+# pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:129
 class Zip::TraditionalDecrypter < ::Zip::Decrypter
   include ::Zip::TraditionalEncryption
 
-  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:91
+  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:156
   def check_integrity!(_io); end
 
-  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:80
+  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:132
   def decrypt(data); end
 
-  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:84
+  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:151
   def reset!(header); end
-
-  private
-
-  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:95
-  def decode(num); end
 end
 
-# pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:43
+# pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:88
 class Zip::TraditionalEncrypter < ::Zip::Encrypter
   include ::Zip::TraditionalEncryption
 
-  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:60
+  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:120
   def data_descriptor(crc32, compressed_size, uncompressed_size); end
 
-  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:56
+  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:102
   def encrypt(data); end
 
-  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:46
+  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:91
   def header(mtime); end
 
-  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:64
+  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:124
   def reset!; end
-
-  private
-
-  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:70
-  def encode(num); end
 end
 
 # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:6
@@ -2161,15 +2378,18 @@ module Zip::TraditionalEncryption
 
   protected
 
-  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:37
-  def decrypt_byte; end
-
-  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:22
+  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:66
   def reset_keys!; end
 
-  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:31
-  def update_keys(num); end
+  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:81
+  def store_keys(key0, key1, key2); end
+
+  # pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:75
+  def update_keys(byte); end
 end
+
+# pkg:gem/rubyzip#lib/zip/crypto/traditional_encryption.rb:23
+Zip::TraditionalEncryption::CRC_TABLE = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/rubyzip#lib/zip/version.rb:5
 Zip::VERSION = T.let(T.unsafe(nil), String)
@@ -2186,5 +2406,5 @@ Zip::VERSION_NEEDED_TO_EXTRACT_AES = T.let(T.unsafe(nil), Integer)
 # pkg:gem/rubyzip#lib/zip/constants.rb:16
 Zip::VERSION_NEEDED_TO_EXTRACT_ZIP64 = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/rubyzip#lib/zip.rb:68
+# pkg:gem/rubyzip#lib/zip.rb:71
 Zip::ZLIB_FLUSHING_STRATEGY = T.let(T.unsafe(nil), Integer)
