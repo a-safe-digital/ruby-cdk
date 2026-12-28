@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **`rubyzip` 3.10.0 in the lockfile.** 3.9.0 is the first release that fixes
+  GHSA-fmhr-2h97-2qjq: `Entry#get_input_stream`, which reads the provider
+  schema zip of AWS here, ignored `validate_entry_sizes`. The gemspec keeps
+  `~> 3.0`, so an application picks the fixed release up with
+  `bundle update rubyzip`.
+
 ## [0.3.0] - 2026-12-01
 
 ### Added
