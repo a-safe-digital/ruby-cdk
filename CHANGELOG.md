@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Context from the command line, `-c/--context KEY=VALUE`.** Global and
+  repeatable, before or after any command. Only the first `=` separates the
+  key; an entry without one, a blank key or a key given twice is a usage
+  error. The app reads the merged values with `App#context`, a frozen Hash
+  with String keys, and `App#try_get_context`, which takes a String or a
+  Symbol. `App.new(context:)` is the base and the command line wins over it.
+  This is not the lookup cache: `cdk.context.json` stays with
+  `RubyCdk::Context`.
+- **Exact export names.** `output(id, value:, export: "name")` and
+  `export(id, value:, name: "name")` write `Export.Name` as given, and an
+  import of that name in another stack counts for the manifest's dependency
+  order. `export: true` keeps the generated `stack_name-id`; `export: nil` is
+  now accepted and, like `false`, exports nothing.
+
+### Security
+
+- **`rubyzip` 3.10.0 in the lockfile.** 3.9.0 is the first release that fixes
+  GHSA-fmhr-2h97-2qjq: `Entry#get_input_stream`, which reads the provider
+  schema zip of AWS here, ignored `validate_entry_sizes`. The gemspec keeps
+  `~> 3.0`, so an application picks the fixed release up with
+  `bundle update rubyzip`.
+
 ## [0.3.0] - 2026-12-01
 
 ### Added
@@ -471,5 +495,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A CI workflow that runs every check as its own parallel job, plus a clean
   install in an image with no build tools.
 
-[Unreleased]: https://github.com/a-safe-digital/ruby-cdk
+[Unreleased]: https://github.com/a-safe-digital/ruby-cdk/compare/v0.3.0...main
+[0.3.0]: https://github.com/a-safe-digital/ruby-cdk/releases/tag/v0.3.0
+[0.2.0]: https://github.com/a-safe-digital/ruby-cdk/releases/tag/v0.2.0
+[0.1.0]: https://github.com/a-safe-digital/ruby-cdk/releases/tag/v0.1.0
 [0.0.1]: https://github.com/a-safe-digital/ruby-cdk/releases/tag/v0.0.1
