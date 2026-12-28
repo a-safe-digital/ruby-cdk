@@ -39,7 +39,10 @@ class ValidationCorpusTest < Minitest::Test
     # 2026-11-30, lead-reviewed with the corpus refreshed after aws/aws-cdk moved: the sample's seven new V1 findings were checked one family at a
     # time — every one of the 227 is a Custom::* resource of the assertion stacks (72 distinct types, Custom::DeployAssert@..., Custom::LogRetention,
     # Custom::Trigger among them), which is exactly the designed warning; the new model of 273.0.0 knows none of them and resolves none away.
-    assert_equal({ "V1" => 227, "V15" => 119 }, check.warnings_by_rule)
+    # 2026-12-28, reviewed with the corpus refreshed to aws/aws-cdk d4a56f7f4b6d: eight V1 findings came and four went with their templates, and every
+    # one of the 231 is still a Custom::* resource (69 distinct types). Three V15 came, two AWS::Logs::LogGroup and one AWS::KMS::Key that the integ
+    # stacks delete on purpose, and none went. Both are the designed warnings; the model of 275.0.0 gives the same counts.
+    assert_equal({ "V1" => 231, "V15" => 122 }, check.warnings_by_rule)
 
     loose = check.warnings_by_rule.keys - DESIGNED_WARNINGS
     assert_empty loose, "a warning the rules were not made to give: #{check}"
